@@ -1,0 +1,2502 @@
+[
+ {
+  "label": "normal",
+  "file": 99,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.055,
+   "kurtosis": 2.938,
+   "crest_factor": 4.05,
+   "BPFO_h1_snr": 3.293,
+   "BPFO_h2_snr": 3.177,
+   "BPFO_h3_snr": 2.564,
+   "BPFI_h1_snr": 2.834,
+   "BPFI_h2_snr": 2.564,
+   "BPFI_h3_snr": 2.114,
+   "2xBSF_h1_snr": 2.066,
+   "2xBSF_h2_snr": 2.493,
+   "2xBSF_h3_snr": 2.864
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "All SNR values across BPFO, BPFI, and 2\u00d7BSF families fall within the 2\u20135 noise band. No harmonic family is clearly raised above the noise floor. Kurtosis (2.94) is Gaussian, crest factor (4.05) is unremarkable, and RMS (0.055 g) is low.",
+   "finding": "normal",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "normal",
+  "file": 100,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.055,
+   "kurtosis": 3.016,
+   "crest_factor": 4.023,
+   "BPFO_h1_snr": 2.199,
+   "BPFO_h2_snr": 2.275,
+   "BPFO_h3_snr": 2.376,
+   "BPFI_h1_snr": 2.16,
+   "BPFI_h2_snr": 2.376,
+   "BPFI_h3_snr": 2.381,
+   "2xBSF_h1_snr": 2.674,
+   "2xBSF_h2_snr": 2.55,
+   "2xBSF_h3_snr": 2.598
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "All fault-frequency SNR values (BPFO 2.2\u20132.4, BPFI 2.2\u20132.4, 2xBSF 2.6\u20132.7) fall within the normal noise band (2\u20135). No harmonic family is raised above baseline. Kurtosis \u2248 3.0 and crest factor \u2248 4.0 are consistent with Gaussian noise.",
+   "finding": "normal",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "normal",
+  "file": 99,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.055,
+   "kurtosis": 2.987,
+   "crest_factor": 4.136,
+   "BPFO_h1_snr": 2.436,
+   "BPFO_h2_snr": 2.471,
+   "BPFO_h3_snr": 2.201,
+   "BPFI_h1_snr": 1.875,
+   "BPFI_h2_snr": 2.201,
+   "BPFI_h3_snr": 1.516,
+   "2xBSF_h1_snr": 3.745,
+   "2xBSF_h2_snr": 2.304,
+   "2xBSF_h3_snr": 2.491
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "All SNR values across BPFO, BPFI, and 2xBSF families fall within the 1.5\u20133.7 range, consistent with noise floor (2\u20135). No harmonic family shows a coherent rise above baseline. Kurtosis (2.99) is Gaussian, crest factor (4.14) is unremarkable, and RMS (0.055 g) is low.",
+   "finding": "normal",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "normal",
+  "file": 100,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.055,
+   "kurtosis": 3.037,
+   "crest_factor": 4.214,
+   "BPFO_h1_snr": 1.963,
+   "BPFO_h2_snr": 2.612,
+   "BPFO_h3_snr": 3.101,
+   "BPFI_h1_snr": 1.779,
+   "BPFI_h2_snr": 3.101,
+   "BPFI_h3_snr": 2.356,
+   "2xBSF_h1_snr": 2.082,
+   "2xBSF_h2_snr": 2.302,
+   "2xBSF_h3_snr": 3.213
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "All SNR values across BPFO, BPFI, and 2xBSF families fall within the 1.8\u20133.2 range, indistinguishable from noise floor (2\u20135). No harmonic family shows a coherent rise above baseline. Kurtosis (3.04) and crest factor (4.21) are consistent with Gaussian noise. RMS is low at 0.055 g.",
+   "finding": "normal",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "normal",
+  "file": 99,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.055,
+   "kurtosis": 2.993,
+   "crest_factor": 4.208,
+   "BPFO_h1_snr": 1.837,
+   "BPFO_h2_snr": 3.777,
+   "BPFO_h3_snr": 2.631,
+   "BPFI_h1_snr": 2.064,
+   "BPFI_h2_snr": 2.631,
+   "BPFI_h3_snr": 1.869,
+   "2xBSF_h1_snr": 3.122,
+   "2xBSF_h2_snr": 2.732,
+   "2xBSF_h3_snr": 1.905
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "All SNR values across BPFO, BPFI, and 2xBSF families fall within the 1.8\u20133.8 range, consistent with noise floor (2\u20135). No fault family shows a clearly raised harmonic pattern. Kurtosis of 2.993 is essentially Gaussian, and RMS is low at 0.055 g.",
+   "finding": "normal",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "normal",
+  "file": 100,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.055,
+   "kurtosis": 3.057,
+   "crest_factor": 4.19,
+   "BPFO_h1_snr": 2.975,
+   "BPFO_h2_snr": 1.932,
+   "BPFO_h3_snr": 3.503,
+   "BPFI_h1_snr": 3.014,
+   "BPFI_h2_snr": 3.503,
+   "BPFI_h3_snr": 2.313,
+   "2xBSF_h1_snr": 3.642,
+   "2xBSF_h2_snr": 2.63,
+   "2xBSF_h3_snr": 2.483
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "All SNR values across BPFO, BPFI, and 2xBSF families fall within the 2\u20135 noise band. No harmonic family shows a coherent rise above the noise floor. Kurtosis (3.06) is Gaussian, and RMS/crest factor are unremarkable.",
+   "finding": "normal",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "normal",
+  "file": 99,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.055,
+   "kurtosis": 2.953,
+   "crest_factor": 4.147,
+   "BPFO_h1_snr": 2.58,
+   "BPFO_h2_snr": 2.659,
+   "BPFO_h3_snr": 2.321,
+   "BPFI_h1_snr": 2.28,
+   "BPFI_h2_snr": 2.321,
+   "BPFI_h3_snr": 2.196,
+   "2xBSF_h1_snr": 3.838,
+   "2xBSF_h2_snr": 2.662,
+   "2xBSF_h3_snr": 2.392
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "All SNR values fall within the 2\u20135 noise band. No fault family shows a raised harmonic pattern. BPFO (2.3\u20132.7) and BPFI (2.2\u20132.3) are flat and low. The 2\u00d7BSF h1 at 3.84 is the highest single value but its harmonics (2.66, 2.39) do not form a coherent family and remain within noise. Kurtosis (2.95) is Gaussian, crest factor (4.15) is unremarkable, and RMS (0.055 g) is low.",
+   "finding": "normal",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "normal",
+  "file": 100,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.055,
+   "kurtosis": 2.998,
+   "crest_factor": 4.05,
+   "BPFO_h1_snr": 2.193,
+   "BPFO_h2_snr": 2.891,
+   "BPFO_h3_snr": 1.81,
+   "BPFI_h1_snr": 2.368,
+   "BPFI_h2_snr": 1.81,
+   "BPFI_h3_snr": 2.19,
+   "2xBSF_h1_snr": 2.789,
+   "2xBSF_h2_snr": 1.745,
+   "2xBSF_h3_snr": 2.341
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "All SNR values across BPFO, BPFI, and 2xBSF families fall within the 1.7\u20132.9 range, indistinguishable from noise floor. No harmonic family is raised. Kurtosis \u2248 3.0 and crest factor \u2248 4.05 are consistent with Gaussian background vibration.",
+   "finding": "normal",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "normal",
+  "file": 99,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.055,
+   "kurtosis": 2.97,
+   "crest_factor": 4.289,
+   "BPFO_h1_snr": 3.66,
+   "BPFO_h2_snr": 2.047,
+   "BPFO_h3_snr": 2.203,
+   "BPFI_h1_snr": 2.782,
+   "BPFI_h2_snr": 2.203,
+   "BPFI_h3_snr": 2.173,
+   "2xBSF_h1_snr": 2.786,
+   "2xBSF_h2_snr": 1.883,
+   "2xBSF_h3_snr": 2.488
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "All SNR values across BPFO, BPFI, and 2xBSF families (h1\u2013h3) fall within the 1.9\u20133.7 range, consistent with noise floor (2\u20135). No harmonic family shows a clear raised pattern. Kurtosis of 2.97 is Gaussian, and RMS is low.",
+   "finding": "normal",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "normal",
+  "file": 100,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.056,
+   "kurtosis": 3.042,
+   "crest_factor": 4.885,
+   "BPFO_h1_snr": 3.736,
+   "BPFO_h2_snr": 2.11,
+   "BPFO_h3_snr": 2.016,
+   "BPFI_h1_snr": 1.84,
+   "BPFI_h2_snr": 2.016,
+   "BPFI_h3_snr": 1.984,
+   "2xBSF_h1_snr": 2.242,
+   "2xBSF_h2_snr": 2.466,
+   "2xBSF_h3_snr": 2.622
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "All fault-frequency SNR values fall within the normal noise band (2\u20135). No harmonic family is raised: BPFO h1 is 3.74 with h2/h3 at ~2.0, BPFI and 2xBSF are all \u22642.6. Kurtosis (3.04) and crest factor (4.89) are consistent with Gaussian noise. RMS is low.",
+   "finding": "normal",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "normal",
+  "file": 99,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.055,
+   "kurtosis": 3.0,
+   "crest_factor": 4.306,
+   "BPFO_h1_snr": 2.587,
+   "BPFO_h2_snr": 1.96,
+   "BPFO_h3_snr": 2.273,
+   "BPFI_h1_snr": 2.0,
+   "BPFI_h2_snr": 2.276,
+   "BPFI_h3_snr": 1.735,
+   "2xBSF_h1_snr": 3.657,
+   "2xBSF_h2_snr": 2.645,
+   "2xBSF_h3_snr": 2.951
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "All fault-frequency SNR values fall within the normal noise range (2\u20135). No harmonic family is clearly raised: BPFO (2.6/2.0/2.3), BPFI (2.0/2.3/1.7), and 2xBSF (3.7/2.6/3.0) all lack the coherent multi-harmonic pattern expected from a real defect. Kurtosis of 3.0 is perfectly Gaussian, and crest factor (4.3) is unremarkable for a healthy bearing. RMS is low.",
+   "finding": "normal",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "normal",
+  "file": 100,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.055,
+   "kurtosis": 2.996,
+   "crest_factor": 4.062,
+   "BPFO_h1_snr": 3.227,
+   "BPFO_h2_snr": 3.515,
+   "BPFO_h3_snr": 3.08,
+   "BPFI_h1_snr": 3.123,
+   "BPFI_h2_snr": 3.08,
+   "BPFI_h3_snr": 2.391,
+   "2xBSF_h1_snr": 2.67,
+   "2xBSF_h2_snr": 2.332,
+   "2xBSF_h3_snr": 2.144
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "All SNR values across BPFO, BPFI, and 2xBSF families fall within the 2\u20135 noise band. No harmonic family is raised above noise. Kurtosis (2.996) is Gaussian, crest factor (4.06) is unremarkable, and RMS (0.055 g) is low.",
+   "finding": "normal",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "normal",
+  "file": 99,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.055,
+   "kurtosis": 2.97,
+   "crest_factor": 4.897,
+   "BPFO_h1_snr": 3.271,
+   "BPFO_h2_snr": 2.427,
+   "BPFO_h3_snr": 2.186,
+   "BPFI_h1_snr": 2.11,
+   "BPFI_h2_snr": 2.186,
+   "BPFI_h3_snr": 1.79,
+   "2xBSF_h1_snr": 4.085,
+   "2xBSF_h2_snr": 2.898,
+   "2xBSF_h3_snr": 3.038
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "All fault-frequency SNR values fall within the normal noise range (2\u20135). No harmonic family is clearly raised above the noise floor. Kurtosis (2.97) is Gaussian, and RMS is low.",
+   "finding": "normal",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "normal",
+  "file": 100,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.055,
+   "kurtosis": 3.037,
+   "crest_factor": 4.427,
+   "BPFO_h1_snr": 3.411,
+   "BPFO_h2_snr": 2.535,
+   "BPFO_h3_snr": 2.059,
+   "BPFI_h1_snr": 2.933,
+   "BPFI_h2_snr": 2.059,
+   "BPFI_h3_snr": 2.632,
+   "2xBSF_h1_snr": 3.778,
+   "2xBSF_h2_snr": 2.175,
+   "2xBSF_h3_snr": 3.077
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "All SNR values across BPFO, BPFI, and 2xBSF families fall within the 2\u20135 noise band. No harmonic family shows a coherent rise above the noise floor. Kurtosis (3.04) and crest factor (4.43) are consistent with Gaussian background noise. RMS is low.",
+   "finding": "normal",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "normal",
+  "file": 99,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.055,
+   "kurtosis": 2.926,
+   "crest_factor": 4.039,
+   "BPFO_h1_snr": 4.074,
+   "BPFO_h2_snr": 2.849,
+   "BPFO_h3_snr": 2.177,
+   "BPFI_h1_snr": 2.374,
+   "BPFI_h2_snr": 2.177,
+   "BPFI_h3_snr": 1.813,
+   "2xBSF_h1_snr": 2.553,
+   "2xBSF_h2_snr": 1.643,
+   "2xBSF_h3_snr": 2.607
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "BPFO_h1_snr=4.07 is only marginally above the noise ceiling (~5); h2 and h3 are indistinguishable from noise. BPFI and 2xBSF families are flat. Kurtosis=2.93 is Gaussian, crest factor=4.04 is unremarkable, and RMS is low. No harmonic family is clearly raised.",
+   "finding": "normal",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "normal",
+  "file": 100,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.055,
+   "kurtosis": 2.999,
+   "crest_factor": 4.06,
+   "BPFO_h1_snr": 2.878,
+   "BPFO_h2_snr": 3.411,
+   "BPFO_h3_snr": 2.785,
+   "BPFI_h1_snr": 2.549,
+   "BPFI_h2_snr": 2.785,
+   "BPFI_h3_snr": 2.223,
+   "2xBSF_h1_snr": 2.532,
+   "2xBSF_h2_snr": 2.22,
+   "2xBSF_h3_snr": 2.294
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "All fault-frequency SNR values (BPFO 2.8\u20133.4, BPFI 2.2\u20132.8, 2xBSF 2.2\u20132.5) sit within the normal noise band (2\u20135). No harmonic family is raised above its neighbors or above the noise floor. Kurtosis \u2248 3.0 and crest factor \u2248 4.1 are consistent with Gaussian background.",
+   "finding": "normal",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "normal",
+  "file": 99,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.055,
+   "kurtosis": 2.992,
+   "crest_factor": 4.885,
+   "BPFO_h1_snr": 1.279,
+   "BPFO_h2_snr": 2.046,
+   "BPFO_h3_snr": 2.353,
+   "BPFI_h1_snr": 2.078,
+   "BPFI_h2_snr": 2.353,
+   "BPFI_h3_snr": 2.135,
+   "2xBSF_h1_snr": 1.684,
+   "2xBSF_h2_snr": 2.32,
+   "2xBSF_h3_snr": 2.417
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "All SNR values across BPFO, BPFI, and 2xBSF families (h1\u2013h3) fall within the 1.3\u20132.4 range, indistinguishable from noise floor (2\u20135). No fault family shows a raised harmonic pattern. Kurtosis of 2.992 is essentially Gaussian, and RMS is low at 0.055 g.",
+   "finding": "normal",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "normal",
+  "file": 100,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.055,
+   "kurtosis": 3.115,
+   "crest_factor": 4.884,
+   "BPFO_h1_snr": 3.025,
+   "BPFO_h2_snr": 1.768,
+   "BPFO_h3_snr": 2.286,
+   "BPFI_h1_snr": 1.398,
+   "BPFI_h2_snr": 2.286,
+   "BPFI_h3_snr": 2.219,
+   "2xBSF_h1_snr": 2.871,
+   "2xBSF_h2_snr": 2.065,
+   "2xBSF_h3_snr": 2.767
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "All fault-frequency SNR values fall within the 1.4\u20133.0 range, indistinguishable from noise (typical 2\u20135). No harmonic family is raised: BPFO peaks at 3.0/1.8/2.3, BPFI at 1.4/2.3/2.2, and 2\u00d7BSF at 2.9/2.1/2.8 \u2014 none shows the coherent multi-harmonic rise expected for a real defect. Kurtosis (3.115) is Gaussian, crest factor (4.88) is unremarkable, and RMS (0.055 g) is low.",
+   "finding": "normal",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "normal",
+  "file": 99,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.055,
+   "kurtosis": 2.924,
+   "crest_factor": 4.047,
+   "BPFO_h1_snr": 3.61,
+   "BPFO_h2_snr": 3.018,
+   "BPFO_h3_snr": 2.721,
+   "BPFI_h1_snr": 2.765,
+   "BPFI_h2_snr": 2.721,
+   "BPFI_h3_snr": 2.069,
+   "2xBSF_h1_snr": 2.202,
+   "2xBSF_h2_snr": 2.364,
+   "2xBSF_h3_snr": 2.665
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "All SNR values across BPFO, BPFI, and 2xBSF families fall within the 2\u20135 noise band. No harmonic family is clearly raised above the noise floor. Kurtosis (2.92) and crest factor (4.05) are consistent with Gaussian background.",
+   "finding": "normal",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "normal",
+  "file": 100,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.055,
+   "kurtosis": 3.004,
+   "crest_factor": 4.069,
+   "BPFO_h1_snr": 2.866,
+   "BPFO_h2_snr": 2.198,
+   "BPFO_h3_snr": 2.687,
+   "BPFI_h1_snr": 2.08,
+   "BPFI_h2_snr": 2.687,
+   "BPFI_h3_snr": 2.363,
+   "2xBSF_h1_snr": 2.956,
+   "2xBSF_h2_snr": 2.447,
+   "2xBSF_h3_snr": 2.226
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "All SNR values across BPFO, BPFI, and 2\u00d7BSF families (h1\u2013h3) fall within the 2.1\u20133.0 range, indistinguishable from noise floor. No harmonic family is raised. Kurtosis \u2248 3.0 and crest factor \u2248 4.1 are consistent with Gaussian background.",
+   "finding": "normal",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "normal",
+  "file": 99,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.055,
+   "kurtosis": 2.989,
+   "crest_factor": 4.213,
+   "BPFO_h1_snr": 2.086,
+   "BPFO_h2_snr": 3.719,
+   "BPFO_h3_snr": 2.397,
+   "BPFI_h1_snr": 1.891,
+   "BPFI_h2_snr": 2.397,
+   "BPFI_h3_snr": 2.057,
+   "2xBSF_h1_snr": 3.046,
+   "2xBSF_h2_snr": 2.402,
+   "2xBSF_h3_snr": 2.021
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "All SNR values across BPFO, BPFI, and 2xBSF families fall within the 2\u20135 noise band. No harmonic family is clearly raised above the noise floor. Kurtosis (2.99) is Gaussian, and RMS/crest factor are unremarkable.",
+   "finding": "normal",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "normal",
+  "file": 100,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.056,
+   "kurtosis": 3.059,
+   "crest_factor": 4.885,
+   "BPFO_h1_snr": 3.106,
+   "BPFO_h2_snr": 2.227,
+   "BPFO_h3_snr": 2.111,
+   "BPFI_h1_snr": 1.677,
+   "BPFI_h2_snr": 1.671,
+   "BPFI_h3_snr": 2.906,
+   "2xBSF_h1_snr": 2.223,
+   "2xBSF_h2_snr": 1.912,
+   "2xBSF_h3_snr": 1.963
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "All SNR values across BPFO, BPFI, and 2xBSF families fall within the 1.7\u20133.1 range, consistent with noise floor (2\u20135). No harmonic family shows a clear, coherent rise. Kurtosis (3.06) is Gaussian, crest factor (4.89) is unremarkable, and RMS (0.056 g) is low.",
+   "finding": "normal",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "normal",
+  "file": 99,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.055,
+   "kurtosis": 2.981,
+   "crest_factor": 4.27,
+   "BPFO_h1_snr": 3.778,
+   "BPFO_h2_snr": 2.951,
+   "BPFO_h3_snr": 1.738,
+   "BPFI_h1_snr": 3.095,
+   "BPFI_h2_snr": 1.826,
+   "BPFI_h3_snr": 2.283,
+   "2xBSF_h1_snr": 2.605,
+   "2xBSF_h2_snr": 1.796,
+   "2xBSF_h3_snr": 2.636
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "All SNR values fall within the normal noise range (1.7\u20133.8). No fault family shows a clearly raised harmonic pattern. BPFO h1 at 3.78 is the highest single value but is still within noise-level expectation and lacks supporting harmonic structure (h2=2.95, h3=1.74). Kurtosis (2.98) is Gaussian, crest factor (4.27) is unremarkable, and RMS is low.",
+   "finding": "normal",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "normal",
+  "file": 100,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.056,
+   "kurtosis": 3.026,
+   "crest_factor": 4.901,
+   "BPFO_h1_snr": 2.924,
+   "BPFO_h2_snr": 2.289,
+   "BPFO_h3_snr": 2.393,
+   "BPFI_h1_snr": 2.179,
+   "BPFI_h2_snr": 2.393,
+   "BPFI_h3_snr": 1.947,
+   "2xBSF_h1_snr": 4.114,
+   "2xBSF_h2_snr": 2.171,
+   "2xBSF_h3_snr": 2.684
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "All fault-frequency SNR values fall within the normal noise range (2\u20135). No harmonic family is clearly raised: BPFO peaks at 2.9/2.3/2.4, BPFI at 2.2/2.4/1.9, and 2xBSF at 4.1/2.2/2.7 \u2014 the 2xBSF h1 value of 4.1 is at the upper edge of noise but lacks supporting harmonics (h2=2.2, h3=2.7). Kurtosis (3.03) and crest factor (4.9) are consistent with Gaussian noise. RMS is low.",
+   "finding": "normal",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "normal",
+  "file": 99,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.055,
+   "kurtosis": 2.974,
+   "crest_factor": 4.277,
+   "BPFO_h1_snr": 4.011,
+   "BPFO_h2_snr": 2.731,
+   "BPFO_h3_snr": 1.916,
+   "BPFI_h1_snr": 3.315,
+   "BPFI_h2_snr": 1.916,
+   "BPFI_h3_snr": 2.255,
+   "2xBSF_h1_snr": 2.476,
+   "2xBSF_h2_snr": 1.877,
+   "2xBSF_h3_snr": 2.61
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "All SNR values across BPFO, BPFI, and 2xBSF families fall within the 2\u20135 noise band. No harmonic family shows a coherent rise above baseline. Kurtosis (2.974) is Gaussian, and RMS is low.",
+   "finding": "normal",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "inner",
+  "file": 107,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.298,
+   "kurtosis": 5.563,
+   "crest_factor": 5.494,
+   "BPFO_h1_snr": 2.412,
+   "BPFO_h2_snr": 2.62,
+   "BPFO_h3_snr": 38.152,
+   "BPFI_h1_snr": 106.31,
+   "BPFI_h2_snr": 38.152,
+   "BPFI_h3_snr": 20.891,
+   "2xBSF_h1_snr": 6.103,
+   "2xBSF_h2_snr": 2.026,
+   "2xBSF_h3_snr": 10.047
+  },
+  "rules": "inner",
+  "qwen": {
+   "evidence": "BPFI family is strongly elevated: h1=106.3, h2=38.2, h3=20.9 \u2014 all far above the noise floor (2\u20135) and forming a clear harmonic series. BPFO h3=38.2 is anomalous but h1 and h2 are at noise level (2.4, 2.6), so this is not a coherent BPFO family; the h3 peak likely overlaps a BPFI harmonic. 2xBSF shows no consistent family (h1=6.1, h2=2.0, h3=10.0). Kurtosis=5.56 and crest factor=5.49 confirm impus",
+   "finding": "inner",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "inner",
+  "file": 211,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.505,
+   "kurtosis": 8.069,
+   "crest_factor": 7.172,
+   "BPFO_h1_snr": 5.333,
+   "BPFO_h2_snr": 3.159,
+   "BPFO_h3_snr": 57.789,
+   "BPFI_h1_snr": 94.687,
+   "BPFI_h2_snr": 57.789,
+   "BPFI_h3_snr": 37.742,
+   "2xBSF_h1_snr": 1.841,
+   "2xBSF_h2_snr": 8.08,
+   "2xBSF_h3_snr": 5.29
+  },
+  "rules": "inner",
+  "qwen": {
+   "evidence": "BPFI family is unambiguously raised: h1=94.7, h2=57.8, h3=37.7 \u2014 all far above noise floor and forming a strong harmonic series. BPFO h3=57.8 is also elevated, but this is likely spectral leakage or modulation sidebands from the dominant inner-race fault rather than an independent outer-race defect. 2\u00d7BSF harmonics are marginal (h2=8.1) and not a convincing family. Kurtosis=8.07 and crest factor=7",
+   "finding": "inner",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "inner",
+  "file": 108,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.313,
+   "kurtosis": 5.283,
+   "crest_factor": 4.802,
+   "BPFO_h1_snr": 3.478,
+   "BPFO_h2_snr": 2.703,
+   "BPFO_h3_snr": 47.12,
+   "BPFI_h1_snr": 113.892,
+   "BPFI_h2_snr": 47.12,
+   "BPFI_h3_snr": 17.642,
+   "2xBSF_h1_snr": 2.859,
+   "2xBSF_h2_snr": 4.141,
+   "2xBSF_h3_snr": 16.599
+  },
+  "rules": "inner",
+  "qwen": {
+   "evidence": "BPFI family is strongly elevated: h1=113.9, h2=47.1, h3=17.6 \u2014 a clear, high-amplitude harmonic series well above noise. BPFO h3 (47.1) is also raised, likely a spectral artifact or harmonic aliasing from the dominant BPFI energy. 2xBSF h3 (16.6) is borderline but lacks a consistent family. Kurtosis (5.28) and crest factor (4.80) confirm impulsive, non-Gaussian content consistent with localized sp",
+   "finding": "inner",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "inner",
+  "file": 212,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.439,
+   "kurtosis": 8.32,
+   "crest_factor": 6.827,
+   "BPFO_h1_snr": 5.881,
+   "BPFO_h2_snr": 1.708,
+   "BPFO_h3_snr": 49.451,
+   "BPFI_h1_snr": 83.336,
+   "BPFI_h2_snr": 49.451,
+   "BPFI_h3_snr": 29.279,
+   "2xBSF_h1_snr": 6.585,
+   "2xBSF_h2_snr": 14.333,
+   "2xBSF_h3_snr": 2.711
+  },
+  "rules": "inner",
+  "qwen": {
+   "evidence": "BPFI family is strongly raised across all three harmonics (h1=83.3, h2=49.5, h3=29.3), far above the noise floor. The harmonic roll-off pattern is consistent with a genuine inner-race defect. BPFO h3 (49.5) is elevated but h1 (5.9) and h2 (1.7) are marginal, likely a ghost or sideband artifact from the dominant BPFI energy. 2xBSF h2 (14.3) is mildly raised but the family is incomplete (h3=2.7).",
+   "finding": "inner",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "inner",
+  "file": 107,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.302,
+   "kurtosis": 5.577,
+   "crest_factor": 4.978,
+   "BPFO_h1_snr": 1.693,
+   "BPFO_h2_snr": 1.988,
+   "BPFO_h3_snr": 37.271,
+   "BPFI_h1_snr": 108.083,
+   "BPFI_h2_snr": 37.271,
+   "BPFI_h3_snr": 22.366,
+   "2xBSF_h1_snr": 7.566,
+   "2xBSF_h2_snr": 6.202,
+   "2xBSF_h3_snr": 9.869
+  },
+  "rules": "inner",
+  "qwen": {
+   "evidence": "BPFI family is strongly raised across all three harmonics (h1=108, h2=37, h3=22), far above the noise floor. The elevated kurtosis (5.58) and crest factor (4.98) are consistent with repetitive impacts. 2xBSF harmonics are mildly elevated (6\u201310) but not dominant. BPFO h3 (37) is likely a spectral alias of the BPFI h2 peak.",
+   "finding": "inner",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "inner",
+  "file": 211,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.505,
+   "kurtosis": 8.13,
+   "crest_factor": 7.172,
+   "BPFO_h1_snr": 4.048,
+   "BPFO_h2_snr": 3.621,
+   "BPFO_h3_snr": 57.796,
+   "BPFI_h1_snr": 93.988,
+   "BPFI_h2_snr": 57.796,
+   "BPFI_h3_snr": 37.766,
+   "2xBSF_h1_snr": 1.849,
+   "2xBSF_h2_snr": 9.311,
+   "2xBSF_h3_snr": 4.523
+  },
+  "rules": "inner",
+  "qwen": {
+   "evidence": "BPFI family is strongly raised across all three harmonics (h1=94.0, h2=57.8, h3=37.8), far exceeding the noise floor. Kurtosis (8.13) and crest factor (7.17) confirm impulsive impacts. BPFO h3 is elevated (57.8) but h1 and h2 are near noise, suggesting spectral leakage from the dominant BPFI source rather than an independent outer-race fault. 2xBSF is unremarkable.",
+   "finding": "inner",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "inner",
+  "file": 108,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.314,
+   "kurtosis": 5.282,
+   "crest_factor": 4.794,
+   "BPFO_h1_snr": 3.272,
+   "BPFO_h2_snr": 2.755,
+   "BPFO_h3_snr": 47.117,
+   "BPFI_h1_snr": 113.438,
+   "BPFI_h2_snr": 47.117,
+   "BPFI_h3_snr": 17.466,
+   "2xBSF_h1_snr": 2.967,
+   "2xBSF_h2_snr": 4.149,
+   "2xBSF_h3_snr": 16.778
+  },
+  "rules": "inner",
+  "qwen": {
+   "evidence": "BPFI family is strongly elevated across all three harmonics (h1=113.4, h2=47.1, h3=17.5), far above the noise floor. The h1\u2013h2 pattern is consistent with an inner-race defect. BPFO h3 (47.1) is raised but likely a spectral artifact or leakage from the dominant BPFI family; BPFO h1\u2013h2 remain at noise level. 2xBSF h3 (16.8) is mildly elevated but h1\u2013h2 are normal, insufficient to call a ball fault.",
+   "finding": "inner",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "inner",
+  "file": 212,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.453,
+   "kurtosis": 7.835,
+   "crest_factor": 7.118,
+   "BPFO_h1_snr": 7.887,
+   "BPFO_h2_snr": 3.353,
+   "BPFO_h3_snr": 53.463,
+   "BPFI_h1_snr": 85.778,
+   "BPFI_h2_snr": 53.463,
+   "BPFI_h3_snr": 30.743,
+   "2xBSF_h1_snr": 4.717,
+   "2xBSF_h2_snr": 13.742,
+   "2xBSF_h3_snr": 2.865
+  },
+  "rules": "inner",
+  "qwen": {
+   "evidence": "BPFI family is strongly elevated across all three harmonics (85.8, 53.5, 30.7), far above the noise floor. BPFO h3 (53.5) is also raised, likely a spectral artifact or cross-modulation from the dominant inner-race source. 2xBSF h2 (13.7) is marginal but not a coherent family. Kurtosis (7.8) and crest factor (7.1) confirm strong impulsiveness consistent with a localized inner-race defect.",
+   "finding": "inner",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "inner",
+  "file": 107,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.301,
+   "kurtosis": 5.535,
+   "crest_factor": 5.174,
+   "BPFO_h1_snr": 1.065,
+   "BPFO_h2_snr": 2.678,
+   "BPFO_h3_snr": 38.231,
+   "BPFI_h1_snr": 110.364,
+   "BPFI_h2_snr": 38.231,
+   "BPFI_h3_snr": 23.522,
+   "2xBSF_h1_snr": 7.192,
+   "2xBSF_h2_snr": 5.064,
+   "2xBSF_h3_snr": 11.27
+  },
+  "rules": "inner",
+  "qwen": {
+   "evidence": "BPFI family is strongly elevated across all three harmonics (h1=110.4, h2=38.2, h3=23.5), far above the noise floor (2\u20135). The h1 peak at 110 is exceptionally high. Kurtosis (5.54) and crest factor (5.17) confirm impulsive, non-Gaussian content consistent with an inner-race defect. BPFO h3 (38.2) is also raised, likely a spectral artifact or sideband overlap from the dominant BPFI energy. 2xBSF SN",
+   "finding": "inner",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "inner",
+  "file": 211,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.491,
+   "kurtosis": 7.922,
+   "crest_factor": 6.23,
+   "BPFO_h1_snr": 4.559,
+   "BPFO_h2_snr": 3.157,
+   "BPFO_h3_snr": 59.19,
+   "BPFI_h1_snr": 97.167,
+   "BPFI_h2_snr": 59.19,
+   "BPFI_h3_snr": 40.601,
+   "2xBSF_h1_snr": 2.951,
+   "2xBSF_h2_snr": 9.317,
+   "2xBSF_h3_snr": 6.26
+  },
+  "rules": "inner",
+  "qwen": {
+   "evidence": "BPFI family is strongly elevated across all three harmonics (h1=97.2, h2=59.2, h3=40.6), far above the noise floor (2\u20135). The harmonic structure is consistent with an inner-race defect. BPFO h3 (59.2) is also raised, likely a spectral artifact or interference from the dominant BPFI family. 2xBSF shows only marginal elevation (h2=9.3), insufficient for a ball-fault call. Kurtosis (7.9) and crest (6",
+   "finding": "inner",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "inner",
+  "file": 108,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.317,
+   "kurtosis": 5.408,
+   "crest_factor": 5.258,
+   "BPFO_h1_snr": 2.664,
+   "BPFO_h2_snr": 2.569,
+   "BPFO_h3_snr": 42.383,
+   "BPFI_h1_snr": 103.824,
+   "BPFI_h2_snr": 42.383,
+   "BPFI_h3_snr": 15.977,
+   "2xBSF_h1_snr": 3.366,
+   "2xBSF_h2_snr": 2.989,
+   "2xBSF_h3_snr": 14.079
+  },
+  "rules": "inner",
+  "qwen": {
+   "evidence": "BPFI family is strongly elevated across all three harmonics (h1=103.8, h2=42.4, h3=16.0), far above the noise floor of 2-5. Kurtosis (5.4) and crest factor (5.3) confirm impulsive impacts. BPFO h3 (42.4) is likely a spectral overlap with the BPFI family rather than an independent outer-race indicator. 2xBSF harmonics are marginal and consistent with a weak ball-fault signature or leakage from the ",
+   "finding": "inner",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "inner",
+  "file": 212,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.44,
+   "kurtosis": 8.737,
+   "crest_factor": 6.972,
+   "BPFO_h1_snr": 2.707,
+   "BPFO_h2_snr": 4.612,
+   "BPFO_h3_snr": 48.922,
+   "BPFI_h1_snr": 78.144,
+   "BPFI_h2_snr": 48.922,
+   "BPFI_h3_snr": 28.512,
+   "2xBSF_h1_snr": 2.363,
+   "2xBSF_h2_snr": 11.209,
+   "2xBSF_h3_snr": 2.191
+  },
+  "rules": "inner",
+  "qwen": {
+   "evidence": "BPFI family is strongly raised across all three harmonics (78.1, 48.9, 28.5), far above the noise floor. BPFO h3 is also elevated (48.9), likely a spectral artifact or sideband of the dominant BPFI source. 2xBSF h2 shows a modest rise (11.2) but h1 and h3 are at noise level, insufficient for a ball-fault diagnosis. Kurtosis of 8.7 and crest factor of 7.0 confirm strong impulsiveness consistentwith",
+   "finding": "inner",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "inner",
+  "file": 107,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.301,
+   "kurtosis": 5.567,
+   "crest_factor": 5.169,
+   "BPFO_h1_snr": 1.21,
+   "BPFO_h2_snr": 2.733,
+   "BPFO_h3_snr": 37.731,
+   "BPFI_h1_snr": 109.035,
+   "BPFI_h2_snr": 37.731,
+   "BPFI_h3_snr": 23.381,
+   "2xBSF_h1_snr": 7.452,
+   "2xBSF_h2_snr": 4.598,
+   "2xBSF_h3_snr": 10.773
+  },
+  "rules": "inner",
+  "qwen": {
+   "evidence": "BPFI family is strongly raised across all three harmonics (h1=109, h2=38, h3=23), far above the noise floor. The elevated kurtosis (5.57) and crest factor (5.17) are consistent with impulsive impacts from a localized inner-race defect. BPFO harmonics are not clearly raised as a family (h1=1.2, h2=2.7 are noise-level; h3=37.7 is likely a spectral artifact or aliasing from the dominant BPFI energy).",
+   "finding": "inner",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "inner",
+  "file": 211,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.508,
+   "kurtosis": 8.092,
+   "crest_factor": 7.127,
+   "BPFO_h1_snr": 5.06,
+   "BPFO_h2_snr": 3.261,
+   "BPFO_h3_snr": 57.722,
+   "BPFI_h1_snr": 94.355,
+   "BPFI_h2_snr": 57.722,
+   "BPFI_h3_snr": 37.598,
+   "2xBSF_h1_snr": 1.848,
+   "2xBSF_h2_snr": 8.255,
+   "2xBSF_h3_snr": 5.118
+  },
+  "rules": "inner",
+  "qwen": {
+   "evidence": "BPFI family is strongly raised across all three harmonics (h1=94.4, h2=57.7, h3=37.6), far above the noise floor. The elevated kurtosis (8.09) and crest factor (7.13) confirm impulsive, periodic impacts consistent with an inner-race defect. BPFO h3 (57.7) is likely a spectral artifact or harmonic alias of the dominant BPFI component rather than an independent outer-race fault, as h1 and h2 remain ",
+   "finding": "inner",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "inner",
+  "file": 108,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.313,
+   "kurtosis": 5.203,
+   "crest_factor": 4.728,
+   "BPFO_h1_snr": 4.03,
+   "BPFO_h2_snr": 3.645,
+   "BPFO_h3_snr": 46.287,
+   "BPFI_h1_snr": 112.494,
+   "BPFI_h2_snr": 46.287,
+   "BPFI_h3_snr": 16.611,
+   "2xBSF_h1_snr": 6.003,
+   "2xBSF_h2_snr": 4.185,
+   "2xBSF_h3_snr": 15.348
+  },
+  "rules": "inner",
+  "qwen": {
+   "evidence": "BPFI family is strongly elevated across all three harmonics (h1=112.5, h2=46.3, h3=16.6), far above the noise floor (2\u20135). The harmonic structure is consistent with an inner-race defect. BPFO h3 (46.3) is also raised but likely a spectral artifact or sideband of the dominant BPFI energy; BPFO h1 and h2 remain at noise level. 2xBSF h3 (15.3) is mildly elevated but the family is incomplete and weak.",
+   "finding": "inner",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "inner",
+  "file": 212,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.436,
+   "kurtosis": 8.129,
+   "crest_factor": 6.88,
+   "BPFO_h1_snr": 6.539,
+   "BPFO_h2_snr": 2.756,
+   "BPFO_h3_snr": 50.096,
+   "BPFI_h1_snr": 81.405,
+   "BPFI_h2_snr": 50.096,
+   "BPFI_h3_snr": 26.745,
+   "2xBSF_h1_snr": 3.372,
+   "2xBSF_h2_snr": 14.615,
+   "2xBSF_h3_snr": 2.866
+  },
+  "rules": "inner",
+  "qwen": {
+   "evidence": "BPFI family is strongly raised across all three harmonics (81.4, 50.1, 26.7), far above the noise floor. The BPFO h3 peak (50.1) is likely a harmonic alias of the dominant BPFI signal. 2xBSF h2 (14.6) is mildly elevated but isolated, possibly a secondary effect. Kurtosis (8.13) and crest factor (6.88) confirm strong impulsive content consistent with a localized inner-race defect.",
+   "finding": "inner",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "inner",
+  "file": 107,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.3,
+   "kurtosis": 5.558,
+   "crest_factor": 5.003,
+   "BPFO_h1_snr": 1.375,
+   "BPFO_h2_snr": 1.427,
+   "BPFO_h3_snr": 37.465,
+   "BPFI_h1_snr": 110.659,
+   "BPFI_h2_snr": 37.465,
+   "BPFI_h3_snr": 22.732,
+   "2xBSF_h1_snr": 8.099,
+   "2xBSF_h2_snr": 6.912,
+   "2xBSF_h3_snr": 10.528
+  },
+  "rules": "inner",
+  "qwen": {
+   "evidence": "BPFI family is unambiguously raised: h1 SNR = 110.7, h2 = 37.5, h3 = 22.7 \u2014 all far above the noise floor (2\u20135) and forming a clear harmonic series. The elevated kurtosis (5.56) and crest factor (5.0) are consistent with the impulsive impacts of an inner-race defect. The 2\u00d7BSF family (7\u201310.5) is mildly elevated, which is expected as ball-passing frequencies are modulated by the inner-race fault. A",
+   "finding": "inner",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "inner",
+  "file": 211,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.511,
+   "kurtosis": 8.215,
+   "crest_factor": 7.08,
+   "BPFO_h1_snr": 4.056,
+   "BPFO_h2_snr": 3.749,
+   "BPFO_h3_snr": 55.57,
+   "BPFI_h1_snr": 91.607,
+   "BPFI_h2_snr": 55.57,
+   "BPFI_h3_snr": 37.13,
+   "2xBSF_h1_snr": 2.041,
+   "2xBSF_h2_snr": 9.734,
+   "2xBSF_h3_snr": 4.143
+  },
+  "rules": "inner",
+  "qwen": {
+   "evidence": "BPFI family is strongly raised across all three harmonics (h1=91.6, h2=55.6, h3=37.1), far above the noise floor. Kurtosis (8.2) and crest factor (7.1) confirm impulsive impacts. BPFO h3 (55.6) is elevated but h1/h2 are near noise, likely spectral leakage from the dominant BPFI source. 2xBSF is unremarkable.",
+   "finding": "inner",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "inner",
+  "file": 108,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.319,
+   "kurtosis": 5.395,
+   "crest_factor": 5.221,
+   "BPFO_h1_snr": 1.692,
+   "BPFO_h2_snr": 2.668,
+   "BPFO_h3_snr": 45.567,
+   "BPFI_h1_snr": 109.755,
+   "BPFI_h2_snr": 45.567,
+   "BPFI_h3_snr": 16.573,
+   "2xBSF_h1_snr": 3.614,
+   "2xBSF_h2_snr": 2.829,
+   "2xBSF_h3_snr": 15.412
+  },
+  "rules": "inner",
+  "qwen": {
+   "evidence": "BPFI family is strongly raised across all three harmonics (h1=109.8, h2=45.6, h3=16.6), far above the noise floor. Kurtosis (5.4) and crest factor (5.2) confirm impulsive impacts consistent with inner-race spalling. BPFO h3 (45.6) is elevated but likely a spectral artifact or leakage from the dominant BPFI family; BPFO h1\u2013h2 are at noise level. 2xBSF h3 (15.4) is marginal but h1\u2013h2 are unremarked,",
+   "finding": "inner",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "inner",
+  "file": 212,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.437,
+   "kurtosis": 8.189,
+   "crest_factor": 6.934,
+   "BPFO_h1_snr": 6.085,
+   "BPFO_h2_snr": 3.416,
+   "BPFO_h3_snr": 52.376,
+   "BPFI_h1_snr": 83.151,
+   "BPFI_h2_snr": 52.376,
+   "BPFI_h3_snr": 25.605,
+   "2xBSF_h1_snr": 3.136,
+   "2xBSF_h2_snr": 15.153,
+   "2xBSF_h3_snr": 2.733
+  },
+  "rules": "inner",
+  "qwen": {
+   "evidence": "BPFI family is strongly raised across all three harmonics (h1=83.2, h2=52.4, h3=25.6), far above the noise floor. Kurtosis (8.19) and crest factor (6.93) confirm impulsive impacts. BPFO h3 (52.4) is elevated but h1 and h2 are marginal, likely spectral leakage from the dominant BPFI source. 2xBSF h2 (15.2) is mildly raised but h1 and h3 are at noise level \u2014 not a convincing ball-fault family.",
+   "finding": "inner",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "inner",
+  "file": 107,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.3,
+   "kurtosis": 5.644,
+   "crest_factor": 5.284,
+   "BPFO_h1_snr": 1.584,
+   "BPFO_h2_snr": 1.939,
+   "BPFO_h3_snr": 37.567,
+   "BPFI_h1_snr": 106.123,
+   "BPFI_h2_snr": 37.567,
+   "BPFI_h3_snr": 22.777,
+   "2xBSF_h1_snr": 8.01,
+   "2xBSF_h2_snr": 3.929,
+   "2xBSF_h3_snr": 9.076
+  },
+  "rules": "inner",
+  "qwen": {
+   "evidence": "BPFI family is strongly raised across all three harmonics (h1=106, h2=38, h3=23), far above the noise floor. The elevated kurtosis (5.64) and crest factor (5.28) confirm impulsive impacts consistent with an inner-race defect. BPFO h3 (37.6) is likely a spectral artifact or harmonic overlap rather than an independent outer-race fault, given h1 and h2 are at noise level. 2xBSF values are marginal.",
+   "finding": "inner",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "inner",
+  "file": 211,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.47,
+   "kurtosis": 7.778,
+   "crest_factor": 6.393,
+   "BPFO_h1_snr": 7.835,
+   "BPFO_h2_snr": 3.718,
+   "BPFO_h3_snr": 63.153,
+   "BPFI_h1_snr": 104.967,
+   "BPFI_h2_snr": 63.153,
+   "BPFI_h3_snr": 40.48,
+   "2xBSF_h1_snr": 3.036,
+   "2xBSF_h2_snr": 16.073,
+   "2xBSF_h3_snr": 6.168
+  },
+  "rules": "inner",
+  "qwen": {
+   "evidence": "BPFI family is strongly elevated across all three harmonics (h1=105, h2=63, h3=40), far above the noise floor. BPFO h3 is also raised (63), likely a spectral artifact or interaction. 2xBSF h2 shows a moderate bump (16) but h1 and h3 are near noise. Kurtosis (7.8) and crest factor (6.4) confirm impulsive content consistent with a localized inner-race defect.",
+   "finding": "inner",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "inner",
+  "file": 108,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.314,
+   "kurtosis": 5.211,
+   "crest_factor": 4.723,
+   "BPFO_h1_snr": 3.791,
+   "BPFO_h2_snr": 3.668,
+   "BPFO_h3_snr": 46.166,
+   "BPFI_h1_snr": 112.376,
+   "BPFI_h2_snr": 46.166,
+   "BPFI_h3_snr": 16.572,
+   "2xBSF_h1_snr": 6.104,
+   "2xBSF_h2_snr": 4.25,
+   "2xBSF_h3_snr": 15.3
+  },
+  "rules": "inner",
+  "qwen": {
+   "evidence": "BPFI family is strongly elevated across all three harmonics (h1=112.4, h2=46.2, h3=16.6), far above the noise floor (2\u20135). The h1 peak is exceptionally high, consistent with a dominant inner-race defect. BPFO h3 (46.2) is also raised, likely a spectral artifact or cross-coupling from the strong BPFI energy. 2xBSF h3 (15.3) is mildly elevated but the family is not coherently raised. Kurtosis (5.21)",
+   "finding": "inner",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "inner",
+  "file": 212,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.437,
+   "kurtosis": 8.178,
+   "crest_factor": 6.946,
+   "BPFO_h1_snr": 6.25,
+   "BPFO_h2_snr": 3.238,
+   "BPFO_h3_snr": 51.289,
+   "BPFI_h1_snr": 81.787,
+   "BPFI_h2_snr": 51.289,
+   "BPFI_h3_snr": 25.164,
+   "2xBSF_h1_snr": 3.12,
+   "2xBSF_h2_snr": 14.983,
+   "2xBSF_h3_snr": 2.72
+  },
+  "rules": "inner",
+  "qwen": {
+   "evidence": "BPFI family is strongly elevated across all three harmonics (81.8, 51.3, 25.2), far above the noise floor. BPFO h3 is also high (51.3) but h1 and h2 are marginal, likely spectral leakage from the dominant BPFI source. 2xBSF h2 is moderately raised (15.0) but h1 and h3 are at noise level, consistent with a weak secondary manifestation. Kurtosis (8.18) and crest factor (6.95) confirm strong impulsiv",
+   "finding": "inner",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "inner",
+  "file": 107,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.298,
+   "kurtosis": 5.59,
+   "crest_factor": 5.485,
+   "BPFO_h1_snr": 2.585,
+   "BPFO_h2_snr": 3.037,
+   "BPFO_h3_snr": 38.093,
+   "BPFI_h1_snr": 107.284,
+   "BPFI_h2_snr": 38.093,
+   "BPFI_h3_snr": 20.919,
+   "2xBSF_h1_snr": 6.133,
+   "2xBSF_h2_snr": 2.492,
+   "2xBSF_h3_snr": 10.549
+  },
+  "rules": "inner",
+  "qwen": {
+   "evidence": "BPFI family is strongly elevated across all three harmonics (h1=107.3, h2=38.1, h3=20.9), far above the noise floor (2\u20135). The h1 peak at ~107 is exceptionally high and the harmonic roll-off is consistent with a genuine inner-race defect. Kurtosis (5.59) and crest factor (5.49) confirm impulsive content. BPFO h3 (38.1) is raised but likely a spectral artifact or leakage from the dominant BPFI peak",
+   "finding": "inner",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "ball",
+  "file": 120,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.146,
+   "kurtosis": 2.779,
+   "crest_factor": 3.913,
+   "BPFO_h1_snr": 3.776,
+   "BPFO_h2_snr": 8.472,
+   "BPFO_h3_snr": 3.209,
+   "BPFI_h1_snr": 10.64,
+   "BPFI_h2_snr": 5.973,
+   "BPFI_h3_snr": 5.575,
+   "2xBSF_h1_snr": 5.371,
+   "2xBSF_h2_snr": 2.468,
+   "2xBSF_h3_snr": 9.038
+  },
+  "rules": "inner",
+  "qwen": {
+   "evidence": "BPFI family shows a clear raised harmonic set: h1=10.6, h2=6.0, h3=5.6 \u2014 all well above the noise floor (2\u20135) and mutually consistent. BPFO h2=8.5 is elevated but h1 and h3 are near noise, so it is not a convincing family. 2xBSF h3=9.0 is isolated without support from h1/h2, likely a spurious peak. Kurtosis (2.78) and crest factor (3.91) are near-normal, suggesting an early-stage defect.",
+   "finding": "inner",
+   "confidence": "medium"
+  }
+ },
+ {
+  "label": "ball",
+  "file": 224,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.109,
+   "kurtosis": 3.467,
+   "crest_factor": 5.859,
+   "BPFO_h1_snr": 8.794,
+   "BPFO_h2_snr": 2.21,
+   "BPFO_h3_snr": 10.165,
+   "BPFI_h1_snr": 14.364,
+   "BPFI_h2_snr": 10.165,
+   "BPFI_h3_snr": 2.67,
+   "2xBSF_h1_snr": 2.54,
+   "2xBSF_h2_snr": 2.624,
+   "2xBSF_h3_snr": 4.418
+  },
+  "rules": "inner",
+  "qwen": {
+   "evidence": "BPFI family is clearly raised: h1 SNR = 14.4 and h2 SNR = 10.2, both well above the noise band (2\u20135). h3 is marginal (2.7). BPFO h1 (8.8) and h3 (10.2) are also elevated, but h2 is at noise level (2.2), making the BPFO family inconsistent. 2xBSF harmonics are all within noise. Kurtosis (3.47) and crest factor (5.86) are mildly elevated, consistent with localized impacts.",
+   "finding": "inner",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "ball",
+  "file": 121,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.157,
+   "kurtosis": 2.84,
+   "crest_factor": 4.003,
+   "BPFO_h1_snr": 3.136,
+   "BPFO_h2_snr": 6.318,
+   "BPFO_h3_snr": 3.102,
+   "BPFI_h1_snr": 8.397,
+   "BPFI_h2_snr": 3.102,
+   "BPFI_h3_snr": 5.41,
+   "2xBSF_h1_snr": 3.317,
+   "2xBSF_h2_snr": 2.468,
+   "2xBSF_h3_snr": 2.619
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "BPFI family shows a clear raised harmonic pattern: h1=8.4, h3=5.4, both well above the noise floor (2\u20135), with h2=3.1 at the boundary. This is a coherent family of three harmonics, not isolated noise peaks. BPFO h2=6.3 is elevated but h1 and h3 are at noise level, making that family less convincing on its own. 2xBSF is entirely within noise. Kurtosis (2.84) is near-Gaussian and RMS is low, so the ",
+   "finding": "inner",
+   "confidence": "medium"
+  }
+ },
+ {
+  "label": "ball",
+  "file": 225,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.119,
+   "kurtosis": 3.115,
+   "crest_factor": 4.147,
+   "BPFO_h1_snr": 7.225,
+   "BPFO_h2_snr": 3.143,
+   "BPFO_h3_snr": 11.816,
+   "BPFI_h1_snr": 11.877,
+   "BPFI_h2_snr": 11.816,
+   "BPFI_h3_snr": 2.289,
+   "2xBSF_h1_snr": 2.866,
+   "2xBSF_h2_snr": 2.648,
+   "2xBSF_h3_snr": 5.592
+  },
+  "rules": "inner",
+  "qwen": {
+   "evidence": "BPFI family shows strong, consistent elevation: h1=11.9 and h2=11.8 both well above noise, with h3=2.3 (h3 can be weak for inner race). BPFO h1=7.2 and h3=11.8 are raised but h2=3.1 is marginal, making the BPFO family less coherent. 2xBSF is entirely within noise range. Kurtosis (3.1) and crest factor (4.1) are near-normal, suggesting an early-stage defect before significant impulsivity develops.",
+   "finding": "inner",
+   "confidence": "medium"
+  }
+ },
+ {
+  "label": "ball",
+  "file": 120,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.145,
+   "kurtosis": 2.875,
+   "crest_factor": 3.877,
+   "BPFO_h1_snr": 17.173,
+   "BPFO_h2_snr": 7.174,
+   "BPFO_h3_snr": 4.188,
+   "BPFI_h1_snr": 15.638,
+   "BPFI_h2_snr": 3.268,
+   "BPFI_h3_snr": 7.888,
+   "2xBSF_h1_snr": 8.022,
+   "2xBSF_h2_snr": 3.759,
+   "2xBSF_h3_snr": 4.538
+  },
+  "rules": "outer",
+  "qwen": {
+   "evidence": "BPFO family is clearly raised: h1=17.2, h2=7.2, h3=4.2 \u2014 a strong, decaying harmonic series well above the noise floor (2\u20135). BPFI h1=15.6 is also elevated but its harmonic pattern is less consistent (h2=3.3, h3=7.9), which can occur when an outer-race defect also modulates the inner-race frequency. 2xBSF harmonics are marginal (8.0, 3.8, 4.5) and do not form a convincing family. Kurtosis (2.88) \u2248",
+   "finding": "outer",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "ball",
+  "file": 224,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.108,
+   "kurtosis": 3.201,
+   "crest_factor": 4.383,
+   "BPFO_h1_snr": 7.178,
+   "BPFO_h2_snr": 2.996,
+   "BPFO_h3_snr": 10.83,
+   "BPFI_h1_snr": 14.513,
+   "BPFI_h2_snr": 10.83,
+   "BPFI_h3_snr": 2.801,
+   "2xBSF_h1_snr": 2.961,
+   "2xBSF_h2_snr": 2.951,
+   "2xBSF_h3_snr": 3.781
+  },
+  "rules": "inner",
+  "qwen": {
+   "evidence": "BPFI family is clearly raised: h1=14.5, h2=10.8, h3=2.8 \u2014 two strong harmonics well above noise. BPFO also shows elevation (h1=7.2, h3=10.8) but h2 is at noise level (3.0), making the family pattern inconsistent. 2xBSF is flat (all ~3). Kurtosis (3.2) and crest factor (4.4) are only mildly elevated, consistent with an early/moderate inner-race defect.",
+   "finding": "inner",
+   "confidence": "medium"
+  }
+ },
+ {
+  "label": "ball",
+  "file": 121,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.149,
+   "kurtosis": 2.913,
+   "crest_factor": 3.947,
+   "BPFO_h1_snr": 6.469,
+   "BPFO_h2_snr": 7.659,
+   "BPFO_h3_snr": 4.168,
+   "BPFI_h1_snr": 10.99,
+   "BPFI_h2_snr": 4.168,
+   "BPFI_h3_snr": 4.822,
+   "2xBSF_h1_snr": 4.604,
+   "2xBSF_h2_snr": 4.26,
+   "2xBSF_h3_snr": 5.322
+  },
+  "rules": "inner",
+  "qwen": {
+   "evidence": "BPFI family shows a clear raised harmonic pattern: h1 SNR=10.99 (well above noise), h2=4.17, h3=4.82. The strong fundamental with moderate harmonics is consistent with an inner race defect. BPFO family is mildly elevated (h1=6.47, h2=7.66) but lacks the dominant peak character of a primary fault. 2xBSF harmonics (4.6\u20135.3) are within noise range. Kurtosis=2.91 and crest factor=3.95 are near-normal,",
+   "finding": "inner",
+   "confidence": "medium"
+  }
+ },
+ {
+  "label": "ball",
+  "file": 225,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.117,
+   "kurtosis": 3.114,
+   "crest_factor": 4.204,
+   "BPFO_h1_snr": 4.368,
+   "BPFO_h2_snr": 4.516,
+   "BPFO_h3_snr": 12.428,
+   "BPFI_h1_snr": 12.394,
+   "BPFI_h2_snr": 12.428,
+   "BPFI_h3_snr": 3.159,
+   "2xBSF_h1_snr": 2.356,
+   "2xBSF_h2_snr": 3.473,
+   "2xBSF_h3_snr": 4.776
+  },
+  "rules": "inner",
+  "qwen": {
+   "evidence": "BPFI family shows a strong, coherent pair of raised harmonics (h1=12.4, h2=12.4) well above the noise floor, with h3 dropping back to 3.2 \u2014 a classic inner-race fault signature. BPFO h3 is also elevated (12.4) but h1 and h2 are near noise level, so the family is not consistently raised. Ball fault harmonics are all within normal noise range. Kurtosis (3.11) and crest factor (4.20) are near-Gauss, ",
+   "finding": "inner",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "ball",
+  "file": 120,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.145,
+   "kurtosis": 2.867,
+   "crest_factor": 3.849,
+   "BPFO_h1_snr": 17.484,
+   "BPFO_h2_snr": 6.725,
+   "BPFO_h3_snr": 4.187,
+   "BPFI_h1_snr": 16.67,
+   "BPFI_h2_snr": 3.244,
+   "BPFI_h3_snr": 8.083,
+   "2xBSF_h1_snr": 9.035,
+   "2xBSF_h2_snr": 4.854,
+   "2xBSF_h3_snr": 4.402
+  },
+  "rules": "outer",
+  "qwen": {
+   "evidence": "BPFO family is clearly raised: h1 SNR = 17.5, h2 = 6.7, h3 = 4.2 \u2014 a monotonic harmonic series well above the noise floor (2\u20135). BPFI h1 (16.7) and h3 (8.1) are also elevated, but this is expected because BPFI harmonics can overlap or alias near BPFO peaks in a single-spectrum analysis. The 2\u00d7BSF family (9.0 / 4.9 / 4.4) is only marginally above noise and lacks a convincing harmonic structure. RMS",
+   "finding": "outer",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "ball",
+  "file": 224,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.107,
+   "kurtosis": 3.244,
+   "crest_factor": 4.513,
+   "BPFO_h1_snr": 7.61,
+   "BPFO_h2_snr": 2.878,
+   "BPFO_h3_snr": 11.328,
+   "BPFI_h1_snr": 16.871,
+   "BPFI_h2_snr": 11.328,
+   "BPFI_h3_snr": 2.763,
+   "2xBSF_h1_snr": 1.603,
+   "2xBSF_h2_snr": 3.797,
+   "2xBSF_h3_snr": 4.803
+  },
+  "rules": "inner",
+  "qwen": {
+   "evidence": "BPFI family is clearly raised: h1 SNR = 16.9 and h2 SNR = 11.3, both well above the noise band (2\u20135). h3 is marginal (2.8). The BPFO family shows a mixed picture \u2014 h1 (7.6) and h3 (11.3) are elevated but h2 (2.9) sits at noise level, which is inconsistent with a genuine outer-race fault (harmonics should rise or at least persist). This pattern is consistent with spectral leakage or cross-modulated",
+   "finding": "inner",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "ball",
+  "file": 121,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.152,
+   "kurtosis": 2.915,
+   "crest_factor": 3.889,
+   "BPFO_h1_snr": 4.237,
+   "BPFO_h2_snr": 8.265,
+   "BPFO_h3_snr": 4.043,
+   "BPFI_h1_snr": 10.389,
+   "BPFI_h2_snr": 4.043,
+   "BPFI_h3_snr": 4.891,
+   "2xBSF_h1_snr": 3.366,
+   "2xBSF_h2_snr": 4.772,
+   "2xBSF_h3_snr": 5.08
+  },
+  "rules": "inner",
+  "qwen": {
+   "evidence": "BPFI family shows a clear raised pattern: h1 SNR=10.4 (well above noise), h2=4.0, h3=4.9. The strong fundamental with moderate harmonics is consistent with an inner-race defect. BPFO h2=8.3 is elevated but its h1 and h3 are near noise floor, making a coherent outer-race family less convincing. 2xBSF values are all in the 3\u20135 range, indistinguishable from noise. Kurtosis=2.92 and crest factor=3.89,",
+   "finding": "inner",
+   "confidence": "medium"
+  }
+ },
+ {
+  "label": "ball",
+  "file": 225,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.119,
+   "kurtosis": 3.097,
+   "crest_factor": 3.903,
+   "BPFO_h1_snr": 4.666,
+   "BPFO_h2_snr": 4.387,
+   "BPFO_h3_snr": 12.342,
+   "BPFI_h1_snr": 10.87,
+   "BPFI_h2_snr": 12.342,
+   "BPFI_h3_snr": 3.406,
+   "2xBSF_h1_snr": 4.241,
+   "2xBSF_h2_snr": 2.011,
+   "2xBSF_h3_snr": 4.952
+  },
+  "rules": "inner",
+  "qwen": {
+   "evidence": "BPFI family shows a clear raised harmonic pattern: h1=10.87 and h2=12.34, both well above the noise floor (2\u20135). h3 is low (3.4) but the first two harmonics are strong and consistent with an inner-race defect. BPFO h3=12.34 is elevated but h1 and h2 are near noise (4.7, 4.4), so the family is not coherently raised. 2xBSF harmonics are all in the noise range. Kurtosis (3.1) and crest factor (3.9) \u2014",
+   "finding": "inner",
+   "confidence": "medium"
+  }
+ },
+ {
+  "label": "ball",
+  "file": 120,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.146,
+   "kurtosis": 2.85,
+   "crest_factor": 3.852,
+   "BPFO_h1_snr": 17.208,
+   "BPFO_h2_snr": 7.768,
+   "BPFO_h3_snr": 4.117,
+   "BPFI_h1_snr": 15.81,
+   "BPFI_h2_snr": 3.831,
+   "BPFI_h3_snr": 8.16,
+   "2xBSF_h1_snr": 7.481,
+   "2xBSF_h2_snr": 2.182,
+   "2xBSF_h3_snr": 3.841
+  },
+  "rules": "outer",
+  "qwen": {
+   "evidence": "BPFO family is clearly raised: h1=17.2, h2=7.8, h3=4.1 \u2014 a strong, decaying harmonic series well above the noise floor (2\u20135). BPFI h1 is also elevated (15.8) but its harmonic pattern is less consistent (h2=3.8, h3=8.2), which can occur when an outer-race defect modulates the inner-race frequency. The 2xBSF family is marginal and not convincing. Kurtosis (2.85) is near-Gaussian, suggesting the impF",
+   "finding": "outer",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "ball",
+  "file": 224,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.108,
+   "kurtosis": 3.242,
+   "crest_factor": 4.479,
+   "BPFO_h1_snr": 7.864,
+   "BPFO_h2_snr": 2.704,
+   "BPFO_h3_snr": 10.943,
+   "BPFI_h1_snr": 16.892,
+   "BPFI_h2_snr": 10.943,
+   "BPFI_h3_snr": 2.624,
+   "2xBSF_h1_snr": 1.586,
+   "2xBSF_h2_snr": 3.201,
+   "2xBSF_h3_snr": 5.007
+  },
+  "rules": "inner",
+  "qwen": {
+   "evidence": "BPFI family is clearly raised: h1=16.9, h2=10.9, h3=2.6 \u2014 two strong harmonics well above noise. BPFO h1=7.9 and h3=10.9 are elevated but h2=2.7 is at noise level, suggesting the BPFO peaks may be spectral leakage or sideband energy from the dominant inner-race fault rather than an independent outer-race defect. 2xBSF is entirely within noise. Kurtosis (3.24) and crest factor (4.48) are only mild,",
+   "finding": "inner",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "ball",
+  "file": 121,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.154,
+   "kurtosis": 2.833,
+   "crest_factor": 3.979,
+   "BPFO_h1_snr": 5.28,
+   "BPFO_h2_snr": 7.592,
+   "BPFO_h3_snr": 7.162,
+   "BPFI_h1_snr": 7.326,
+   "BPFI_h2_snr": 7.162,
+   "BPFI_h3_snr": 4.157,
+   "2xBSF_h1_snr": 5.182,
+   "2xBSF_h2_snr": 3.933,
+   "2xBSF_h3_snr": 4.369
+  },
+  "rules": "outer",
+  "qwen": {
+   "evidence": "BPFO family shows a clear raised harmonic pattern: h1=5.28, h2=7.59, h3=7.16 \u2014 all well above the noise floor (2\u20135) and forming a consistent family. BPFI h1 (7.33) and h2 (7.16) are also elevated but h3 drops to 4.16, and these values overlap with the BPFO peaks, making it ambiguous whether the inner-race harmonics are independently raised or simply co-located with the outer-race family. The 2xBSF",
+   "finding": "outer",
+   "confidence": "medium"
+  }
+ },
+ {
+  "label": "ball",
+  "file": 225,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.12,
+   "kurtosis": 3.13,
+   "crest_factor": 4.778,
+   "BPFO_h1_snr": 4.68,
+   "BPFO_h2_snr": 4.404,
+   "BPFO_h3_snr": 12.403,
+   "BPFI_h1_snr": 10.919,
+   "BPFI_h2_snr": 12.403,
+   "BPFI_h3_snr": 3.429,
+   "2xBSF_h1_snr": 4.27,
+   "2xBSF_h2_snr": 2.013,
+   "2xBSF_h3_snr": 4.964
+  },
+  "rules": "inner",
+  "qwen": {
+   "evidence": "BPFI family shows a clear raised harmonic pattern: h1=10.9 and h2=12.4 are well above the noise floor (2\u20135), indicating a strong inner-race fault signature. BPFO h3=12.4 is elevated but h1 and h2 are marginal, so it is less convincing on its own. 2xBSF harmonics are all within noise range. Kurtosis (3.13) and crest factor (4.78) are near-normal, suggesting the fault is early-stage or moderate.",
+   "finding": "inner",
+   "confidence": "medium"
+  }
+ },
+ {
+  "label": "ball",
+  "file": 120,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.148,
+   "kurtosis": 2.817,
+   "crest_factor": 3.859,
+   "BPFO_h1_snr": 11.026,
+   "BPFO_h2_snr": 5.615,
+   "BPFO_h3_snr": 3.117,
+   "BPFI_h1_snr": 10.585,
+   "BPFI_h2_snr": 3.918,
+   "BPFI_h3_snr": 6.597,
+   "2xBSF_h1_snr": 4.273,
+   "2xBSF_h2_snr": 3.956,
+   "2xBSF_h3_snr": 5.336
+  },
+  "rules": "inner",
+  "qwen": {
+   "evidence": "BPFO family is clearly raised: h1 SNR = 11.0, h2 = 5.6, h3 = 3.1 \u2014 a monotonic harmonic series well above the noise floor (2\u20135). BPFI family also shows elevation (h1 = 10.6, h3 = 6.6) but with a non-monotonic pattern (h2 dips to 3.9), which is consistent with spectral leakage or modulation from the dominant outer-race defect rather than an independent inner-race fault. 2\u00d7BSF harmonics (4.3, 4.0, 5",
+   "finding": "outer",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "ball",
+  "file": 224,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.106,
+   "kurtosis": 3.193,
+   "crest_factor": 4.779,
+   "BPFO_h1_snr": 7.638,
+   "BPFO_h2_snr": 3.222,
+   "BPFO_h3_snr": 8.895,
+   "BPFI_h1_snr": 12.723,
+   "BPFI_h2_snr": 8.895,
+   "BPFI_h3_snr": 2.196,
+   "2xBSF_h1_snr": 2.95,
+   "2xBSF_h2_snr": 2.104,
+   "2xBSF_h3_snr": 4.228
+  },
+  "rules": "inner",
+  "qwen": {
+   "evidence": "BPFI family is clearly raised: h1 SNR=12.7 and h2 SNR=8.9, both well above the noise floor (2\u20135). h3 is low (2.2), which is not uncommon. BPFO h1 (7.6) and h3 (8.9) are also elevated, but this can be a secondary effect of an inner-race defect modulating the outer race. 2xBSF harmonics are all within noise range (2.1\u20134.2), ruling out a ball fault. Kurtosis (3.19) and crest factor (4.78) are near-Ga",
+   "finding": "inner",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "ball",
+  "file": 121,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.157,
+   "kurtosis": 2.839,
+   "crest_factor": 4.008,
+   "BPFO_h1_snr": 3.171,
+   "BPFO_h2_snr": 6.238,
+   "BPFO_h3_snr": 3.091,
+   "BPFI_h1_snr": 8.42,
+   "BPFI_h2_snr": 3.091,
+   "BPFI_h3_snr": 5.411,
+   "2xBSF_h1_snr": 3.339,
+   "2xBSF_h2_snr": 2.468,
+   "2xBSF_h3_snr": 2.597
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "BPFI family shows a clear raised harmonic pattern: h1=8.42, h2=3.09, h3=5.41. The h1 peak is well above the noise floor (typical noise snr 2-5) and h3 is also elevated, forming a recognisable family. BPFO h2=6.24 is borderline but h1 and h3 are at noise level, so the family is not convincing. 2xBSF harmonics are all within noise range.",
+   "finding": "inner",
+   "confidence": "medium"
+  }
+ },
+ {
+  "label": "ball",
+  "file": 225,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.118,
+   "kurtosis": 3.101,
+   "crest_factor": 3.972,
+   "BPFO_h1_snr": 8.468,
+   "BPFO_h2_snr": 1.844,
+   "BPFO_h3_snr": 12.784,
+   "BPFI_h1_snr": 10.638,
+   "BPFI_h2_snr": 12.784,
+   "BPFI_h3_snr": 4.754,
+   "2xBSF_h1_snr": 3.422,
+   "2xBSF_h2_snr": 2.011,
+   "2xBSF_h3_snr": 4.923
+  },
+  "rules": "inner",
+  "qwen": {
+   "evidence": "BPFI family is clearly raised: h1=10.6, h2=12.8, h3=4.8 \u2014 all well above the noise floor (2\u20135) and forming a coherent harmonic series. BPFO h1 (8.5) and h3 (12.8) are elevated but h2 is at noise level (1.8), making the BPFO family incomplete and less convincing. 2xBSF harmonics are all within noise range. Kurtosis (3.1) and crest factor (3.97) are near-normal, suggesting the fault is early-stage.",
+   "finding": "inner",
+   "confidence": "medium"
+  }
+ },
+ {
+  "label": "ball",
+  "file": 120,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.147,
+   "kurtosis": 2.862,
+   "crest_factor": 3.843,
+   "BPFO_h1_snr": 17.689,
+   "BPFO_h2_snr": 8.514,
+   "BPFO_h3_snr": 3.807,
+   "BPFI_h1_snr": 16.976,
+   "BPFI_h2_snr": 4.49,
+   "BPFI_h3_snr": 8.4,
+   "2xBSF_h1_snr": 6.821,
+   "2xBSF_h2_snr": 1.969,
+   "2xBSF_h3_snr": 4.598
+  },
+  "rules": "outer",
+  "qwen": {
+   "evidence": "BPFO family: h1=17.7, h2=8.5, h3=3.8 \u2014 strong h1 and h2, h3 marginal. BPFI family: h1=17.0, h2=4.5, h3=8.4 \u2014 strong h1 and h3, h2 marginal. Both families show clearly raised harmonics well above the noise floor (2\u20135). 2xBSF is borderline (h1=6.8, h3=4.6) but not a coherent family. Kurtosis (2.86) is near-Gaussian, suggesting the fault is early-stage or the impacts are not yet strongly impulsive. R",
+   "finding": "outer",
+   "confidence": "medium"
+  }
+ },
+ {
+  "label": "ball",
+  "file": 224,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.106,
+   "kurtosis": 3.205,
+   "crest_factor": 4.785,
+   "BPFO_h1_snr": 7.785,
+   "BPFO_h2_snr": 3.199,
+   "BPFO_h3_snr": 9.013,
+   "BPFI_h1_snr": 12.772,
+   "BPFI_h2_snr": 9.013,
+   "BPFI_h3_snr": 2.295,
+   "2xBSF_h1_snr": 2.92,
+   "2xBSF_h2_snr": 2.075,
+   "2xBSF_h3_snr": 4.277
+  },
+  "rules": "inner",
+  "qwen": {
+   "evidence": "BPFI family is clearly raised: h1=12.8, h2=9.0, h3=2.3 \u2014 two strong harmonics well above noise. BPFO also shows elevation (h1=7.8, h3=9.0) but h2 is marginal (3.2), suggesting possible cross-coupling or modulation from the inner-race defect. Ball fault family is flat (all \u22644.3). Kurtosis (3.2) and crest factor (4.8) are only mildly elevated, consistent with an early-to-moderate localized defect.",
+   "finding": "inner",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "ball",
+  "file": 121,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.158,
+   "kurtosis": 2.83,
+   "crest_factor": 3.998,
+   "BPFO_h1_snr": 3.22,
+   "BPFO_h2_snr": 6.023,
+   "BPFO_h3_snr": 3.036,
+   "BPFI_h1_snr": 8.4,
+   "BPFI_h2_snr": 3.036,
+   "BPFI_h3_snr": 5.374,
+   "2xBSF_h1_snr": 3.362,
+   "2xBSF_h2_snr": 2.443,
+   "2xBSF_h3_snr": 2.535
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "BPFI family shows a clear raised harmonic pattern: h1=8.4 (well above noise), h3=5.37 (moderately elevated), though h2=3.04 is near noise floor. The h1\u2013h3 spread is consistent with an inner-race defect generating a harmonic series. BPFO h2=6.02 is borderline but h1 and h3 are at noise level, so no coherent BPFO family. 2xBSF is flat across all harmonics. Kurtosis (2.83) and crest factor (4.0) are,",
+   "finding": "inner",
+   "confidence": "medium"
+  }
+ },
+ {
+  "label": "ball",
+  "file": 225,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.117,
+   "kurtosis": 3.111,
+   "crest_factor": 4.34,
+   "BPFO_h1_snr": 6.199,
+   "BPFO_h2_snr": 1.971,
+   "BPFO_h3_snr": 11.713,
+   "BPFI_h1_snr": 14.928,
+   "BPFI_h2_snr": 11.713,
+   "BPFI_h3_snr": 3.984,
+   "2xBSF_h1_snr": 2.954,
+   "2xBSF_h2_snr": 5.076,
+   "2xBSF_h3_snr": 4.93
+  },
+  "rules": "inner",
+  "qwen": {
+   "evidence": "BPFI family is clearly raised: h1=14.9, h2=11.7, h3=4.0 \u2014 a strong, coherent harmonic series well above the noise floor (2\u20135). BPFO h3=11.7 is elevated but h2=2.0 is at noise level, so the family is incomplete and less convincing. 2xBSF harmonics (3.0, 5.1, 4.9) are marginal. Kurtosis (3.11) and crest factor (4.34) are near-normal, suggesting the fault is early-stage.",
+   "finding": "inner",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "ball",
+  "file": 120,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.147,
+   "kurtosis": 2.863,
+   "crest_factor": 3.826,
+   "BPFO_h1_snr": 17.902,
+   "BPFO_h2_snr": 8.057,
+   "BPFO_h3_snr": 3.147,
+   "BPFI_h1_snr": 17.52,
+   "BPFI_h2_snr": 4.966,
+   "BPFI_h3_snr": 8.112,
+   "2xBSF_h1_snr": 6.505,
+   "2xBSF_h2_snr": 2.029,
+   "2xBSF_h3_snr": 4.769
+  },
+  "rules": "inner",
+  "qwen": {
+   "evidence": "Both BPFO and BPFI families show strong, raised harmonics (BPFO: 17.9/8.1/3.1; BPFI: 17.5/5.0/8.1), well above the noise floor of 2-5. However, the two families are simultaneously elevated, which is contradictory \u2014 a single bearing defect should raise only one family. The 2xBSF family is marginal (6.5/2.0/4.8) and does not clearly separate. Kurtosis (2.86) is near-Gaussian, suggesting no strongimp",
+   "finding": "unknown",
+   "confidence": "medium"
+  }
+ },
+ {
+  "label": "outer",
+  "file": 132,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.57,
+   "kurtosis": 7.838,
+   "crest_factor": 5.271,
+   "BPFO_h1_snr": 287.455,
+   "BPFO_h2_snr": 173.77,
+   "BPFO_h3_snr": 109.457,
+   "BPFI_h1_snr": 4.278,
+   "BPFI_h2_snr": 109.457,
+   "BPFI_h3_snr": 15.635,
+   "2xBSF_h1_snr": 11.064,
+   "2xBSF_h2_snr": 9.714,
+   "2xBSF_h3_snr": 67.398
+  },
+  "rules": "outer",
+  "qwen": {
+   "evidence": "BPFO family is massively raised: h1=287, h2=174, h3=109 \u2014 all far above noise floor and showing a clear harmonic cascade. Kurtosis (7.84) and crest factor (5.27) confirm strong impulsiveness. BPFI h2 (109) is elevated but likely a spectral artifact or sideband overlap from the dominant BPFO family; BPFI h1 (4.3) and h3 (15.6) are not independently convincing. 2xBSF h3 (67) is notable but isolated.",
+   "finding": "outer",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "outer",
+  "file": 236,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.588,
+   "kurtosis": 22.564,
+   "crest_factor": 10.147,
+   "BPFO_h1_snr": 78.661,
+   "BPFO_h2_snr": 36.771,
+   "BPFO_h3_snr": 15.01,
+   "BPFI_h1_snr": 2.634,
+   "BPFI_h2_snr": 15.01,
+   "BPFI_h3_snr": 3.662,
+   "2xBSF_h1_snr": 4.048,
+   "2xBSF_h2_snr": 3.445,
+   "2xBSF_h3_snr": 7.565
+  },
+  "rules": "outer",
+  "qwen": {
+   "evidence": "BPFO family is unambiguously raised: h1 SNR = 78.7, h2 = 36.8, h3 = 15.0 \u2014 all far above the noise floor (2\u20135) and showing a clear harmonic cascade. BPFI and 2\u00d7BSF families remain at noise level (2\u20137 range). Kurtosis of 22.6 and crest factor of 10.1 confirm strong impulsive transients consistent with a localized outer-race defect.",
+   "finding": "outer",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "outer",
+  "file": 133,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.583,
+   "kurtosis": 7.923,
+   "crest_factor": 5.412,
+   "BPFO_h1_snr": 299.506,
+   "BPFO_h2_snr": 171.592,
+   "BPFO_h3_snr": 126.01,
+   "BPFI_h1_snr": 8.715,
+   "BPFI_h2_snr": 126.01,
+   "BPFI_h3_snr": 14.26,
+   "2xBSF_h1_snr": 11.035,
+   "2xBSF_h2_snr": 4.779,
+   "2xBSF_h3_snr": 62.785
+  },
+  "rules": "outer",
+  "qwen": {
+   "evidence": "BPFO family is massively raised across all three harmonics (SNR 299.5 / 171.6 / 126.0), far exceeding the noise floor. Kurtosis of 7.9 and crest factor of 5.4 confirm strong impulsive content. BPFI h2 (126.0) is elevated, likely a harmonic of the dominant BPFO source rather than an independent inner-race fault. Ball fault harmonics are marginal at best.",
+   "finding": "outer",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "outer",
+  "file": 237,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.595,
+   "kurtosis": 25.926,
+   "crest_factor": 11.18,
+   "BPFO_h1_snr": 63.79,
+   "BPFO_h2_snr": 33.385,
+   "BPFO_h3_snr": 12.786,
+   "BPFI_h1_snr": 7.724,
+   "BPFI_h2_snr": 12.786,
+   "BPFI_h3_snr": 3.35,
+   "2xBSF_h1_snr": 4.792,
+   "2xBSF_h2_snr": 2.458,
+   "2xBSF_h3_snr": 7.174
+  },
+  "rules": "outer",
+  "qwen": {
+   "evidence": "BPFO family is unambiguously raised: h1 SNR = 63.8, h2 = 33.4, h3 = 12.8 \u2014 all far above the noise floor (2\u20135) and forming a clear harmonic series. Kurtosis (25.9) and crest factor (11.2) confirm strong impulsive content. BPFI and 2\u00d7BSF families remain within noise levels.",
+   "finding": "outer",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "outer",
+  "file": 132,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.571,
+   "kurtosis": 7.832,
+   "crest_factor": 5.402,
+   "BPFO_h1_snr": 292.316,
+   "BPFO_h2_snr": 174.239,
+   "BPFO_h3_snr": 109.363,
+   "BPFI_h1_snr": 6.53,
+   "BPFI_h2_snr": 109.363,
+   "BPFI_h3_snr": 14.836,
+   "2xBSF_h1_snr": 10.217,
+   "2xBSF_h2_snr": 5.211,
+   "2xBSF_h3_snr": 73.745
+  },
+  "rules": "outer",
+  "qwen": {
+   "evidence": "BPFO family is massively raised across all three harmonics (292 / 174 / 109), far above the noise floor. The BPFI h2 value (109) is almost certainly a spectral artifact of the dominant BPFO harmonic leaking into the adjacent bin rather than a true inner-race fault. 2xBSF h3 (74) is elevated but isolated and may be a harmonic of the strong BPFO component. Kurtosis (7.8) and crest factor (5.4) are, ",
+   "finding": "outer",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "outer",
+  "file": 236,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.59,
+   "kurtosis": 23.643,
+   "crest_factor": 10.105,
+   "BPFO_h1_snr": 71.406,
+   "BPFO_h2_snr": 33.518,
+   "BPFO_h3_snr": 15.083,
+   "BPFI_h1_snr": 5.232,
+   "BPFI_h2_snr": 15.083,
+   "BPFI_h3_snr": 3.283,
+   "2xBSF_h1_snr": 3.788,
+   "2xBSF_h2_snr": 2.733,
+   "2xBSF_h3_snr": 8.217
+  },
+  "rules": "outer",
+  "qwen": {
+   "evidence": "BPFO family is unambiguously raised: h1=71.4, h2=33.5, h3=15.1 \u2014 all far above the noise floor (2\u20135) and showing a clear harmonic cascade. Kurtosis of 23.6 and crest factor of 10.1 confirm strong impulsive content consistent with outer-race impacts. BPFI and 2xBSF families are within normal noise range (2\u20138), ruling out inner-race or ball involvement.",
+   "finding": "outer",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "outer",
+  "file": 133,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.578,
+   "kurtosis": 8.008,
+   "crest_factor": 5.495,
+   "BPFO_h1_snr": 297.952,
+   "BPFO_h2_snr": 173.247,
+   "BPFO_h3_snr": 122.402,
+   "BPFI_h1_snr": 3.264,
+   "BPFI_h2_snr": 122.402,
+   "BPFI_h3_snr": 11.411,
+   "2xBSF_h1_snr": 13.755,
+   "2xBSF_h2_snr": 6.915,
+   "2xBSF_h3_snr": 62.115
+  },
+  "rules": "outer",
+  "qwen": {
+   "evidence": "BPFO family is overwhelmingly raised: h1=298, h2=173, h3=122 \u2014 all far above noise and showing a clear harmonic cascade. BPFI h2 (122) is almost certainly a spectral alias of the dominant BPFO harmonic rather than an independent inner-race indicator (h1 and h3 are near noise). 2xBSF h3 (62) is elevated but isolated; likely a harmonic of the strong BPFO component leaking into the ball-fault bin. BP",
+   "finding": "outer",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "outer",
+  "file": 237,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.521,
+   "kurtosis": 22.69,
+   "crest_factor": 11.089,
+   "BPFO_h1_snr": 68.303,
+   "BPFO_h2_snr": 32.904,
+   "BPFO_h3_snr": 12.897,
+   "BPFI_h1_snr": 3.519,
+   "BPFI_h2_snr": 12.897,
+   "BPFI_h3_snr": 2.098,
+   "2xBSF_h1_snr": 3.991,
+   "2xBSF_h2_snr": 2.79,
+   "2xBSF_h3_snr": 7.243
+  },
+  "rules": "outer",
+  "qwen": {
+   "evidence": "BPFO family is unambiguously raised: h1 SNR = 68.3, h2 = 32.9, h3 = 12.9 \u2014 all far above the noise floor (2\u20135) and forming a clear harmonic series. Kurtosis (22.7) and crest factor (11.1) confirm strong impulsive content. BPFI and 2\u00d7BSF families remain at noise level (\u2264 7.2), ruling out inner-race or ball involvement.",
+   "finding": "outer",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "outer",
+  "file": 132,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.563,
+   "kurtosis": 7.886,
+   "crest_factor": 5.479,
+   "BPFO_h1_snr": 288.659,
+   "BPFO_h2_snr": 173.852,
+   "BPFO_h3_snr": 108.592,
+   "BPFI_h1_snr": 7.655,
+   "BPFI_h2_snr": 108.592,
+   "BPFI_h3_snr": 12.634,
+   "2xBSF_h1_snr": 8.359,
+   "2xBSF_h2_snr": 3.309,
+   "2xBSF_h3_snr": 72.084
+  },
+  "rules": "outer",
+  "qwen": {
+   "evidence": "BPFO family is massively raised across all harmonics (h1=288.7, h2=173.9, h3=108.6), far exceeding the noise floor. The BPFI h2 value (108.6) is identical to BPFO h3, indicating spectral leakage from the dominant BPFO family rather than a true inner-race component. Ball fault harmonics are marginal (h1=8.4, h3=72.1 likely a harmonic alias). Kurtosis of 7.9 and crest factor of 5.5 confirm strong,\u51b2\u51fb",
+   "finding": "outer",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "outer",
+  "file": 236,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.551,
+   "kurtosis": 21.455,
+   "crest_factor": 10.466,
+   "BPFO_h1_snr": 59.493,
+   "BPFO_h2_snr": 27.709,
+   "BPFO_h3_snr": 10.571,
+   "BPFI_h1_snr": 2.595,
+   "BPFI_h2_snr": 10.571,
+   "BPFI_h3_snr": 1.765,
+   "2xBSF_h1_snr": 3.6,
+   "2xBSF_h2_snr": 3.591,
+   "2xBSF_h3_snr": 6.442
+  },
+  "rules": "outer",
+  "qwen": {
+   "evidence": "BPFO family is strongly elevated: h1 SNR=59.5, h2=27.7, h3=10.6 \u2014 all far above the noise floor (2\u20135) and showing a clear harmonic cascade. BPFI and 2xBSF families remain at noise level (\u22646.4). Kurtosis=21.5 and crest factor=10.5 confirm strong impulsive content consistent with a localized outer-race defect.",
+   "finding": "outer",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "outer",
+  "file": 133,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.576,
+   "kurtosis": 8.025,
+   "crest_factor": 5.52,
+   "BPFO_h1_snr": 276.13,
+   "BPFO_h2_snr": 160.895,
+   "BPFO_h3_snr": 113.289,
+   "BPFI_h1_snr": 2.916,
+   "BPFI_h2_snr": 113.289,
+   "BPFI_h3_snr": 10.339,
+   "2xBSF_h1_snr": 13.332,
+   "2xBSF_h2_snr": 6.157,
+   "2xBSF_h3_snr": 57.335
+  },
+  "rules": "outer",
+  "qwen": {
+   "evidence": "BPFO family is massively raised across all three harmonics (276 / 161 / 113), far exceeding the noise floor. Kurtosis of 8.0 and crest factor of 5.5 confirm strong impulsive content. The BPFI h2 value (113) is almost certainly a spectral leakage artifact from the dominant BPFO peak rather than an independent inner-race indicator, as BPFI h1 and h3 remain near noise level. The 2xBSF h3 (57) is also",
+   "finding": "outer",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "outer",
+  "file": 237,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.532,
+   "kurtosis": 23.837,
+   "crest_factor": 12.506,
+   "BPFO_h1_snr": 66.035,
+   "BPFO_h2_snr": 31.904,
+   "BPFO_h3_snr": 12.132,
+   "BPFI_h1_snr": 5.281,
+   "BPFI_h2_snr": 12.132,
+   "BPFI_h3_snr": 2.175,
+   "2xBSF_h1_snr": 4.843,
+   "2xBSF_h2_snr": 3.251,
+   "2xBSF_h3_snr": 7.279
+  },
+  "rules": "outer",
+  "qwen": {
+   "evidence": "BPFO family is strongly elevated: h1=66, h2=32, h3=12 \u2014 all far above the noise floor (2\u20135) and showing a clear harmonic cascade. Kurtosis (23.8) and crest factor (12.5) are extremely high, consistent with repetitive impulsive impacts. BPFI and 2xBSF families remain within normal noise range.",
+   "finding": "outer",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "outer",
+  "file": 132,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.568,
+   "kurtosis": 7.801,
+   "crest_factor": 5.428,
+   "BPFO_h1_snr": 290.934,
+   "BPFO_h2_snr": 173.727,
+   "BPFO_h3_snr": 108.412,
+   "BPFI_h1_snr": 3.271,
+   "BPFI_h2_snr": 108.412,
+   "BPFI_h3_snr": 14.738,
+   "2xBSF_h1_snr": 9.561,
+   "2xBSF_h2_snr": 4.314,
+   "2xBSF_h3_snr": 73.35
+  },
+  "rules": "outer",
+  "qwen": {
+   "evidence": "BPFO family is massively raised across all three harmonics (SNR 291 / 174 / 108), far above the noise floor. BPFI h2 (108) and 2xBSF h3 (73) are elevated but are consistent with spectral leakage or sideband energy from the dominant outer-race fault rather than independent faults. Kurtosis (7.8) and crest factor (5.4) confirm strong impulsive content.",
+   "finding": "outer",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "outer",
+  "file": 236,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.593,
+   "kurtosis": 22.56,
+   "crest_factor": 10.069,
+   "BPFO_h1_snr": 77.836,
+   "BPFO_h2_snr": 36.367,
+   "BPFO_h3_snr": 14.742,
+   "BPFI_h1_snr": 2.527,
+   "BPFI_h2_snr": 14.742,
+   "BPFI_h3_snr": 3.517,
+   "2xBSF_h1_snr": 3.724,
+   "2xBSF_h2_snr": 3.418,
+   "2xBSF_h3_snr": 7.389
+  },
+  "rules": "outer",
+  "qwen": {
+   "evidence": "BPFO family is unambiguously raised: h1 SNR = 77.8, h2 = 36.4, h3 = 14.7 \u2014 all far above the noise floor (2\u20135) and forming a clear harmonic series. BPFI and 2\u00d7BSF harmonics remain at noise level (2\u20137), ruling out inner-race or ball involvement. Kurtosis of 22.6 and crest factor of 10.1 confirm strong impulsive content consistent with a localized outer-race defect.",
+   "finding": "outer",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "outer",
+  "file": 133,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.573,
+   "kurtosis": 8.014,
+   "crest_factor": 5.55,
+   "BPFO_h1_snr": 287.419,
+   "BPFO_h2_snr": 168.376,
+   "BPFO_h3_snr": 116.66,
+   "BPFI_h1_snr": 3.818,
+   "BPFI_h2_snr": 116.66,
+   "BPFI_h3_snr": 10.458,
+   "2xBSF_h1_snr": 16.866,
+   "2xBSF_h2_snr": 7.138,
+   "2xBSF_h3_snr": 59.627
+  },
+  "rules": "outer",
+  "qwen": {
+   "evidence": "BPFO family is massively raised: h1=287, h2=168, h3=117 \u2014 all far above noise floor and showing a clear harmonic cascade. Kurtosis (8.0) and crest factor (5.55) confirm strong impulsive impacts. BPFI h2 (117) is elevated but likely a harmonic alias of the dominant BPFO family; BPFI h1 and h3 remain near noise. 2xBSF h3 (60) is moderately raised but inconsistent across harmonics.",
+   "finding": "outer",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "outer",
+  "file": 237,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.516,
+   "kurtosis": 20.852,
+   "crest_factor": 11.455,
+   "BPFO_h1_snr": 80.001,
+   "BPFO_h2_snr": 38.636,
+   "BPFO_h3_snr": 15.726,
+   "BPFI_h1_snr": 5.81,
+   "BPFI_h2_snr": 15.726,
+   "BPFI_h3_snr": 2.909,
+   "2xBSF_h1_snr": 3.289,
+   "2xBSF_h2_snr": 3.161,
+   "2xBSF_h3_snr": 8.006
+  },
+  "rules": "outer",
+  "qwen": {
+   "evidence": "BPFO family is massively raised: h1 SNR = 80, h2 = 38.6, h3 = 15.7 \u2014 all far above the noise floor (2\u20135) and showing a clear harmonic cascade. Kurtosis (20.9) and crest factor (11.5) confirm strong impulsive transients. BPFI and 2\u00d7BSF families remain at noise level.",
+   "finding": "outer",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "outer",
+  "file": 132,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.562,
+   "kurtosis": 7.841,
+   "crest_factor": 5.3,
+   "BPFO_h1_snr": 287.003,
+   "BPFO_h2_snr": 173.525,
+   "BPFO_h3_snr": 109.15,
+   "BPFI_h1_snr": 5.533,
+   "BPFI_h2_snr": 109.15,
+   "BPFI_h3_snr": 11.998,
+   "2xBSF_h1_snr": 8.062,
+   "2xBSF_h2_snr": 3.023,
+   "2xBSF_h3_snr": 70.765
+  },
+  "rules": "outer",
+  "qwen": {
+   "evidence": "BPFO family is massively raised: h1=287, h2=174, h3=109 \u2014 all far above noise floor and showing a clear harmonic cascade. Kurtosis (7.84) and crest factor (5.3) confirm strong impulsiveness. BPFI h2 (109) is elevated but this is almost certainly a spectral artifact of the dominant BPFO harmonics bleeding into adjacent bins; BPFI h1 and h3 remain near noise. 2xBSF h3 (71) is similarly suspect as a ",
+   "finding": "outer",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "outer",
+  "file": 236,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.545,
+   "kurtosis": 21.622,
+   "crest_factor": 10.593,
+   "BPFO_h1_snr": 58.681,
+   "BPFO_h2_snr": 27.414,
+   "BPFO_h3_snr": 10.537,
+   "BPFI_h1_snr": 2.602,
+   "BPFI_h2_snr": 10.537,
+   "BPFI_h3_snr": 1.821,
+   "2xBSF_h1_snr": 3.306,
+   "2xBSF_h2_snr": 3.449,
+   "2xBSF_h3_snr": 6.447
+  },
+  "rules": "outer",
+  "qwen": {
+   "evidence": "BPFO family is strongly raised: h1 SNR = 58.7, h2 = 27.4, h3 = 10.5 \u2014 all far above the noise floor (2\u20135) and showing a clear harmonic cascade. BPFI and 2\u00d7BSF families remain at noise level (\u22646.4). Kurtosis of 21.6 and crest factor of 10.6 confirm heavy impulsive content consistent with a localized outer-race defect.",
+   "finding": "outer",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "outer",
+  "file": 133,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.583,
+   "kurtosis": 7.976,
+   "crest_factor": 5.543,
+   "BPFO_h1_snr": 285.727,
+   "BPFO_h2_snr": 165.164,
+   "BPFO_h3_snr": 118.545,
+   "BPFI_h1_snr": 10.794,
+   "BPFI_h2_snr": 118.545,
+   "BPFI_h3_snr": 12.455,
+   "2xBSF_h1_snr": 7.648,
+   "2xBSF_h2_snr": 5.128,
+   "2xBSF_h3_snr": 62.724
+  },
+  "rules": "outer",
+  "qwen": {
+   "evidence": "BPFO family is massively raised: h1=285.7, h2=165.2, h3=118.5 \u2014 all far above noise floor and showing a clear harmonic series. BPFI h2 (118.5) is elevated, likely a spectral artifact or sideband of the dominant BPFO fault. 2xBSF h3 (62.7) is moderately raised, possibly a harmonic of the shaft/ball interaction excited by the outer-race defect. Kurtosis (7.98) and crest factor (5.54) confirm strong,",
+   "finding": "outer",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "outer",
+  "file": 237,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.591,
+   "kurtosis": 26.23,
+   "crest_factor": 11.259,
+   "BPFO_h1_snr": 65.667,
+   "BPFO_h2_snr": 34.357,
+   "BPFO_h3_snr": 13.113,
+   "BPFI_h1_snr": 8.099,
+   "BPFI_h2_snr": 13.113,
+   "BPFI_h3_snr": 3.571,
+   "2xBSF_h1_snr": 5.083,
+   "2xBSF_h2_snr": 2.413,
+   "2xBSF_h3_snr": 7.292
+  },
+  "rules": "outer",
+  "qwen": {
+   "evidence": "BPFO family is unambiguously raised: h1 SNR=65.7, h2=34.4, h3=13.1 \u2014 all far above the noise floor (2-5) and showing a clear harmonic cascade. Kurtosis=26.2 and crest factor=11.3 confirm strong impulsive content consistent with outer-race impacts. BPFI and 2xBSF families remain within noise levels.",
+   "finding": "outer",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "outer",
+  "file": 132,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.569,
+   "kurtosis": 7.864,
+   "crest_factor": 5.284,
+   "BPFO_h1_snr": 293.557,
+   "BPFO_h2_snr": 177.328,
+   "BPFO_h3_snr": 110.722,
+   "BPFI_h1_snr": 8.575,
+   "BPFI_h2_snr": 110.722,
+   "BPFI_h3_snr": 16.155,
+   "2xBSF_h1_snr": 9.943,
+   "2xBSF_h2_snr": 9.768,
+   "2xBSF_h3_snr": 69.849
+  },
+  "rules": "outer",
+  "qwen": {
+   "evidence": "BPFO family is massively raised: h1=293.6, h2=177.3, h3=110.7 \u2014 all far above the noise floor (2\u20135) and showing a clear harmonic cascade. Kurtosis (7.86) and crest factor (5.28) confirm strong impulsiveness. BPFI h2 (110.7) is elevated but likely a spectral artifact or beat with a BPFO harmonic; BPFI h1 and h3 remain near noise. 2xBSF h3 (69.8) is moderately raised but inconsistent with a ball-fa\u200b",
+   "finding": "outer",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "outer",
+  "file": 236,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.602,
+   "kurtosis": 22.763,
+   "crest_factor": 9.906,
+   "BPFO_h1_snr": 75.239,
+   "BPFO_h2_snr": 35.236,
+   "BPFO_h3_snr": 15.128,
+   "BPFI_h1_snr": 2.72,
+   "BPFI_h2_snr": 15.128,
+   "BPFI_h3_snr": 3.608,
+   "2xBSF_h1_snr": 3.683,
+   "2xBSF_h2_snr": 2.758,
+   "2xBSF_h3_snr": 8.068
+  },
+  "rules": "outer",
+  "qwen": {
+   "evidence": "BPFO family is strongly raised across all harmonics (h1=75.2, h2=35.2, h3=15.1), far above the noise floor of 2\u20135. Kurtosis of 22.8 and crest factor of 9.9 confirm heavy impulsive content consistent with outer-race impacts. BPFI and 2xBSF families are not clearly elevated (BPFI h2=15.1 is likely a harmonic alias of the dominant BPFO source; 2xBSF values remain near noise).",
+   "finding": "outer",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "outer",
+  "file": 133,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.584,
+   "kurtosis": 7.921,
+   "crest_factor": 5.32,
+   "BPFO_h1_snr": 279.155,
+   "BPFO_h2_snr": 161.524,
+   "BPFO_h3_snr": 114.441,
+   "BPFI_h1_snr": 5.53,
+   "BPFI_h2_snr": 114.441,
+   "BPFI_h3_snr": 13.689,
+   "2xBSF_h1_snr": 10.462,
+   "2xBSF_h2_snr": 5.301,
+   "2xBSF_h3_snr": 56.906
+  },
+  "rules": "outer",
+  "qwen": {
+   "evidence": "BPFO family is massively raised: h1=279, h2=162, h3=114 \u2014 all far above noise floor and showing a clear harmonic series. BPFI h2 (114) is likely a spectral coincidence or sideband of the dominant BPFO fault. 2xBSF h3 (57) is elevated but isolated; ball faults are often weak and this single harmonic is insufficient to confirm a separate ball defect. Kurtosis (7.9) and crest factor (5.3) strongly\u652f\u6301a",
+   "finding": "outer",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "outer",
+  "file": 237,
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.482,
+   "kurtosis": 18.935,
+   "crest_factor": 10.749,
+   "BPFO_h1_snr": 68.289,
+   "BPFO_h2_snr": 34.178,
+   "BPFO_h3_snr": 14.259,
+   "BPFI_h1_snr": 3.799,
+   "BPFI_h2_snr": 14.259,
+   "BPFI_h3_snr": 3.314,
+   "2xBSF_h1_snr": 3.274,
+   "2xBSF_h2_snr": 3.227,
+   "2xBSF_h3_snr": 7.842
+  },
+  "rules": "outer",
+  "qwen": {
+   "evidence": "BPFO family is unambiguously raised: h1 SNR = 68.3, h2 = 34.2, h3 = 14.3 \u2014 all far above the noise floor (2\u20135) and showing a clear harmonic roll-off consistent with an outer-race defect. BPFI and 2\u00d7BSF families remain at noise level (3\u20138), ruling out inner-race or ball involvement. Kurtosis of 18.9 and crest factor of 10.7 confirm strong impulsive content typical of a localized surface defect.",
+   "finding": "outer",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "outer",
+  "file": 132,
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.572,
+   "kurtosis": 7.868,
+   "crest_factor": 5.251,
+   "BPFO_h1_snr": 281.293,
+   "BPFO_h2_snr": 169.433,
+   "BPFO_h3_snr": 103.537,
+   "BPFI_h1_snr": 11.548,
+   "BPFI_h2_snr": 103.537,
+   "BPFI_h3_snr": 15.455,
+   "2xBSF_h1_snr": 11.105,
+   "2xBSF_h2_snr": 8.047,
+   "2xBSF_h3_snr": 67.535
+  },
+  "rules": "outer",
+  "qwen": {
+   "evidence": "BPFO family is massively raised: h1=281, h2=169, h3=104 \u2014 all far above noise floor and showing a clear harmonic cascade. Kurtosis (7.87) and crest factor (5.25) confirm strong impulsive impacts. BPFI h2 (104) and 2xBSF h3 (68) are elevated but are best explained as spectral leakage / sideband energy from the dominant BPFO fault rather than independent faults.",
+   "finding": "outer",
+   "confidence": "high"
+  }
+ }
+]

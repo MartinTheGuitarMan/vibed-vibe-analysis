@@ -1,0 +1,482 @@
+[
+ {
+  "label": "white-noise",
+  "features": {
+   "rpm": 1797,
+   "rms_g": 0.07,
+   "kurtosis": 3.058,
+   "crest_factor": 4.317,
+   "BPFO_h1_snr": 2.219,
+   "BPFO_h2_snr": 1.503,
+   "BPFO_h3_snr": 2.119,
+   "BPFI_h1_snr": 2.209,
+   "BPFI_h2_snr": 2.119,
+   "BPFI_h3_snr": 2.687,
+   "2xBSF_h1_snr": 2.113,
+   "2xBSF_h2_snr": 1.905,
+   "2xBSF_h3_snr": 2.235
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "All SNR values across BPFO, BPFI, and 2xBSF families (h1\u2013h3) fall within the 1.5\u20132.7 range, consistent with noise floor alone. No harmonic family shows a raised pattern. Kurtosis of 3.06 is Gaussian, and crest factor of 4.32 is unremarkable for a healthy bearing.",
+   "finding": "normal",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "phase-randomised",
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.055,
+   "kurtosis": 2.949,
+   "crest_factor": 3.851,
+   "BPFO_h1_snr": 2.718,
+   "BPFO_h2_snr": 2.616,
+   "BPFO_h3_snr": 2.914,
+   "BPFI_h1_snr": 2.783,
+   "BPFI_h2_snr": 2.914,
+   "BPFI_h3_snr": 2.879,
+   "2xBSF_h1_snr": 2.487,
+   "2xBSF_h2_snr": 2.579,
+   "2xBSF_h3_snr": 2.015
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "All SNR values across BPFO, BPFI, and 2xBSF families fall within the 2.0\u20132.9 range, consistent with noise floor. No harmonic family is raised above the noise band. Kurtosis (2.95) is Gaussian, crest factor (3.85) is unremarkable, and RMS (0.055 g) is low.",
+   "finding": "normal",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "white-noise",
+  "features": {
+   "rpm": 1772,
+   "rms_g": 0.07,
+   "kurtosis": 3.008,
+   "crest_factor": 3.858,
+   "BPFO_h1_snr": 2.169,
+   "BPFO_h2_snr": 2.1,
+   "BPFO_h3_snr": 4.087,
+   "BPFI_h1_snr": 1.646,
+   "BPFI_h2_snr": 4.087,
+   "BPFI_h3_snr": 2.106,
+   "2xBSF_h1_snr": 2.071,
+   "2xBSF_h2_snr": 1.956,
+   "2xBSF_h3_snr": 2.678
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "All SNR values across BPFO, BPFI, and 2xBSF families fall within the 1.6\u20134.1 range, consistent with noise floor variation. No fault family shows a coherent rise across its harmonics \u2014 individual peaks (e.g., BPFO h3 at 4.09, BPFI h2 at 4.09) are isolated and not accompanied by elevated neighbors. Kurtosis of 3.008 is Gaussian, crest factor is unremarkable, and RMS is low.",
+   "finding": "normal",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "phase-randomised",
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.055,
+   "kurtosis": 2.891,
+   "crest_factor": 4.181,
+   "BPFO_h1_snr": 2.403,
+   "BPFO_h2_snr": 2.531,
+   "BPFO_h3_snr": 1.861,
+   "BPFI_h1_snr": 1.974,
+   "BPFI_h2_snr": 2.574,
+   "BPFI_h3_snr": 2.022,
+   "2xBSF_h1_snr": 1.701,
+   "2xBSF_h2_snr": 2.839,
+   "2xBSF_h3_snr": 2.238
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "All SNR values across BPFO, BPFI, and 2xBSF families fall within the 1.7\u20132.8 range, indistinguishable from noise floor. No harmonic family is raised. Kurtosis (2.89) is Gaussian, crest factor (4.18) is unremarkable, and RMS (0.055 g) is low.",
+   "finding": "normal",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "white-noise",
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.069,
+   "kurtosis": 2.982,
+   "crest_factor": 4.237,
+   "BPFO_h1_snr": 2.137,
+   "BPFO_h2_snr": 2.271,
+   "BPFO_h3_snr": 2.192,
+   "BPFI_h1_snr": 2.168,
+   "BPFI_h2_snr": 2.192,
+   "BPFI_h3_snr": 2.606,
+   "2xBSF_h1_snr": 2.875,
+   "2xBSF_h2_snr": 2.547,
+   "2xBSF_h3_snr": 2.269
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "All SNR values across BPFO, BPFI, and 2xBSF families fall within the 2.1\u20132.9 range, consistent with noise floor alone. No harmonic family is raised above the noise band. Kurtosis of 2.982 is essentially Gaussian, and the low RMS (0.069 g) with a moderate crest factor (4.24) shows no impulsive content.",
+   "finding": "normal",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "phase-randomised",
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.055,
+   "kurtosis": 2.816,
+   "crest_factor": 3.878,
+   "BPFO_h1_snr": 2.169,
+   "BPFO_h2_snr": 1.826,
+   "BPFO_h3_snr": 2.601,
+   "BPFI_h1_snr": 3.316,
+   "BPFI_h2_snr": 2.601,
+   "BPFI_h3_snr": 2.426,
+   "2xBSF_h1_snr": 2.696,
+   "2xBSF_h2_snr": 2.444,
+   "2xBSF_h3_snr": 2.885
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "All SNR values across BPFO, BPFI, and 2xBSF families fall within the 2\u20135 noise band (range 1.8\u20133.3). No fault family shows a raised harmonic cluster. Kurtosis (2.82) is below Gaussian, crest factor (3.88) is moderate, and RMS (0.055 g) is low \u2014 all consistent with a healthy bearing.",
+   "finding": "normal",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "white-noise",
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.07,
+   "kurtosis": 3.032,
+   "crest_factor": 4.297,
+   "BPFO_h1_snr": 2.617,
+   "BPFO_h2_snr": 1.824,
+   "BPFO_h3_snr": 2.351,
+   "BPFI_h1_snr": 1.93,
+   "BPFI_h2_snr": 2.351,
+   "BPFI_h3_snr": 2.509,
+   "2xBSF_h1_snr": 1.885,
+   "2xBSF_h2_snr": 2.211,
+   "2xBSF_h3_snr": 2.393
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "All SNR values across BPFO, BPFI, and 2xBSF families (h1\u2013h3) fall within the 1.8\u20132.6 range, indistinguishable from noise floor. No harmonic family is raised. Kurtosis \u2248 3.03 (Gaussian), crest factor \u2248 4.3 (normal for rolling bearing), and RMS is low at 0.07 g.",
+   "finding": "normal",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "phase-randomised",
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.055,
+   "kurtosis": 2.865,
+   "crest_factor": 3.925,
+   "BPFO_h1_snr": 3.872,
+   "BPFO_h2_snr": 2.146,
+   "BPFO_h3_snr": 2.619,
+   "BPFI_h1_snr": 2.95,
+   "BPFI_h2_snr": 2.619,
+   "BPFI_h3_snr": 2.493,
+   "2xBSF_h1_snr": 2.959,
+   "2xBSF_h2_snr": 1.781,
+   "2xBSF_h3_snr": 2.648
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "All fault-frequency SNR values fall within the 2\u20135 noise band. No harmonic family (BPFO, BPFI, or 2\u00d7BSF) shows a coherent rise across h1\u2013h3. Kurtosis (2.865) is Gaussian-like, and crest factor (3.925) is unremarkable for a healthy bearing.",
+   "finding": "normal",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "white-noise",
+  "features": {
+   "rpm": 1797,
+   "rms_g": 0.07,
+   "kurtosis": 2.986,
+   "crest_factor": 4.094,
+   "BPFO_h1_snr": 2.04,
+   "BPFO_h2_snr": 2.831,
+   "BPFO_h3_snr": 2.434,
+   "BPFI_h1_snr": 1.217,
+   "BPFI_h2_snr": 2.434,
+   "BPFI_h3_snr": 2.614,
+   "2xBSF_h1_snr": 1.634,
+   "2xBSF_h2_snr": 2.44,
+   "2xBSF_h3_snr": 2.645
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "All SNR values across BPFO, BPFI, and 2xBSF families fall within the 1.2\u20132.8 range, indistinguishable from noise floor (2\u20135). No harmonic family is raised. Kurtosis \u2248 3.0 and crest factor \u2248 4.1 are consistent with Gaussian background.",
+   "finding": "normal",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "phase-randomised",
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.055,
+   "kurtosis": 2.85,
+   "crest_factor": 3.751,
+   "BPFO_h1_snr": 1.796,
+   "BPFO_h2_snr": 3.165,
+   "BPFO_h3_snr": 2.32,
+   "BPFI_h1_snr": 2.068,
+   "BPFI_h2_snr": 2.32,
+   "BPFI_h3_snr": 2.018,
+   "2xBSF_h1_snr": 3.254,
+   "2xBSF_h2_snr": 1.904,
+   "2xBSF_h3_snr": 3.377
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "All SNR values fall within the 2\u20135 noise band. No fault family shows a coherent harmonic rise: BPFO peaks at 3.2 (h2) but h1 and h3 are below or near noise floor; BPFI is flat and low across all harmonics; 2xBSF shows h1=3.3 and h3=3.4 but h2=1.9, breaking the harmonic pattern. Kurtosis (2.85) is Gaussian, crest factor (3.75) is unremarkable, and RMS (0.055 g) is low.",
+   "finding": "normal",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "white-noise",
+  "features": {
+   "rpm": 1772,
+   "rms_g": 0.07,
+   "kurtosis": 3.097,
+   "crest_factor": 4.665,
+   "BPFO_h1_snr": 1.293,
+   "BPFO_h2_snr": 2.654,
+   "BPFO_h3_snr": 2.203,
+   "BPFI_h1_snr": 1.996,
+   "BPFI_h2_snr": 2.203,
+   "BPFI_h3_snr": 2.292,
+   "2xBSF_h1_snr": 1.99,
+   "2xBSF_h2_snr": 2.005,
+   "2xBSF_h3_snr": 2.717
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "All SNR values across BPFO, BPFI, and 2xBSF families fall within the 1.3\u20132.7 range, indistinguishable from noise floor (2\u20135). No harmonic family is raised. Kurtosis (3.10) is Gaussian, crest factor (4.67) is unremarkable, and RMS (0.07 g) is low.",
+   "finding": "normal",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "phase-randomised",
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.055,
+   "kurtosis": 2.964,
+   "crest_factor": 3.866,
+   "BPFO_h1_snr": 2.903,
+   "BPFO_h2_snr": 1.597,
+   "BPFO_h3_snr": 2.243,
+   "BPFI_h1_snr": 2.836,
+   "BPFI_h2_snr": 2.243,
+   "BPFI_h3_snr": 2.628,
+   "2xBSF_h1_snr": 2.729,
+   "2xBSF_h2_snr": 1.883,
+   "2xBSF_h3_snr": 2.503
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "All SNR values across BPFO, BPFI, and 2xBSF families (h1\u2013h3) fall within the 1.6\u20132.9 range, indistinguishable from noise floor (2\u20135). No fault family shows a raised harmonic pattern. Kurtosis (2.96) and crest factor (3.87) are consistent with Gaussian background.",
+   "finding": "normal",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "white-noise",
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.07,
+   "kurtosis": 2.977,
+   "crest_factor": 4.326,
+   "BPFO_h1_snr": 2.266,
+   "BPFO_h2_snr": 1.923,
+   "BPFO_h3_snr": 2.663,
+   "BPFI_h1_snr": 1.768,
+   "BPFI_h2_snr": 2.475,
+   "BPFI_h3_snr": 2.179,
+   "2xBSF_h1_snr": 1.76,
+   "2xBSF_h2_snr": 2.391,
+   "2xBSF_h3_snr": 1.826
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "All envelope-spectrum SNR values across BPFO, BPFI, and 2\u00d7BSF families (h1\u2013h3) fall within the 1.7\u20132.7 range, indistinguishable from the noise floor (2\u20135). No harmonic family is raised. Kurtosis of 2.98 is Gaussian, and the low RMS (0.07 g) with a moderate crest factor (4.33) is consistent with normal operation.",
+   "finding": "normal",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "phase-randomised",
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.055,
+   "kurtosis": 2.866,
+   "crest_factor": 3.687,
+   "BPFO_h1_snr": 1.854,
+   "BPFO_h2_snr": 2.823,
+   "BPFO_h3_snr": 2.185,
+   "BPFI_h1_snr": 2.041,
+   "BPFI_h2_snr": 2.185,
+   "BPFI_h3_snr": 2.753,
+   "2xBSF_h1_snr": 2.974,
+   "2xBSF_h2_snr": 2.092,
+   "2xBSF_h3_snr": 2.589
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "All SNR values across BPFO, BPFI, and 2xBSF families fall within the 1.8\u20133.0 range, indistinguishable from noise floor (2\u20135). No harmonic family is raised above its neighbors or above the noise band. Kurtosis (2.87) is Gaussian, crest factor (3.69) is unremarkable, and RMS (0.055 g) is low.",
+   "finding": "normal",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "white-noise",
+  "features": {
+   "rpm": 1730,
+   "rms_g": 0.069,
+   "kurtosis": 2.992,
+   "crest_factor": 4.429,
+   "BPFO_h1_snr": 1.787,
+   "BPFO_h2_snr": 1.696,
+   "BPFO_h3_snr": 2.442,
+   "BPFI_h1_snr": 2.175,
+   "BPFI_h2_snr": 2.442,
+   "BPFI_h3_snr": 2.894,
+   "2xBSF_h1_snr": 1.613,
+   "2xBSF_h2_snr": 1.545,
+   "2xBSF_h3_snr": 2.313
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "All SNR values across BPFO, BPFI, and 2xBSF families fall within the 1.5\u20132.9 range, indistinguishable from noise floor. No harmonic family is raised. Kurtosis (2.99) and crest factor (4.43) are consistent with Gaussian background.",
+   "finding": "normal",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "phase-randomised",
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.055,
+   "kurtosis": 2.818,
+   "crest_factor": 3.977,
+   "BPFO_h1_snr": 2.802,
+   "BPFO_h2_snr": 1.899,
+   "BPFO_h3_snr": 2.657,
+   "BPFI_h1_snr": 2.65,
+   "BPFI_h2_snr": 2.657,
+   "BPFI_h3_snr": 2.501,
+   "2xBSF_h1_snr": 2.289,
+   "2xBSF_h2_snr": 2.338,
+   "2xBSF_h3_snr": 3.878
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "All fault-frequency SNR values fall within the 2\u20135 noise band. No harmonic family (BPFO, BPFI, or 2xBSF) shows a coherent rise across h1\u2013h3. Kurtosis (2.82) is near-Gaussian, crest factor (3.98) is unremarkable, and RMS (0.055 g) is low. The 2xBSF h3 value of 3.88 is the single highest point but is isolated and not supported by its harmonics.",
+   "finding": "normal",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "white-noise",
+  "features": {
+   "rpm": 1797,
+   "rms_g": 0.07,
+   "kurtosis": 3.032,
+   "crest_factor": 4.069,
+   "BPFO_h1_snr": 2.098,
+   "BPFO_h2_snr": 2.085,
+   "BPFO_h3_snr": 2.107,
+   "BPFI_h1_snr": 2.179,
+   "BPFI_h2_snr": 2.589,
+   "BPFI_h3_snr": 2.802,
+   "2xBSF_h1_snr": 1.502,
+   "2xBSF_h2_snr": 1.917,
+   "2xBSF_h3_snr": 2.162
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "All fault-frequency SNR values fall within the 1.5\u20132.8 range, indistinguishable from noise floor. No harmonic family is raised. Kurtosis (3.03) and crest factor (4.07) are consistent with Gaussian background.",
+   "finding": "normal",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "phase-randomised",
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.055,
+   "kurtosis": 2.939,
+   "crest_factor": 4.009,
+   "BPFO_h1_snr": 1.846,
+   "BPFO_h2_snr": 2.024,
+   "BPFO_h3_snr": 2.474,
+   "BPFI_h1_snr": 1.843,
+   "BPFI_h2_snr": 2.474,
+   "BPFI_h3_snr": 2.428,
+   "2xBSF_h1_snr": 2.217,
+   "2xBSF_h2_snr": 3.225,
+   "2xBSF_h3_snr": 2.618
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "All fault-frequency SNR values (BPFO 1.8\u20132.5, BPFI 1.8\u20132.5, 2xBSF 2.2\u20133.2) fall within the normal noise band (2\u20135). No harmonic family is clearly raised above the noise floor. Kurtosis (2.94) is Gaussian and crest factor (4.0) is unremarkable for a healthy bearing.",
+   "finding": "normal",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "white-noise",
+  "features": {
+   "rpm": 1772,
+   "rms_g": 0.07,
+   "kurtosis": 2.978,
+   "crest_factor": 4.061,
+   "BPFO_h1_snr": 1.886,
+   "BPFO_h2_snr": 2.012,
+   "BPFO_h3_snr": 2.065,
+   "BPFI_h1_snr": 1.751,
+   "BPFI_h2_snr": 2.065,
+   "BPFI_h3_snr": 2.78,
+   "2xBSF_h1_snr": 1.725,
+   "2xBSF_h2_snr": 2.426,
+   "2xBSF_h3_snr": 2.635
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "All SNR values across BPFO, BPFI, and 2\u00d7BSF families fall within the 1.7\u20132.8 range, consistent with noise floor (2\u20135). No harmonic family is raised above baseline. Kurtosis \u2248 3.0 (Gaussian), crest factor \u2248 4.1 (normal for rolling bearing), and RMS is low at 0.07 g.",
+   "finding": "normal",
+   "confidence": "high"
+  }
+ },
+ {
+  "label": "phase-randomised",
+  "features": {
+   "rpm": 1750,
+   "rms_g": 0.055,
+   "kurtosis": 2.978,
+   "crest_factor": 4.089,
+   "BPFO_h1_snr": 2.941,
+   "BPFO_h2_snr": 1.941,
+   "BPFO_h3_snr": 2.783,
+   "BPFI_h1_snr": 3.309,
+   "BPFI_h2_snr": 2.783,
+   "BPFI_h3_snr": 3.138,
+   "2xBSF_h1_snr": 2.81,
+   "2xBSF_h2_snr": 2.213,
+   "2xBSF_h3_snr": 2.376
+  },
+  "rules": "normal",
+  "qwen": {
+   "evidence": "All SNR values across BPFO, BPFI, and 2xBSF families (h1\u2013h3) fall within the 2\u20135 noise band. No fault family shows a raised harmonic pattern. Kurtosis (2.978) is Gaussian, and crest factor (4.09) is consistent with normal rolling-element vibration.",
+   "finding": "normal",
+   "confidence": "high"
+  }
+ }
+]
