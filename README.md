@@ -21,7 +21,7 @@ The headline: the model is good at **noticing, running tools and writing up**; a
 - Invented data, small samples, one 2-bit model, one outside-model run.
 - The detectors were written after the answer key for mill 1 was read, so that test shows reliability, not generalisation. Mill 2 was built to test that.
 - Early on, a parser misscored prose answers; the original scoring is kept next to my reading.
-- The bearing brand name was removed from a code comment and from the CWRU prompt text after those runs; nothing else in the prompt changed.
+- The CWRU prompt originally named the bearing's make. The make was removed before publishing (git history rewritten to match; file contents otherwise identical), so that prompt text differs by a few words from what the model saw.
 
 ## Run it
 ```
