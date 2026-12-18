@@ -1,0 +1,169 @@
+{
+  "site": "Granvik Sawmill (fictional)",
+  "measurement": {
+    "system": "online accelerometers, one daily acquisition per point",
+    "fs_hz": 25600,
+    "samples": 8192,
+    "vel_rms": "mm/s RMS, 10-1000 Hz",
+    "env_pk_gE": "enveloped acceleration, 500-10000 Hz band, peak",
+    "points": {
+      "M-DE-H": "motor drive end, horizontal",
+      "M-DE-A": "motor drive end, axial",
+      "M-NDE-H": "motor non-drive end, horizontal"
+    }
+  },
+  "assets": {
+    "DEB-01": {
+      "desc": "Debarker drive motor, 4-pole 90 kW, 50 Hz, direct-coupled",
+      "rpm": 1490,
+      "blades": 6,
+      "brg_DE": "6313",
+      "brg_NDE": "6309",
+      "duty": "continuous, two shifts",
+      "bearing_geometry": {
+        "brg_DE": {
+          "n": 8,
+          "d_mm": 23.0,
+          "D_mm": 105.0,
+          "BPFO": 3.12381,
+          "BPFI": 4.87619,
+          "BSF": 2.17308,
+          "FTF": 0.39048,
+          "type": "6313"
+        },
+        "brg_NDE": {
+          "n": 9,
+          "d_mm": 16.0,
+          "D_mm": 70.0,
+          "BPFO": 3.47143,
+          "BPFI": 5.52857,
+          "BSF": 2.07321,
+          "FTF": 0.38571,
+          "type": "6309"
+        }
+      }
+    },
+    "CNV-02": {
+      "desc": "Chip conveyor gear motor, 4-pole 22 kW, foot-mounted",
+      "rpm": 1470,
+      "vanes": 1,
+      "brg_DE": "6309",
+      "brg_NDE": "6306",
+      "duty": "continuous",
+      "bearing_geometry": {
+        "brg_DE": {
+          "n": 9,
+          "d_mm": 16.0,
+          "D_mm": 70.0,
+          "BPFO": 3.47143,
+          "BPFI": 5.52857,
+          "BSF": 2.07321,
+          "FTF": 0.38571,
+          "type": "6309"
+        },
+        "brg_NDE": {
+          "n": 8,
+          "d_mm": 12.0,
+          "D_mm": 52.0,
+          "BPFO": 3.07692,
+          "BPFI": 4.92308,
+          "BSF": 2.05128,
+          "FTF": 0.38462,
+          "type": "6306"
+        }
+      }
+    },
+    "PMP-03": {
+      "desc": "Process water pump, VFD-driven, 37 kW",
+      "rpm": 1450,
+      "vanes": 5,
+      "brg_DE": "6311",
+      "brg_NDE": "6309",
+      "duty": "continuous, speed follows production",
+      "bearing_geometry": {
+        "brg_DE": {
+          "n": 8,
+          "d_mm": 20.0,
+          "D_mm": 90.0,
+          "BPFO": 3.11111,
+          "BPFI": 4.88889,
+          "BSF": 2.13889,
+          "FTF": 0.38889,
+          "type": "6311"
+        },
+        "brg_NDE": {
+          "n": 9,
+          "d_mm": 16.0,
+          "D_mm": 70.0,
+          "BPFO": 3.47143,
+          "BPFI": 5.52857,
+          "BSF": 2.07321,
+          "FTF": 0.38571,
+          "type": "6309"
+        }
+      }
+    },
+    "FAN-04": {
+      "desc": "Sawdust extraction fan, direct drive 30 kW",
+      "rpm": 1480,
+      "blades": 10,
+      "brg_DE": "6310",
+      "brg_NDE": "6310",
+      "duty": "continuous",
+      "bearing_geometry": {
+        "brg_DE": {
+          "n": 8,
+          "d_mm": 22.0,
+          "D_mm": 80.0,
+          "BPFO": 2.9,
+          "BPFI": 5.1,
+          "BSF": 1.68068,
+          "FTF": 0.3625,
+          "type": "6310"
+        },
+        "brg_NDE": {
+          "n": 8,
+          "d_mm": 22.0,
+          "D_mm": 80.0,
+          "BPFO": 2.9,
+          "BPFI": 5.1,
+          "BSF": 1.68068,
+          "FTF": 0.3625,
+          "type": "6310"
+        }
+      }
+    }
+  },
+  "maintenance_log": [
+    {
+      "date": "2026-06-24",
+      "asset": "PMP-03",
+      "wo": "WO-31102",
+      "text": "Routine relubrication motor bearings, 18 g each."
+    },
+    {
+      "date": "2026-08-19",
+      "asset": "ALL",
+      "wo": "WO-31155",
+      "text": "Planned plant stop days 1-3 (annual electrical inspection)."
+    },
+    {
+      "date": "2026-07-03",
+      "asset": "CNV-02",
+      "wo": "WO-31120",
+      "text": "Gearbox oil level topped up, 1.5 l."
+    },
+    {
+      "date": "2026-08-30",
+      "asset": "FAN-04",
+      "wo": "WO-31171",
+      "text": "Filter bags replaced in extraction unit."
+    },
+    {
+      "date": "2026-07-15",
+      "asset": "DEB-01",
+      "wo": "WO-31130",
+      "text": "Grease top-up motor bearings, 25 g each."
+    }
+  ]
+}

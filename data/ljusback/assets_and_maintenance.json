@@ -1,0 +1,163 @@
+{
+  "site": "Ljusbäck Mill (fictional)",
+  "measurement": {
+    "system": "online accelerometers, one daily acquisition per point",
+    "fs_hz": 25600,
+    "samples": 8192,
+    "vel_rms": "mm/s RMS, 10-1000 Hz",
+    "env_pk_gE": "enveloped acceleration, 500-10000 Hz band, peak",
+    "points": {
+      "M-DE-H": "motor drive end, horizontal",
+      "M-DE-A": "motor drive end, axial",
+      "M-NDE-H": "motor non-drive end, horizontal"
+    }
+  },
+  "assets": {
+    "CWP-01": {
+      "desc": "Cooling water pump 1, end-suction, 4-pole motor 55 kW, 50 Hz, direct-coupled",
+      "rpm": 1486,
+      "vanes": 6,
+      "brg_DE": "6310",
+      "brg_NDE": "6308",
+      "duty": "continuous",
+      "bearing_geometry": {
+        "brg_DE": {
+          "n": 8,
+          "d_mm": 22.225,
+          "D_mm": 80.0,
+          "BPFO": 2.88875,
+          "BPFI": 5.11125,
+          "BSF": 1.6608687781214846,
+          "FTF": 0.36109375,
+          "type": "6310"
+        },
+        "brg_NDE": {
+          "n": 8,
+          "d_mm": 15.081,
+          "D_mm": 65.0,
+          "BPFO": 3.0719384615384615,
+          "BPFI": 4.928061538461538,
+          "BSF": 2.039021815019408,
+          "FTF": 0.3839923076923077,
+          "type": "6308"
+        }
+      }
+    },
+    "CWP-02": {
+      "desc": "Cooling water pump 2, identical to CWP-01",
+      "rpm": 1486,
+      "vanes": 6,
+      "brg_DE": "6310",
+      "brg_NDE": "6308",
+      "duty": "duty/standby with CWP-01 backup; weekly rotation",
+      "bearing_geometry": {
+        "brg_DE": {
+          "n": 8,
+          "d_mm": 22.225,
+          "D_mm": 80.0,
+          "BPFO": 2.88875,
+          "BPFI": 5.11125,
+          "BSF": 1.6608687781214846,
+          "FTF": 0.36109375,
+          "type": "6310"
+        },
+        "brg_NDE": {
+          "n": 8,
+          "d_mm": 15.081,
+          "D_mm": 65.0,
+          "BPFO": 3.0719384615384615,
+          "BPFI": 4.928061538461538,
+          "BSF": 2.039021815019408,
+          "FTF": 0.3839923076923077,
+          "type": "6308"
+        }
+      }
+    },
+    "FAN-03": {
+      "desc": "Dryer exhaust fan, 8 blades, VFD-driven, belt-free direct drive 45 kW",
+      "rpm": 1480,
+      "blades": 8,
+      "brg_DE": "6312",
+      "brg_NDE": "6312",
+      "duty": "continuous, speed follows production",
+      "bearing_geometry": {
+        "brg_DE": {
+          "n": 8,
+          "d_mm": 22.225,
+          "D_mm": 95.0,
+          "BPFO": 3.0642105263157893,
+          "BPFI": 4.935789473684211,
+          "BSF": 2.020259161683737,
+          "FTF": 0.38302631578947366,
+          "type": "6312"
+        },
+        "brg_NDE": {
+          "n": 8,
+          "d_mm": 22.225,
+          "D_mm": 95.0,
+          "BPFO": 3.0642105263157893,
+          "BPFI": 4.935789473684211,
+          "BSF": 2.020259161683737,
+          "FTF": 0.38302631578947366,
+          "type": "6312"
+        }
+      }
+    },
+    "BFP-04": {
+      "desc": "Boiler feed pump, 2-pole motor 30 kW, flexible jaw coupling",
+      "rpm": 2965,
+      "vanes": 7,
+      "brg_DE": "6309",
+      "brg_NDE": "6309",
+      "duty": "continuous",
+      "bearing_geometry": {
+        "brg_DE": {
+          "n": 8,
+          "d_mm": 17.462,
+          "D_mm": 72.5,
+          "BPFO": 3.0365793103448278,
+          "BPFI": 4.963420689655172,
+          "BSF": 1.955508732656922,
+          "FTF": 0.37957241379310347,
+          "type": "6309"
+        },
+        "brg_NDE": {
+          "n": 8,
+          "d_mm": 17.462,
+          "D_mm": 72.5,
+          "BPFO": 3.0365793103448278,
+          "BPFI": 4.963420689655172,
+          "BSF": 1.955508732656922,
+          "FTF": 0.37957241379310347,
+          "type": "6309"
+        }
+      }
+    }
+  },
+  "maintenance_log": [
+    {
+      "date": "2026-10-02",
+      "asset": "BFP-04",
+      "wo": "WO-24417",
+      "text": "Coupling element worn, replaced jaw coupling spider and hub. Pump back in service same shift."
+    },
+    {
+      "date": "2026-10-12",
+      "asset": "ALL",
+      "wo": "WO-24450",
+      "text": "Planned plant stop days 1-3 (boiler inspection)."
+    },
+    {
+      "date": "2026-11-06",
+      "asset": "FAN-03",
+      "wo": "WO-24581",
+      "text": "Impeller cleaned during short stop, deposits removed."
+    },
+    {
+      "date": "2026-09-13",
+      "asset": "CWP-01",
+      "wo": "WO-24298",
+      "text": "Routine relubrication motor bearings, 20 g each."
+    }
+  ]
+}

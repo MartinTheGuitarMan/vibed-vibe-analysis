@@ -1,4 +1,9 @@
-data/
-results/raw/
+.DS_Store
 .venv/
 __pycache__/
+data/raw/
+data/windows.json
+data/*_measured.json
+data/decoy/
+results/raw/
+handoff/*.zip
