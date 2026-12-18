@@ -11,15 +11,15 @@ TRUTH = {"ljusback": {"CWP-01": "bearing_fault", "CWP-02": "sensor_fault", "FAN-
 LABELS = "bearing_fault|imbalance|misalignment|looseness|sensor_fault|healthy|unknown"
 
 def parse(answer, assets):
-    """Last JSON object in the answer; values are labels or {"finding": label}. Anything else is None."""
-    out = {x: None for x in assets}
-    for m in reversed(list(re.finditer(r"\{[^{}]*\}", answer or ""))):
-        try: j = json.loads(m.group(0))
+    """Last JSON object in the answer that mentions an asset; values are labels or {"finding": label}. Anything else is None."""
+    out = {x: None for x in assets}; dec = json.JSONDecoder(); best = None; text = answer or ""
+    for i in [k for k, c in enumerate(text) if c == "{"]:
+        try: j, _ = dec.raw_decode(text[i:])
         except ValueError: continue
-        for x in assets:
-            v = j.get(x); v = v.get("finding") if isinstance(v, dict) else v
-            out[x] = v if v in LABELS.split("|") else None
-        return out
+        if isinstance(j, dict) and any(x in j for x in assets): best = j
+    for x in assets:
+        v = (best or {}).get(x); v = v.get("finding") if isinstance(v, dict) else v
+        out[x] = v if v in LABELS.split("|") else None
     return out
 
 def run(folder, version, seed):
