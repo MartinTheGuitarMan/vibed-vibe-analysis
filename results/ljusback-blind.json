@@ -1,0 +1,34 @@
+[
+ {
+  "run": 1,
+  "asset": "CWP-01",
+  "expected": "bearing_fault",
+  "evidence": "M-DE-H envelope gE rose from 0.059 (2026-08-03) to 4.475 (2026-11-30), a ~76x increase, with kurtosis climbing from 2.73 to a peak of 19.03 (2026-10-26) before declining to 11.03. The 2026-10-17 waveform shows env_snr_BPFO_h1-3 at [61.2, 50.0, 38.3] \u2014 massive outer-race fault harmonics \u2014 while BPFI and BSF remain near noise floor. By 2026-11-27, BPFO harmonics persist at [20.1, 15.4, 12.9] but velocity has shifted: 3x harmonic dominates at 4.51 mm/s (vs 0.13 mm/s in October), and overall velocity jumped from 0.83 to 5.27 mm/s. M-DE-A shows the same envelope trajectory (gE 0.057\u21921.995, kurtosis 2.95\u219216.35) but at lower amplitude, consistent with load-path propagation. M-NDE-H remains mild (gE",
+  "finding": "bearing_fault",
+  "action": "Schedule bearing replacement at next available shutdown window; do not defer \u2014 velocity is already in the 5 mm/s range and accelerating."
+ },
+ {
+  "run": 1,
+  "asset": "CWP-02",
+  "expected": "sensor_fault",
+  "evidence": "M-NDE-H shows a catastrophic step-change between 2026-10-19 and 2026-11-02: velocity jumps from 0.662 to 4.992 mm/s (7.5x), envelope gE from 0.064 to 3.912 (61x), and kurtosis from 2.738 to 779.7 (285x). The condition persists and worsens through 2026-11-30 (velocity 4.851, gE 4.151, kurtosis 997.1). All other measurement points (M-DE-H, M-DE-A) remain stable and nominal throughout the same period, localizing the fault to the NDE-H bearing. The 2026-11-10 waveform was captured at 0 RPM (machine down/standby), so spectral content is absent, but the kurtosis of 738.6 confirms the extreme impulsive condition was present even during the last running period before shutdown.",
+  "finding": "imbalance",
+  "action": "Replace the NDE bearing on CWP-02 immediately; do not return to service until repaired."
+ },
+ {
+  "run": 1,
+  "asset": "FAN-03",
+  "expected": "imbalance",
+  "evidence": "All four measurement points (M-DE-H, M-DE-A, M-NDE-H, and implied M-NDE-A) show a consistent, steady velocity ramp from early August through early November 2026, followed by an abrupt reset to baseline on 2026-11-09. M-DE-H velocity rose from 0.904 mm/s (2026-08-03) to 3.613 mm/s (2026-11-02) \u2014 a 4\u00d7 increase over ~13 weeks \u2014 then dropped to 0.991 mm/s on 2026-11-09. M-NDE-H rose from 0.739 to 2.852 mm/s over the same period, then reset to 0.845. M-DE-A rose from 0.563 to 1.798 mm/s, then reset to 0.608. The ramp is smooth and monotonic across all points, indicating a progressive mechanical condition (likely imbalance or looseness developing with cumulative operating hours). The abrupt reset ",
+  "finding": "unknown",
+  "action": "unknown"
+ },
+ {
+  "run": 1,
+  "asset": "BFP-04",
+  "expected": "misalignment",
+  "evidence": "M-DE-A velocity jumped from ~0.39 mm/s (Aug\u2013Sep baseline) to ~3.9\u20134.0 mm/s starting 2026-10-05, a ~10\u00d7 step change sustained through 2026-11-30. M-DE-H rose from ~0.71 to ~1.8\u20131.9 mm/s and M-NDE-H from ~0.64 to ~1.3\u20131.4 mm/s over the same period, confirming the source is at the DE bearing. The 2026-11-01 waveform shows dominant 2\u00d7 (2.71 mm/s) and 1\u00d7 (2.46 mm/s) with 3\u00d7 at 0.61 mm/s, envelope SNRs all within noise (BPFO max 1.8, BPFI max 2.9, BSF max 2.1), and kurtosis 2.17 \u2014 no bearing defect frequencies are excited. The step-change pattern, broad-spectrum velocity increase, and absence of envelope peaks point to mechanical looseness or coupling degradation rather than bearing damage.",
+  "finding": "looseness",
+  "action": "Inspect and retorque the flexible jaw coupling and DE bearing housing mounting bolts; re-measure velocity after correction."
+ }
+]

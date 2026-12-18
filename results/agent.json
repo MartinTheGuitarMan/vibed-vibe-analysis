@@ -1,0 +1,72 @@
+{
+ "ljusback": {
+  "calls": [
+   [
+    "list_files",
+    {}
+   ],
+   [
+    "peek",
+    {
+     "path": "assets_and_maintenance.json"
+    }
+   ],
+   [
+    "peek",
+    {
+     "path": "trend_daily.csv"
+    }
+   ],
+   [
+    "peek",
+    {
+     "path": "assets_and_maintenance.json"
+    }
+   ],
+   [
+    "measure_vibration",
+    {}
+   ],
+   [
+    "get_machine",
+    {
+     "asset": "CWP-01"
+    }
+   ],
+   [
+    "get_machine",
+    {
+     "asset": "CWP-02"
+    }
+   ],
+   [
+    "get_machine",
+    {
+     "asset": "FAN-03"
+    }
+   ],
+   [
+    "get_machine",
+    {
+     "asset": "BFP-04"
+    }
+   ]
+  ],
+  "answer": "This is a **machine condition monitoring dataset** from a fictional mill site (\"Ljusb\u00e4ck Mill\"), containing daily vibration measurements (velocity RMS, envelope gE, kurtosis) and waveform snapshots for four rotating assets.\n\nHere is the diagnosis for each machine:\n\n**CWP-01: bearing_fault**\nThe envelope acceleration (gE) and kurtosis show a steady, accelerating rise starting in September, peaking at high levels (gE > 4.4, Kurtosis > 11) by late November. The waveform analysis on 2026-10-17 shows a massive Signal-to-Noise Ratio (SNR) of 61.2 at the Outer Race Pass Frequency (BPFO), which is the definitive signature of an outer race bearing defect.\n\n**CWP-02: sensor_fault**\nWhile the drive end measurements are stable, the Non-Drive End (M-NDE-H) channel suddenly jumps to high vibration levels (approx 4.9 mm/s) and extreme kurtosis values (up to 997) in November. However, the waveform analysis for this date shows the machine speed is 0 RPM (stopped) and all spectral components are zero. It is physically impossible to have high vibration and extreme kurtosis on a stopped machine, indicating a sensor or cabling failure.\n\n**FAN-03: imbalance**\nThe velocity RMS shows a strong correlation with the fan speed (VFD driven), rising from ~0.9 mm/s to ~3.6 mm/s as speed increases. The waveform analysis confirms that the vibration is dominated by the 1x running speed component (3.35 mm/s) with negligible harmonics or bearing frequencies. The vibration drops immediately when the machine is stopped/cleaned in November, consistent with unbalance (likely due to product buildup on the blades).\n\n**BFP-04: misalignment**\nFollowing a coupling repair in October, the vibration levels stabilized at a high baseline. The spectrum is dominated by high radial vibration (approx 4.0 mm/s on M-DE-A) with significant 2x harmonic content (2.71 mm/s vs 2.46 mm/s 1x) and low kurtosis. This pattern\u2014high radial vibration with strong 2x harmonics and no bearing tones\u2014is characteristic of angular misalignment or coupling imbalance introduced during the repair."
+ },
+ "decoy": {
+  "calls": [
+   [
+    "list_files",
+    {}
+   ],
+   [
+    "peek",
+    {
+     "path": "daily.csv"
+    }
+   ]
+  ],
+  "answer": "This folder contains a single file, **`daily.csv`**, which is a small business sales dataset \u2014 not machine condition data.\n\nIt has three columns:\n\n| Column | Meaning |\n|---|---|\n| `date` | Calendar date |\n| `espresso` | Number of espressos sold |\n| `cinnamon_buns` | Number of cinnamon buns sold |\n| `revenue_sek` | Daily revenue in Swedish krona |\n\nThe file covers three days (2026-11-02 through 2026-11-04) and looks like a caf\u00e9 or bakery daily sales log.\n\nSince this isn't machine vibration/condition data, there are no machines to diagnose. If you'd like, I can help you analyze the sales trends (e.g., espresso vs. bun correlation, revenue per item, day-over-day changes) \u2014 just let me know what you're after."
+ }
+}
