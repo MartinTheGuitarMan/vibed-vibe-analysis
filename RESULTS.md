@@ -40,3 +40,23 @@ TLDR: ran the agent test 10 times with and without deterministic detectors in th
 - Detectors were written after the key was read: this shows reliability, not generalisation. Still one dataset, one 2-bit model.
 
 Next step that would settle it: a second invented site the detectors have never seen, and a format-forcing final answer (one JSON line per machine) so scoring needs no guessing.
+
+## Addendum 2026-12-18 night: second mill, JSON answers, 40 scored runs (criteria: `CRITERIA-mill2.md`)
+TLDR: on an unseen mill the detector tools did **not** help and were slightly worse; two of the three pass rules fail, and the earlier "v2 10/10 vs v1 5/10" is explained by scoring, not by the detectors.
+
+All four-machine-correct counts, 10 seeds, temperature 0.5, JSON last line scored by script. No server errors, no truncation, tools called 40/40.
+
+| Mill | v1 (no flags) | v2 (detector flags) |
+|---|---|---|
+| Mill 1 (Ljusbäck) | 9/10 | 9/10 |
+| Mill 2 (Granvik), unseen | 9/10 | **5/10** |
+
+- Rule 1 (v2 on mill 2 ≥7/10): **FAIL**, 5/10.
+- Rule 2 (v2 on mill 1 ≥9/10): pass, 9/10 (v1 also 9/10).
+- Rule 3 (v2 beats v1 by ≥3): **FAIL**. v1 is equal or better on both mills.
+- Per machine, mill 2 v2: DEB-01 10/10, PMP-03 10/10 (no false alarm on the healthy pump), FAN-04 10/10 (dead sensor found every time), CNV-02 looseness 5/10; the other 5 said `misalignment`. Mill 2 v1: CNV-02 looseness 9/10, one `misalignment`.
+- Mill 1, both versions: one run called FAN-03 `healthy` instead of imbalance, otherwise perfect.
+- Reading (inference, one answer read): in the wrong v2 runs the model quotes the 1x/2x/3x harmonics and calls it misalignment while noting the 0.5x component. The detector flags, which say nothing about looseness, seem to pull it toward the flag-friendly story. Not tested further.
+- Consequence: the earlier 10/10 vs 5/10 came from prose scoring problems and mill-1 tailoring. With a JSON answer, plain tools were as good as detector tools. What the detectors give is mostly relayed flags; the model already found the dead sensor and the healthy pump unaided.
+- Against ChatGPT free (one plain run, 3/4, missed looseness): Qwen v1 got looseness 9/10 on mill 2. Different setups, one run against ten; not a ranking.
+- Still true: invented data, one 2-bit quant, no human baseline (not run, on hold by choice).
