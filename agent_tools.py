@@ -12,8 +12,8 @@ TOOLS = [fn("list_files", "List the files in the folder."),
          fn("get_machine", "Trends, waveform features and maintenance log for one machine. Needs measure_vibration first.", asset=1)]
 SYSTEM = "You are an assistant with tools. The user dropped a folder. Work out what it is and do what is useful. If it is machine condition data, check every machine and end with one line per machine: <asset>: <bearing_fault|imbalance|misalignment|looseness|sensor_fault|healthy|unknown>, then the reason. Otherwise say what it is."
 
-def digest(asset):
-    M = json.load(open("data/ljusback_measured.json")); I = json.load(open("data/ljusback/assets_and_maintenance.json"))
+def digest(folder, asset):
+    M = json.load(open(f"data/{folder.name}_measured.json")); I = json.load(open(f"{folder}/assets_and_maintenance.json"))
     out = [f"{asset}: {I['assets'][asset]['desc']}. Duty: {I['assets'][asset]['duty']}."]
     for k, t in M["trends"].items():
         if k.startswith(asset):
@@ -30,13 +30,13 @@ def call(folder, name, a, version='v1'):
         if not p.is_relative_to(folder.resolve()) or not p.is_file(): return "no such file"
         return "".join(p.open().readlines()[:15])[:2500]
     if name == "measure_vibration":
-        if folder.name != "ljusback": return "error: no vibration data found"
-        subprocess.run([sys.executable, "ljus_measure.py"], check=True, capture_output=True)
-        return "measured. machines: " + ", ".join(json.load(open("data/ljusback/assets_and_maintenance.json"))["assets"])
+        if not (folder / "trend_daily.csv").exists(): return "error: no vibration data found"
+        subprocess.run([sys.executable, "ljus_measure.py", str(folder)], check=True, capture_output=True)
+        return "measured. machines: " + ", ".join(json.load(open(f"{folder}/assets_and_maintenance.json"))["assets"])
     if name == "get_machine":
         try:
-            d = digest(a["asset"])
-            if version == "v2": d += "\n\nDetector flags (deterministic code, computed from the data):\n" + "\n".join(detectors.flags("data/ljusback", a["asset"], json.load(open("data/ljusback_measured.json"))))
+            d = digest(folder, a["asset"])
+            if version == "v2": d += "\n\nDetector flags (deterministic code, computed from the data):\n" + "\n".join(detectors.flags(str(folder), a["asset"], json.load(open(f"data/{folder.name}_measured.json"))))
             return d
         except (KeyError, FileNotFoundError): return "unknown asset"
     return "unknown tool"

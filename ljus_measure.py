@@ -1,10 +1,11 @@
 """Python measures the Ljusback set: weekly trends per running point, and spectra of each waveform."""
-import csv, glob, json, statistics as st
+import csv, glob, json, os, sys, statistics as st
 from datetime import date
 import numpy as np
 from scipy import signal, stats
-A = json.load(open("data/ljusback/assets_and_maintenance.json"))["assets"]
-rows = [r for r in csv.DictReader(open("data/ljusback/trend_daily.csv")) if float(r["speed_rpm"] or 0) > 100]
+F = sys.argv[1] if len(sys.argv) > 1 else "data/ljusback"
+A = json.load(open(f"{F}/assets_and_maintenance.json"))["assets"]
+rows = [r for r in csv.DictReader(open(f"{F}/trend_daily.csv")) if float(r["speed_rpm"] or 0) > 100]
 g = {}
 for r in rows:
     y, w, _ = date.fromisoformat(r["timestamp"][:10]).isocalendar()
@@ -21,7 +22,7 @@ for (a, p), weeks in g.items():
     out["trends"][f"{a} {p}"] = t
     s = lambda k: " ".join(f"{m.get(k, float('nan')):g}" for m in t)
     print(a, p, "\n  vel ", s("vel_rms_mm_s"), "\n  env ", s("env_pk_gE"), "\n  kurt", s("kurtosis"), "\n  temp", s("temp_C"))
-for path in sorted(glob.glob("data/ljusback/waveforms/*.csv")):
+for path in sorted(glob.glob(f"{F}/waveforms/*.csv")):
     head = dict(kv.split("=") for kv in open(path).readline()[1:].split())
     x = np.loadtxt(path, skiprows=2); x -= x.mean()
     fs, fr = float(head["fs_hz"]), float(head["speed_rpm"]) / 60
@@ -35,8 +36,9 @@ for path in sorted(glob.glob("data/ljusback/waveforms/*.csv")):
     geo = a["bearing_geometry"]["brg_NDE" if "NDE" in head["point"] else "brg_DE"]
     d = {"rpm": float(head["speed_rpm"]), "kurtosis": round(float(stats.kurtosis(x, fisher=False)), 2)}
     for h in (1, 2, 3): d[f"vel_{h}x_mm_s"] = round(pk(vel, h * fr), 2)
+    for h in (0.5, 4, 5): d[f"vel_{h}x_mm_s"] = round(pk(vel, h * fr), 2)
     d["vel_pass_freq_mm_s"] = round(pk(vel, fr * (a.get("vanes") or a["blades"])), 2)
     for k in ("BPFO", "BPFI", "BSF"):
         d[f"env_snr_{k}_h1-3"] = [round(float(es[np.abs(f - geo[k]*fr*h) < max(4, geo[k]*fr*h*.015)].max() / floor), 1) for h in (1, 2, 3)]
     key = path.split("/")[-1][:-4]; out["waveforms"][key] = d; print(key, d)
-json.dump(out, open("data/ljusback_measured.json", "w"), indent=1)
+json.dump(out, open(f"data/{os.path.basename(F)}_measured.json", "w"), indent=1)

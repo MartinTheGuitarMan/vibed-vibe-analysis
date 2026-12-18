@@ -9,11 +9,10 @@ def load(folder):
         for k in ("vel_rms_mm_s", "env_pk_gE", "kurtosis"): r[k] = float(r[k])
     return rows
 
-LOG = json.load(open('data/ljusback/assets_and_maintenance.json'))['maintenance_log']
-
 def week(r): return r["d"].isocalendar()[:2]
 
 def flags(folder, asset, measured):
+    LOG = json.load(open(f"{folder}/assets_and_maintenance.json"))['maintenance_log']
     rows = [r for r in load(folder) if r["asset"] == asset]; out = []
     # 1 stopped-machine readings: a stopped machine cannot vibrate
     for p in sorted({r["point"] for r in rows}):
