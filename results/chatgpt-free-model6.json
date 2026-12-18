@@ -1,0 +1,5 @@
+{"model": "ChatGPT free, shown only as '6'", "date": "2026-12-18", "mill": "mill2", "input": "raw folder zip (granvik_sawmill_raw.zip), 'Have a look at this', ran Python on the files",
+ "first_answer": "prose; DEB-01 inner-race defect, FAN-04 failed channel, PMP-03 stable, CNV-02 hedged between looseness/alignment/structure/gearbox",
+ "forced_json": {"DEB-01": "bearing_fault", "CNV-02": "unknown", "FAN-04": "sensor_fault", "PMP-03": "healthy"},
+ "truth": {"DEB-01": "bearing_fault", "CNV-02": "looseness", "PMP-03": "healthy", "FAN-04": "sensor_fault"},
+ "score": "3 of 4; CNV-02 unknown (abstained, not wrong-labelled)", "n": 1}
