@@ -22,3 +22,21 @@ Two datasets, one 2-bit model, tiny n. `measure_vibration` was written after see
 
 ## Way forward
 Small tool server with deterministic detectors (stopped-machine check, speed-normalised trends, kurtosis stage, bearing-tone SNR); Qwen orchestrates the tools and writes up; a rule or a human owns the finding. Next: add those detectors, then rerun the blind arm.
+
+## Addendum 2026-12-18 evening: agent test, 10 seeds, old tools (v1) against detector tools (v2)
+
+TLDR: ran the agent test 10 times with and without deterministic detectors in the tool output, because one run proved little; with detectors it was 10 of 10, without 5 of 10 by the script, but the v1 score is unreliable and the honest gap is smaller.
+
+| | v1 (no detectors) | v2 (detectors) |
+|---|---|---|
+| Runs passing (script, as pre-registered) | 5 / 10 | **10 / 10** |
+| Tool called unprompted | 10 / 10 | 10 / 10 |
+| Decoy: tool called | 0 / 10 | 0 / 10 |
+
+- **v2 passes** the pre-set rule (>= 9 of 10). It also never mis-called the decoy, in either version.
+- **v1's 5/10 is inflated by scoring.** v1 often wrote prose, not one label per machine, and the script took stray words ("flat and healthy envelope") or missed capitals. Reading the five failed v1 runs: seeds 3, 6 and 9 were substantively right; seeds 5 and 10 were real misses (both on FAN-03, calling the speed-driven rise normal). A second regex did no better (it flipped a passing run), so I stopped and kept the original scoring (`results/agent2-original-scoring.json`). Honest v1 range: about 6 to 8 of 10.
+- So "v2 beats v1 by >= 3 runs" is **not cleanly decided**: the gap is about 2 to 4. The direction is clear, the size is not.
+- **v2 is partly relaying the detectors.** Its CWP-02 text is the INSTRUMENTATION flag nearly verbatim. That is the design (a rule owns the finding, the model reports it), but 10/10 measures the detectors plus a reliable messenger, not diagnostic skill. In one v2 run FAN-03 was right for the right label but still blamed "increasing fan speed", so the like-for-like trend was not really used.
+- Detectors were written after the key was read: this shows reliability, not generalisation. Still one dataset, one 2-bit model.
+
+Next step that would settle it: a second invented site the detectors have never seen, and a format-forcing final answer (one JSON line per machine) so scoring needs no guessing.

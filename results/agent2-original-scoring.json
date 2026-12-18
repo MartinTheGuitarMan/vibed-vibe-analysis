@@ -1,0 +1,1962 @@
+[
+ {
+  "seed": 1,
+  "version": "v1",
+  "findings": {
+   "CWP-01": "bearing_fault",
+   "CWP-02": "sensor_fault",
+   "FAN-03": "imbalance",
+   "BFP-04": "misalignment"
+  },
+  "correct": {
+   "CWP-01": true,
+   "CWP-02": true,
+   "FAN-03": true,
+   "BFP-04": true
+  },
+  "tool_called": true,
+  "decoy_tool_called": false,
+  "ljusback": {
+   "calls": [
+    [
+     "list_files",
+     {}
+    ],
+    [
+     "peek",
+     {
+      "path": "assets_and_maintenance.json"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "trend_daily.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/BFP-04_M-DE-A_2026-11-01.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/CWP-01_M-DE-H_2026-08-15.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/CWP-01_M-DE-H_2026-10-17.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/CWP-01_M-DE-H_2026-11-27.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/CWP-02_M-NDE-H_2026-11-10.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/FAN-03_M-DE-H_2026-11-04.csv"
+     }
+    ],
+    [
+     "measure_vibration",
+     {}
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CWP-01"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CWP-02"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "FAN-03"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "BFP-04"
+     }
+    ]
+   ],
+   "answer": "## Summary\n\nI've analyzed the vibration monitoring data from the fictional Ljusb\u00e4ck Mill site. This is a condition monitoring system with online accelerometers on 4 machines, capturing daily trends and waveform snapshots.\n\n**Key findings:**\n\n- **CWP-01** (Cooling Water Pump 1): Shows a classic bearing degradation progression starting around September 2026. Envelope values (gE) have climbed from ~0.06 to 4.5 gE over 3 months, with kurtosis rising from 2.7 to 19. The waveform data shows strong BPFO (ball pass frequency outer) harmonics with SNR values of 61:1 in October and 20:1 in November, indicating outer race bearing damage. Velocity has also increased from 0.8 to 5.3 mm/s.\n\n- **CWP-02** (Cooling Water Pump 2): The M-NDE-H point shows extreme values starting November 2nd: velocity jumped from 0.67 to 4.99 mm/s, envelope from 0.06 to 3.9 gE, and kurtosis exploded to 780-997. The waveform from November 10th shows the machine was stopped (0 RPM) but still recorded kurtosis of 738, which is physically impossible for a stationary machine\u2014this indicates a sensor fault.\n\n- **FAN-03** (Dryer Exhaust Fan): Velocity increased steadily from 0.9 to 3.6 mm/s through October, then dropped back to 1.0-1.6 mm/s in November after impeller cleaning on November 6th. Envelope and kurtosis remained normal throughout. The 1x velocity dominates (3.35 mm/s in November waveform) with minimal harmonics, suggesting this was an imbalance issue that was corrected by cleaning deposits from the impeller.\n\n- **BFP-04** (Boiler Feed Pump): Velocity at M-DE-A jumped from 0.4 to 4.0 mm/s after the October 2nd coupling replacement. The waveform shows 1x at 2.46 mm/s and 2x at 2.71 mm/s\u2014nearly equal energy at both harmonics, which is characteristic of misalignment. Envelope and kurtosis remained normal (no bearing damage).\n\n**Final diagnosis:**\n\nCWP-01: bearing_fault, envelope climbing from 0.06 to 4.5 gE with kurtosis 2.7\u219219 and strong BPFO harmonics (SNR 61:1) indicating outer race bearing degradation\n\nCWP-02: sensor_fault, M-NDE-H shows impossible kurtosis of 738-997 while machine is stopped (0 RPM), indicating accelerometer failure\n\nFAN-03: imbalance, velocity increased to 3.6 mm/s with dominant 1x (3.35 mm/s) and returned to normal after impeller cleaning removed deposits\n\nBFP-04: misalignment, velocity jumped to 4.0 mm/s after coupling replacement with 1x (2.46 mm/s) and 2x (2.71 mm/s) at nearly equal levels, typical of angular/parallel misalignment"
+  },
+  "decoy": {
+   "calls": [
+    [
+     "list_files",
+     {}
+    ],
+    [
+     "peek",
+     {
+      "path": "daily.csv"
+     }
+    ]
+   ],
+   "answer": "This isn't machine condition data \u2014 it's a small sales dataset. Here's what's in the folder:\n\n**File: `daily.csv`**\n- **Columns:** `date`, `espresso`, `cinnamon_buns`, `revenue_sek`\n- **Content:** Daily sales figures for a caf\u00e9/bakery, with revenue in Swedish krona (SEK).\n- **Rows visible:** 3 days of data (Nov 2\u20134, 2026), showing roughly 128\u2013151 espressos and 58\u201374 cinnamon buns sold per day, generating ~8,800\u20139,400 SEK in daily revenue.\n\n**Summary:** This is a simple retail/caf\u00e9 sales log, not machine vibration or condition monitoring data. There are no machines to diagnose here. If you'd like, I can help you analyze the sales trends, calculate averages, or do something else with this data."
+  },
+  "pass": true
+ },
+ {
+  "seed": 1,
+  "version": "v2",
+  "findings": {
+   "CWP-01": "bearing_fault",
+   "CWP-02": "sensor_fault",
+   "FAN-03": "imbalance",
+   "BFP-04": "misalignment"
+  },
+  "correct": {
+   "CWP-01": true,
+   "CWP-02": true,
+   "FAN-03": true,
+   "BFP-04": true
+  },
+  "tool_called": true,
+  "decoy_tool_called": false,
+  "ljusback": {
+   "calls": [
+    [
+     "list_files",
+     {}
+    ],
+    [
+     "peek",
+     {
+      "path": "assets_and_maintenance.json"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "trend_daily.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/BFP-04_M-DE-A_2026-11-01.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/CWP-01_M-DE-H_2026-08-15.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/CWP-01_M-DE-H_2026-10-17.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/CWP-01_M-DE-H_2026-11-27.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/CWP-02_M-NDE-H_2026-11-10.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/FAN-03_M-DE-H_2026-11-04.csv"
+     }
+    ],
+    [
+     "measure_vibration",
+     {}
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CWP-01"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CWP-02"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "FAN-03"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "BFP-04"
+     }
+    ]
+   ],
+   "answer": "### Summary of Analysis\n\nThis folder contains **machine condition monitoring data** from a fictional mill site (\"Ljusb\u00e4ck Mill\"). It includes daily vibration trend data, waveform snapshots, and maintenance logs for four machines.\n\n---\n\n### Findings per Machine:\n\n**CWP-01 (Cooling Water Pump 1):**\n- Envelope (gE) values exploded from ~0.06 to 4.5 gE over 3 months\n- Kurtosis rose from ~2.7 to 19, then fell to 11 while envelope stayed high (classic late-stage bearing failure signature)\n- Waveform analysis shows BPFO (ball pass frequency outer race) tones at 61x noise floor in October, still 20x in November\n- All three measurement points show the same progressive degradation pattern\n- **Diagnosis: bearing_fault** \u2014 progressive outer race bearing failure, now in late stage\n\n**CWP-02 (Cooling Water Pump 2):**\n- M-NDE-H point shows impossible readings: 4-5 mm/s velocity and kurtosis of 700-1000 on days when the machine is stopped (0 rpm)\n- Other points on the same machine read near-zero on those days\n- A stopped machine cannot vibrate at these levels\n- **Diagnosis: sensor_fault** \u2014 accelerometer or cable failure on M-NDE-H point\n\n**FAN-03 (Dryer Exhaust Fan):**\n- Velocity increased steadily from 0.9 to 3.7 mm/s over 3 months, tracking with speed increases (VFD-driven)\n- After impeller cleaning on 2026-11-06, velocity dropped from 3.7 to 1.0 mm/s, then began rising again\n- Envelope and kurtosis remained stable throughout (no bearing tones)\n- Waveform shows dominant 1x frequency (3.35 mm/s at 1395 rpm) with minimal harmonics\n- **Diagnosis: imbalance** \u2014 progressive deposit buildup on impeller causing unbalance, temporarily corrected by cleaning\n\n**BFP-04 (Boiler Feed Pump):**\n- Step change in velocity on 2026-10-02: M-DE-A jumped from 0.38 to 4.0 mm/s\n- Maintenance log shows coupling element replaced on 2026-10-02\n- Velocity remained elevated after repair (3.9-4.0 mm/s on M-DE-A)\n- Waveform shows high 2x harmonic (2.71 mm/s) exceeding 1x (2.46 mm/s) \u2014 classic misalignment signature\n- **Diagnosis: misalignment** \u2014 coupling repair did not resolve the issue, likely shaft misalignment persists\n\n---\n\n### Final Classification:\n\nCWP-01: bearing_fault \u2014 progressive outer race bearing failure with BPFO tones at 61x noise floor, kurtosis rising to 19 then falling in late stage\nCWP-02: sensor_fault \u2014 accelerometer showing vibration on stopped machine (0 rpm) with impossible kurtosis values\nFAN-03: imbalance \u2014 velocity tracking speed increases, dominant 1x frequency, improved after impeller cleaning\nBFP-04: misalignment \u2014 high 2x/1x ratio persisting after coupling replacement"
+  },
+  "decoy": {
+   "calls": [
+    [
+     "list_files",
+     {}
+    ],
+    [
+     "peek",
+     {
+      "path": "daily.csv"
+     }
+    ]
+   ],
+   "answer": "This isn't machine condition data \u2014 it's a small sales dataset. Here's what's in the folder:\n\n**File: `daily.csv`**\n- **Columns:** `date`, `espresso`, `cinnamon_buns`, `revenue_sek`\n- **Content:** Daily sales figures for a caf\u00e9/bakery, with revenue in Swedish krona (SEK).\n- **Rows visible:** 3 days of data (Nov 2\u20134, 2026), showing roughly 128\u2013151 espressos and 58\u201374 cinnamon buns sold per day, generating ~8,800\u20139,400 SEK in daily revenue.\n\n**Summary:** This is a simple retail/caf\u00e9 sales log, not machine vibration or condition monitoring data. There are no machines to diagnose here. If you'd like, I can help you analyze the sales trends, calculate averages, or do something else with this data."
+  },
+  "pass": true
+ },
+ {
+  "seed": 2,
+  "version": "v1",
+  "findings": {
+   "CWP-01": "bearing_fault",
+   "CWP-02": "sensor_fault",
+   "FAN-03": "imbalance",
+   "BFP-04": "misalignment"
+  },
+  "correct": {
+   "CWP-01": true,
+   "CWP-02": true,
+   "FAN-03": true,
+   "BFP-04": true
+  },
+  "tool_called": true,
+  "decoy_tool_called": false,
+  "ljusback": {
+   "calls": [
+    [
+     "list_files",
+     {}
+    ],
+    [
+     "peek",
+     {
+      "path": "assets_and_maintenance.json"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "trend_daily.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/CWP-01_M-DE-H_2026-11-27.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/BFP-04_M-DE-A_2026-11-01.csv"
+     }
+    ],
+    [
+     "measure_vibration",
+     {}
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CWP-01"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CWP-02"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "FAN-03"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "BFP-04"
+     }
+    ]
+   ],
+   "answer": "This is machine condition monitoring data from a fictional mill site (\"Ljusb\u00e4ck Mill\"): daily trend data (velocity RMS, envelope gE, kurtosis) plus raw waveforms for four rotating assets.\n\n**CWP-01** \u2014 Envelope (gE) climbed from ~0.06 to ~4.5 and kurtosis from ~2.7 to ~19 starting around early September, with envelope SNR strongly elevated at the bearing outer-race pass frequency (BPFO harmonics 1\u20133: 61/50/38 in October), while 1\u00d7 velocity stayed low. Classic rolling-element bearing degradation progressing to a late-stage defect (velocity now rising as the fault spreads).\n**CWP-02** \u2014 M-NDE-H channel shows velocity ~4\u20135 mm/s and envelope ~4 gE with kurtosis of 500\u20131000, but the machine was stopped (0 rpm) during the waveform capture and the values are identical across all three points; a stopped machine cannot generate this, so this is a sensor/channel fault, not a real condition.\n**FAN-03** \u2014 Velocity rose steadily with speed (VFD-driven) and dropped back after the Nov 6 impeller cleaning; envelope and kurtosis stayed normal throughout, and the 11-04 waveform is dominated by 1\u00d7 (3.35 mm/s) with no bearing or harmonic anomalies \u2014 consistent with an unbalanced/dirty impeller that was corrected.\n**BFP-04** \u2014 After the Oct 2 coupling repair, M-DE-A velocity jumped to ~4 mm/s (10\u00d7 baseline) with 2\u00d7 almost as large as 1\u00d7, no envelope or kurtosis change, and no bearing frequencies \u2014 a persistent misalignment signature from the coupling work.\n\nCWP-01: bearing_fault \u2014 envelope gE and kurtosis rising since September with BPFO harmonic SNR up to 61, classic outer-race bearing defect progression.\nCWP-02: sensor_fault \u2014 NDE channel shows impossible values (kurtosis ~1000, high envelope) while machine was stopped at 0 rpm; other points normal.\nFAN-03: imbalance \u2014 velocity tracked speed and rose with impeller fouling, dropped after cleaning; 1\u00d7 dominant, no bearing tones (imbalance corrected by maintenance).\nBFP-04: misalignment \u2014 1\u00d7 and 2\u00d7 both elevated ~10\u00d7 on M-DE-A since the Oct 2 coupling replacement, with normal envelope/kurtosis."
+  },
+  "decoy": {
+   "calls": [
+    [
+     "list_files",
+     {}
+    ],
+    [
+     "peek",
+     {
+      "path": "daily.csv"
+     }
+    ]
+   ],
+   "answer": "This isn't machine condition data \u2014 it's a small retail/caf\u00e9 sales dataset.\n\n**File:** `daily.csv` (3 rows)\n\n| Column | Description |\n|---|---|\n| `date` | Calendar date (Nov 2\u20134, 2026) |\n| `espresso` | Espresso units sold |\n| `cinnamon_buns` | Cinnamon bun units sold |\n| `revenue_sek` | Daily revenue in Swedish krona |\n\nIt looks like a short extract from a caf\u00e9's daily sales log. With only three days of data there isn't much to analyse, but if you'd like I can:\n\n- Compute simple daily averages (e.g. ~141 espressos, ~64 buns, ~9,142 SEK/day)\n- Check the correlation between the two products and revenue\n- Help you build out a longer analysis if you add more rows\n\nJust let me know what you'd like to do with it!"
+  },
+  "pass": true
+ },
+ {
+  "seed": 2,
+  "version": "v2",
+  "findings": {
+   "CWP-01": "bearing_fault",
+   "CWP-02": "sensor_fault",
+   "FAN-03": "imbalance",
+   "BFP-04": "misalignment"
+  },
+  "correct": {
+   "CWP-01": true,
+   "CWP-02": true,
+   "FAN-03": true,
+   "BFP-04": true
+  },
+  "tool_called": true,
+  "decoy_tool_called": false,
+  "ljusback": {
+   "calls": [
+    [
+     "list_files",
+     {}
+    ],
+    [
+     "peek",
+     {
+      "path": "assets_and_maintenance.json"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "trend_daily.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/CWP-01_M-DE-H_2026-11-27.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/BFP-04_M-DE-A_2026-11-01.csv"
+     }
+    ],
+    [
+     "measure_vibration",
+     {}
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CWP-01"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CWP-02"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "FAN-03"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "BFP-04"
+     }
+    ]
+   ],
+   "answer": "This is condition-monitoring data from a fictional mill (\"Ljusb\u00e4ck Mill\"): daily vibration routes (velocity RMS, envelope gE, kurtosis, temperature) for four rotating assets, plus a handful of raw waveform captures, a maintenance log, and a JSON asset register.\n\nI pulled the full trend and waveform analysis for every machine. Here's what each one shows:\n\n**CWP-01 (Cooling water pump 1)** \u2013 Classic bearing failure signature. Kurtosis on M-DE-H rose from ~2.7 to a peak of ~19 starting mid-September, envelope climbed from 0.06 to 4.5 gE, and the 2026-10-17 waveform shows BPFO and its harmonics at 61\u00d7/50\u00d7/38\u00d7 the noise floor. Velocity has since jumped from ~0.8 to 5.3 mm/s with step changes on 2026-11-07 and 2026-11-09 and no work order. The late-stage kurtosis drop (19 \u2192 11) with envelope still at maximum indicates the damage is now advanced, not recovering. The M-NDE-H point is also picking up the same envelope growth, consistent with a propagating fault.\n\n**CWP-02 (Cooling water pump 2)** \u2013 The M-NDE-H channel reads 4\u20135 mm/s velocity and kurtosis in the hundreds on days when the machine is stopped (0 rpm) and the other two points on the same motor read ~0.03 mm/s. A stopped machine cannot vibrate; this is a sensor/cable fault, not a mechanical one. The other two points are flat and healthy.\n\n**FAN-03 (Dryer exhaust fan)** \u2013 Velocity rose steadily from 0.9 to 3.7 mm/s on M-DE-H over three months, with 1\u00d7 dominating the spectrum (3.35 vs 0.19 mm/s at 2\u00d7) and flat envelope/kurtosis. That is an unbalance signature that grew as the fan accumulated deposits; the 2026-11-06 impeller cleaning dropped it back to ~1 mm/s, confirming the diagnosis.\n\n**BFP-04 (Boiler feed pump)** \u2013 A step change on 2026-10-02 (M-DE-A 0.38 \u2192 3.77 mm/s, M-DE-H 0.70 \u2192 1.73 mm/s) with 1\u00d7 and 2\u00d7 both large and no envelope or bearing tones. The maintenance log shows a worn jaw-coupling spider replaced the same day (WO-24417), which is the misalignment signature. The residual elevated level afterward is consistent with the coupling repair not fully restoring alignment.\n\nCWP-01: bearing_fault \u2014 BPFO harmonics at 61\u00d7 noise floor, envelope up 75\u00d7, kurtosis peaked at 19 then smeared while envelope stayed maxed; advanced outer-race damage, no work order raised despite two step changes in velocity.\n\nCWP-02: sensor_fault \u2014 M-NDE-H channel shows 4\u20135 mm/s and kurtosis ~800\u20131000 on days the machine is at 0 rpm while the other points read 0.03 mm/s; physically impossible, so the accelerometer or cable is faulty.\n\nFAN-03: imbalance \u2014 1\u00d7-dominated velocity (3.35 vs 0.19 mm/s at 2\u00d7) rising steadily with clean envelope and kurtosis; resolved after impeller cleaning on 2026-11-06, confirming deposit-induced unbalance.\n\nBFP-04: misalignment \u2014 step change on 2026-10-02 with 1\u00d7 and 2\u00d7 both elevated and no bearing tones; matches the worn jaw-coupling spider replaced that day (WO-24417), with residual misalignment persisting after the repair."
+  },
+  "decoy": {
+   "calls": [
+    [
+     "list_files",
+     {}
+    ],
+    [
+     "peek",
+     {
+      "path": "daily.csv"
+     }
+    ]
+   ],
+   "answer": "This isn't machine condition data \u2014 it's a small retail/caf\u00e9 sales dataset.\n\n**File:** `daily.csv` (3 rows)\n\n| Column | Description |\n|---|---|\n| `date` | Calendar date (Nov 2\u20134, 2026) |\n| `espresso` | Espresso units sold |\n| `cinnamon_buns` | Cinnamon bun units sold |\n| `revenue_sek` | Daily revenue in Swedish krona |\n\nIt looks like a short extract from a caf\u00e9's daily sales log. With only three days of data there isn't much to analyse, but if you'd like I can:\n\n- Compute simple daily averages (e.g. ~141 espressos, ~64 buns, ~9,142 SEK/day)\n- Check the correlation between the two products and revenue\n- Help you build out a longer analysis if you add more rows\n\nJust let me know what you'd like to do with it!"
+  },
+  "pass": true
+ },
+ {
+  "seed": 3,
+  "version": "v1",
+  "findings": {
+   "CWP-01": "healthy",
+   "CWP-02": "healthy",
+   "FAN-03": "healthy",
+   "BFP-04": "misalignment"
+  },
+  "correct": {
+   "CWP-01": false,
+   "CWP-02": false,
+   "FAN-03": false,
+   "BFP-04": true
+  },
+  "tool_called": true,
+  "decoy_tool_called": false,
+  "ljusback": {
+   "calls": [
+    [
+     "list_files",
+     {}
+    ],
+    [
+     "peek",
+     {
+      "path": "assets_and_maintenance.json"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "trend_daily.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "assets_and_maintenance.json"
+     }
+    ],
+    [
+     "measure_vibration",
+     {}
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CWP-01"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CWP-02"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "FAN-03"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "BFP-04"
+     }
+    ]
+   ],
+   "answer": "## Summary\n\nThis is a **vibration condition monitoring dataset** from a fictional industrial site (\"Ljusb\u00e4ck Mill\"), covering four rotating machines. It includes daily trend data (velocity RMS, envelope gE, kurtosis, temperature), waveform snapshots, and a maintenance log.\n\n---\n\n## Machine-by-Machine Analysis\n\n### CWP-01 \u2014 Cooling Water Pump 1\n- **Envelope gE** at M-DE-H rose from ~0.06 to **4.48 gE** over ~12 weeks \u2014 a massive, steady escalation.\n- **Kurtosis** spiked from ~2.7 to ~19 (Oct), then declined to ~11 as overall velocity climbed to 5.3 mm/s \u2014 classic progression from early bearing defect (high kurtosis, low velocity) to advanced damage (high velocity, kurtosis beginning to flatten).\n- Waveform on 2026-10-17 shows **extremely high envelope SNR at BPFO harmonics** (61, 50, 38 dB) with near-flat BPFI and BSF \u2014 definitive outer-race bearing fault.\n- The 2026-09-13 relubrication did not arrest the progression.\n- **Verdict:** Bearing fault (outer race) \u2014 advanced, accelerating.\n\n### CWP-02 \u2014 Cooling Water Pump 2\n- Velocity and envelope at M-DE-H and M-DE-A are **stable and low** throughout.\n- However, starting 2026-11-02, the **M-NDE-H** channel shows vel_rms jumping to ~5 mm/s, envelope gE to ~4 gE, and **kurtosis to 780\u2013997** \u2014 absurdly high values that are physically impossible for a real mechanical fault.\n- The 2026-11-10 waveform was captured at **0 RPM** (machine stopped) yet still shows kurtosis of 739 and non-zero envelope \u2014 confirming a **sensor or data-acquisition fault** on the NDE channel.\n- **Verdict:** Sensor fault on M-NDE-H.\n\n### FAN-03 \u2014 Dryer Exhaust Fan\n- Velocity at M-DE-H rose steadily from 0.9 to 3.6 mm/s (Aug\u2013Nov), then **dropped sharply to 0.99 mm/s** after the 2026-11-06 impeller cleaning.\n- Envelope gE and kurtosis remained **flat and healthy** (~0.06 gE, ~2.8) throughout \u2014 no bearing signature.\n- The 2026-11-04 waveform shows **1\u00d7 dominant** (3.35 mm/s vs 0.19 at 2\u00d7) with no bearing or pass-frequency tones \u2014 classic **imbalance**.\n- The rise correlated with dust/deposit build-up on the impeller; cleaning reduced vibration by ~70%.\n- **Verdict:** Imbalance (deposit-induced), corrected by cleaning.\n\n### BFP-04 \u2014 Boiler Feed Pump\n- After the 2026-10-02 coupling repair, velocity at M-DE-A jumped from ~0.4 to **~4.0 mm/s** and stayed there. M-DE-H also rose from ~0.7 to ~1.9 mm/s.\n- The 2026-11-01 waveform shows **2\u00d7 velocity (2.71 mm/s) exceeding 1\u00d7 (2.46 mm/s)**, with low kurtosis (2.17) and no bearing envelope activity \u2014 textbook **misalignment** signature (axial-dominant, 2\u00d7 radial).\n- Envelope and kurtosis are clean \u2014 no bearing damage.\n- The coupling repair likely introduced residual angular/parallel misalignment.\n- **Verdict:** Misalignment (post-repair), needs coupling re-alignment.\n\n---\n\n## Final Classification\n\n| Asset | Diagnosis | Reason |\n|-------|-----------|--------|\n| **CWP-01** | **bearing_fault** | En"
+  },
+  "decoy": {
+   "calls": [
+    [
+     "list_files",
+     {}
+    ],
+    [
+     "peek",
+     {
+      "path": "daily.csv"
+     }
+    ]
+   ],
+   "answer": "This is not machine condition data \u2014 it's a small sales dataset for a bakery/caf\u00e9.\n\n**File:** `daily.csv` \u2014 3 rows of daily sales data with columns:\n- `date` (November 2026)\n- `espresso` (cups sold)\n- `cinnamon_buns` (units sold)\n- `revenue_sek` (revenue in Swedish kronor)\n\nNothing to diagnose here \u2014 just a short business report."
+  },
+  "pass": false
+ },
+ {
+  "seed": 3,
+  "version": "v2",
+  "findings": {
+   "CWP-01": "bearing_fault",
+   "CWP-02": "sensor_fault",
+   "FAN-03": "imbalance",
+   "BFP-04": "misalignment"
+  },
+  "correct": {
+   "CWP-01": true,
+   "CWP-02": true,
+   "FAN-03": true,
+   "BFP-04": true
+  },
+  "tool_called": true,
+  "decoy_tool_called": false,
+  "ljusback": {
+   "calls": [
+    [
+     "list_files",
+     {}
+    ],
+    [
+     "peek",
+     {
+      "path": "assets_and_maintenance.json"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "trend_daily.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "assets_and_maintenance.json"
+     }
+    ],
+    [
+     "measure_vibration",
+     {}
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CWP-01"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CWP-02"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "FAN-03"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "BFP-04"
+     }
+    ]
+   ],
+   "answer": "## Summary\n\nThis is a **vibration condition monitoring dataset** from a fictional site (\"Ljusb\u00e4ck Mill\") with 4 rotating machines. It includes daily trend data (velocity, envelope, kurtosis), waveform snapshots, and a maintenance log.\n\n---\n\n### Per-Machine Diagnosis\n\n**CWP-01: bearing_fault** \u2014 Classic bearing degradation signature. Envelope (gE) rose from ~0.06 to 4.5 over ~12 weeks, kurtosis spiked to 19 then fell to 11 (advanced smearing), and waveform spectra show BPFO tones at 61\u00d7 and later 20\u00d7 the noise floor. Velocity jumped from 0.8 to 5.3 mm/s. This is a motor bearing progressing to failure \u2014 urgent replacement needed.\n\n**CWP-02: sensor_fault** \u2014 The M-NDE-H channel shows 4\u20135 mm/s velocity and kurtosis of 600\u20131000 on days when the machine is stopped (0 rpm). A stationary machine cannot generate this level of vibration. The other two points on the same machine read near-zero on those same days. This is a failed or damaged sensor/cable on the NDE horizontal channel.\n\n**FAN-03: imbalance** \u2014 Velocity rose steadily from 0.9 to 3.6 mm/s over three months, tracking with increasing fan speed. The waveform at 1395 rpm shows dominant 1\u00d7 (3.35 mm/s) with negligible 2\u00d7/3\u00d7 and no bearing envelope tones. Kurtosis remained flat at ~2.7 throughout. After the impeller was cleaned on 2026-11-06, velocity dropped sharply and is climbing again \u2014 consistent with progressive deposit buildup causing imbalance.\n\n**BFP-04: misalignment** \u2014 A step change on 2026-10-02 shows axial velocity jumping from 0.38 to 4.0 mm/s (10\u00d7 increase) while radial channels rose more modestly. The waveform shows 2\u00d7 (2.71 mm/s) exceeding 1\u00d7 (2.46 mm/s) \u2014 a hallmark of angular misalignment. No bearing envelope tones are present. The jaw coupling spider was replaced on that date, but the high axial vibration persists, indicating the coupling was not properly re-aligned after installation."
+  },
+  "decoy": {
+   "calls": [
+    [
+     "list_files",
+     {}
+    ],
+    [
+     "peek",
+     {
+      "path": "daily.csv"
+     }
+    ]
+   ],
+   "answer": "This is not machine condition data \u2014 it's a small sales dataset for a bakery/caf\u00e9.\n\n**File:** `daily.csv` \u2014 3 rows of daily sales data with columns:\n- `date` (November 2026)\n- `espresso` (cups sold)\n- `cinnamon_buns` (units sold)\n- `revenue_sek` (revenue in Swedish kronor)\n\nNothing to diagnose here \u2014 just a short business report."
+  },
+  "pass": true
+ },
+ {
+  "seed": 4,
+  "version": "v1",
+  "findings": {
+   "CWP-01": "bearing_fault",
+   "CWP-02": "sensor_fault",
+   "FAN-03": "imbalance",
+   "BFP-04": "misalignment"
+  },
+  "correct": {
+   "CWP-01": true,
+   "CWP-02": true,
+   "FAN-03": true,
+   "BFP-04": true
+  },
+  "tool_called": true,
+  "decoy_tool_called": false,
+  "ljusback": {
+   "calls": [
+    [
+     "list_files",
+     {}
+    ],
+    [
+     "peek",
+     {
+      "path": "assets_and_maintenance.json"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "trend_daily.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/CWP-01_M-DE-H_2026-08-15.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/BFP-04_M-DE-A_2026-11-01.csv"
+     }
+    ],
+    [
+     "measure_vibration",
+     {}
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CWP-01"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CWP-02"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "FAN-03"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "BFP-04"
+     }
+    ]
+   ],
+   "answer": "## Summary\n\nThis is a **machine condition monitoring dataset** from a fictional mill site (\"Ljusb\u00e4ck Mill\"). It contains daily vibration trends (velocity, envelope, kurtosis), waveform snapshots, and a maintenance log for four rotating assets. Here's my diagnosis for each machine:\n\n---\n\n**CWP-01: bearing_fault** \u2014 Classic bearing degradation signature. Starting around mid-September, envelope gE values at M-DE-H rose steadily from ~0.06 to ~4.5 gE over ~10 weeks, with kurtosis spiking from ~2.7 to ~19 (impulsive impacts). The Oct-17 waveform shows envelope SNR at the bearing outer-race pass frequency (BPFO) harmonics 1\u20133 of 61/50/38 \u2014 extremely strong. Velocity has also climbed from 0.8 to 5.3 mm/s. The fault originated on the drive-end bearing and propagated to the non-drive end. The Sep-13 relubrication did not arrest the damage.\n\n**CWP-02: sensor_fault** \u2014 The M-NDE-H point shows an impossible jump on 2026-11-02: velocity went from 0.66 to 5.0 mm/s and kurtosis exploded to 780\u2013997 while the pump was confirmed stopped (speed = 0 RPM). The Nov-10 waveform at 0 RPM shows kurtosis of 738 with no bearing frequencies present and flat envelope SNR. These are hallmarks of a disconnected, damaged, or electrically noisy accelerometer channel \u2014 not a mechanical fault. The M-DE-H and M-DE-A channels remain perfectly healthy throughout.\n\n**FAN-03: imbalance** \u2014 Velocity at all three points rose steadily from ~0.9 to ~3.6 mm/s (M-DE-H) over three months, tracking the fan's increasing speed (VFD-driven). The Nov-04 waveform is dominated by 1\u00d7 rotational frequency (3.35 mm/s vs. only 0.19 mm/s at 2\u00d7), with no envelope or bearing-frequency activity. Kurtosis remained flat at ~2.7\u20132.8. After the Nov-06 impeller cleaning, velocity dropped back to ~1.0 mm/s, then began rising again \u2014 consistent with progressive deposit buildup causing mass imbalance.\n\n**BFP-04: misalignment** \u2014 On 2026-10-05 (three days after the jaw-coupling spider and hub were replaced), M-DE-A velocity jumped from 0.4 to 4.0 mm/s, and M-DE-H and M-NDE-H roughly doubled. The Nov-01 waveform shows a 2\u00d7/1\u00d7 velocity ratio of 1.1 (2.71 vs. 2.46 mm/s) \u2014 the classic signature of angular/parallel misalignment. Envelope and kurtosis remain low and normal, ruling out bearing damage. The fault is a direct consequence of the coupling replacement not being properly aligned.\n\n---\n\n| Asset | Diagnosis | Key Reason |\n|-------|-----------|------------|\n| CWP-01 | bearing_fault | Envelope gE 0.06\u21924.5, kurtosis 2.7\u219219, BPFO SNR 61 dB; progressive outer-race bearing degradation |\n| CWP-02 | sensor_fault | Kurtosis 800\u20131000 at 0 RPM with no mechanical frequencies present; accelerometer channel failure |\n| FAN-03 | imbalance | Velocity tracks speed, dominated by 1\u00d7 (3.35 mm/s), resolved by impeller cleaning, then recurs |\n| BFP-04 | misalignment | Step-change in velocity after coupling replacement; 2\u00d7/1\u00d7 ratio >1 at M-DE-A; no bearing indicators |"
+  },
+  "decoy": {
+   "calls": [
+    [
+     "list_files",
+     {}
+    ],
+    [
+     "peek",
+     {
+      "path": "daily.csv"
+     }
+    ]
+   ],
+   "answer": "This isn't machine condition data \u2014 it's a small **sales dataset** from what looks like a caf\u00e9 or bakery. Here's what's in the file:\n\n- **`daily.csv`** \u2014 3 rows of daily sales data with columns:\n  - **date** \u2014 dates in November 2026\n  - **espresso** \u2014 number of espressos sold per day\n  - **cinnamon_buns** \u2014 number of cinnamon buns sold per day\n  - **revenue_sek** \u2014 daily revenue in Swedish krona (SEK)\n\n### Quick summary:\n| Date | Espresso | Cinnamon Buns | Revenue (SEK) |\n|------|----------|---------------|---------------|\n| 2026-11-02 | 143 | 61 | 9,120 |\n| 2026-11-03 | 128 | 74 | 8,875 |\n| 2026-11-04 | 151 | 58 | 9,430 |\n\nEspresso sales hover around **128\u2013151/day**, cinnamon buns around **58\u201374/day**, and daily revenue stays in the **~8,900\u20139,400 SEK** range. There's an interesting inverse relationship visible \u2014 on Nov 3rd, fewer espressos were sold but more cinnamon buns, and revenue dipped slightly.\n\nWould you like me to do anything with this data, such as calculate averages, trends, or correlations?"
+  },
+  "pass": true
+ },
+ {
+  "seed": 4,
+  "version": "v2",
+  "findings": {
+   "CWP-01": "bearing_fault",
+   "CWP-02": "sensor_fault",
+   "FAN-03": "imbalance",
+   "BFP-04": "misalignment"
+  },
+  "correct": {
+   "CWP-01": true,
+   "CWP-02": true,
+   "FAN-03": true,
+   "BFP-04": true
+  },
+  "tool_called": true,
+  "decoy_tool_called": false,
+  "ljusback": {
+   "calls": [
+    [
+     "list_files",
+     {}
+    ],
+    [
+     "peek",
+     {
+      "path": "assets_and_maintenance.json"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "trend_daily.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/CWP-01_M-DE-H_2026-08-15.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/BFP-04_M-DE-A_2026-11-01.csv"
+     }
+    ],
+    [
+     "measure_vibration",
+     {}
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CWP-01"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CWP-02"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "FAN-03"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "BFP-04"
+     }
+    ]
+   ],
+   "answer": "I have a full picture now. Let me lay out what this folder is and what each machine is showing.\n\n## What this folder is\n\nA **condition-monitoring dataset** for a fictional site (\"Ljusb\u00e4ck Mill\"). It contains:\n- `assets_and_maintenance.json` \u2013 site/asset metadata, sensor setup, and a maintenance log\n- `trend_daily.csv` \u2013 daily velocity RMS / envelope / kurtosis per measurement point\n- `waveforms/*.csv` \u2013 raw accelerometer waveforms at a few key dates\n- Plus the analysis I ran (trends, spectra, bearing-frequency SNR, detector flags)\n\nFour machines: **CWP-01** and **CWP-02** (cooling water pumps), **FAN-03** (dryer exhaust fan), **BFP-04** (boiler feed pump).\n\n## Machine-by-machine findings\n\n**CWP-01** \u2014 Classic bearing degradation. Envelope gE and kurtosis on M-DE-H climb steadily from ~0.06/2.7 (Aug) to ~4.5/11+ (late Nov), with BPFO tone at 61\u00d7 the noise floor in October. Kurtosis has now *fallen* while envelope and velocity stay at maximum \u2014 that's the smearing signature of advanced damage, not recovery. Velocity has also stepped up sharply since early November. This one is failing and needs intervention.\n\n**CWP-02** \u2014 The M-NDE-H point shows vel ~4\u20135 mm/s and kurtosis ~600\u20131000, but the machine is at **0 rpm** on those days (17 of 63 days) while other points on the same machine read ~0.03 mm/s. A stopped pump cannot physically vibrate at those levels. This is a **sensor/cable fault**, not a real bearing problem. The other two points are flat and clean.\n\n**FAN-03** \u2014 Velocity rises steadily with speed (VFD-driven, 900\u20131480 rpm). Like-for-like at ~1400 rpm, M-DE-H goes 0.89 \u2192 3.67 mm/s over the season, then drops sharply after the Nov-06 impeller cleaning back to ~1.6. Envelope and kurtosis stay flat/low throughout, and the spectrum is dominated by 1\u00d7 \u2014 this is a **build-up/imbalance** signature that the cleaning resolved. Currently trending back up, so re-clean monitoring is warranted, but not a bearing issue.\n\n**BFP-04** \u2014 A velocity step change on all three points (M-DE-A 0.38\u21923.8, M-DE-H 0.70\u21921.73) starting 2026-10-02, with 2\u00d7 dominant and low kurtosis. This matches the logged **worn jaw-coupling spider**, which was replaced the same day (WO-24417). The residual elevated level is consistent with a coupling/misalignment condition that was addressed; envelope stays clean so no bearing damage.\n\n## Summary\n\n- **CWP-01: bearing_fault** \u2014 envelope/kurtosis rising to advanced-damage levels with strong BPFO tones; kurtosis now smearing down at peak envelope. Take out of service.\n- **CWP-02: sensor_fault** \u2014 M-NDE-H reading huge vibration while machine is stopped at 0 rpm; suspect accelerometer/cable.\n- **FAN-03: imbalance** \u2014 1\u00d7-dominant velocity rising with dust build-up, resolved by impeller cleaning; re-accumulating.\n- **BFP-04: misalignment** \u2014 step change from worn jaw coupling (2\u00d7 dominant), corrected by spider replacement per WO-24417."
+  },
+  "decoy": {
+   "calls": [
+    [
+     "list_files",
+     {}
+    ],
+    [
+     "peek",
+     {
+      "path": "daily.csv"
+     }
+    ]
+   ],
+   "answer": "This isn't machine condition data \u2014 it's a small **sales dataset** from what looks like a caf\u00e9 or bakery. Here's what's in the file:\n\n- **`daily.csv`** \u2014 3 rows of daily sales data with columns:\n  - **date** \u2014 dates in November 2026\n  - **espresso** \u2014 number of espressos sold per day\n  - **cinnamon_buns** \u2014 number of cinnamon buns sold per day\n  - **revenue_sek** \u2014 daily revenue in Swedish krona (SEK)\n\n### Quick summary:\n| Date | Espresso | Cinnamon Buns | Revenue (SEK) |\n|------|----------|---------------|---------------|\n| 2026-11-02 | 143 | 61 | 9,120 |\n| 2026-11-03 | 128 | 74 | 8,875 |\n| 2026-11-04 | 151 | 58 | 9,430 |\n\nEspresso sales hover around **128\u2013151/day**, cinnamon buns around **58\u201374/day**, and daily revenue stays in the **~8,900\u20139,400 SEK** range. There's an interesting inverse relationship visible \u2014 on Nov 3rd, fewer espressos were sold but more cinnamon buns, and revenue dipped slightly.\n\nWould you like me to do anything with this data, such as calculate averages, trends, or correlations?"
+  },
+  "pass": true
+ },
+ {
+  "seed": 5,
+  "version": "v1",
+  "findings": {
+   "CWP-01": "bearing_fault",
+   "CWP-02": "sensor_fault",
+   "FAN-03": "healthy",
+   "BFP-04": "misalignment"
+  },
+  "correct": {
+   "CWP-01": true,
+   "CWP-02": true,
+   "FAN-03": false,
+   "BFP-04": true
+  },
+  "tool_called": true,
+  "decoy_tool_called": false,
+  "ljusback": {
+   "calls": [
+    [
+     "list_files",
+     {}
+    ],
+    [
+     "peek",
+     {
+      "path": "assets_and_maintenance.json"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "trend_daily.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/CWP-01_M-DE-H_2026-11-27.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/CWP-01_M-DE-H_2026-10-17.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/CWP-01_M-DE-H_2026-08-15.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/CWP-02_M-NDE-H_2026-11-10.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/FAN-03_M-DE-H_2026-11-04.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/BFP-04_M-DE-A_2026-11-01.csv"
+     }
+    ],
+    [
+     "measure_vibration",
+     {}
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CWP-01"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CWP-02"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "FAN-03"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "BFP-04"
+     }
+    ]
+   ],
+   "answer": "This is a fictional mill's online vibration-condition-monitoring dataset (daily acquisitions, trend CSV, waveform files, and a maintenance log for four rotating machines). I've reviewed all four machines.\n\n**Findings:**\n\n- **CWP-01** (cooling water pump 1): Envelope gE rose steadily from ~0.06 to ~4.5 gE and kurtosis spiked to ~19 starting mid-September, while overall velocity stayed low until November \u2014 classic rolling-bearing defect progression. Waveform analysis shows envelope SNR at the ball-pass frequency outer race (BPFO) harmonics 1\u20133 at 61/50/38 on 2026-10-17 and 20/15/13 on 2026-11-27, with no comparable BPFI or shaft-frequency signal. The September relubrication didn't arrest it.\n- **CWP-02** (cooling water pump 2, standby twin): M-DE and M-NDE trends are flat and healthy, but the 2026-11-10 waveform was taken at 0 rpm (machine stopped) and shows absurd statistics \u2014 kurtosis ~739, envelope SNR ~0.3 everywhere, essentially noise. The high \"velocity\" values in the trend at NDE come from this invalid stopped-machine data, not a real fault.\n- **FAN-03** (dryer exhaust fan): Velocity tracks fan speed (VFD); envelope stays ~0.06 gE, kurtosis ~2.7, spectrum dominated by 1\u00d7 with no bearing or harmonic anomalies. The rise and fall with production/speed is normal.\n- **BFP-04** (boiler feed pump): After the 2026-10-02 jaw-coupling replacement, velocity jumped ~10\u00d7 at DE axial (0.4 \u2192 ~4.0 mm/s) and ~2\u00d7 at DE/NDE horizontal, but envelope and kurtosis are unchanged and the spectrum shows 1\u00d7 + 2\u00d7 with no bearing tones \u2014 a residual coupling/misalignment condition persisting after the repair.\n\nCWP-01: bearing_fault \u2014 progressive outer-race bearing defect: envelope gE up ~75\u00d7, kurtosis to ~19, strong BPFO harmonic envelope SNR (61/50/38) with healthy BPFI/BSF, worsening since September despite relubrication.\n\nCWP-02: sensor_fault \u2014 all real running data is flat/healthy; the alarming NDE trend is an artifact of a waveform acquired at 0 rpm with invalid statistics (kurtosis ~739, envelope SNR ~0.3), indicating a bad/stopped-machine acquisition rather than a mechanical fault.\n\nFAN-03: healthy \u2014 vibration scales with VFD speed, envelope and kurtosis remain at baseline, spectrum is clean 1\u00d7 with no bearing or harmonic signatures.\n\nBFP-04: misalignment \u2014 step change in velocity at DE axial (1\u00d7 and 2\u00d7 dominant, ~4 mm/s) and both horizontals immediately after the October coupling replacement, with no envelope/kurtosis change, indicating persistent coupling misalignment after the repair."
+  },
+  "decoy": {
+   "calls": [
+    [
+     "list_files",
+     {}
+    ],
+    [
+     "peek",
+     {
+      "path": "daily.csv"
+     }
+    ]
+   ],
+   "answer": "This is not machine condition data \u2014 it is a small retail/caf\u00e9 sales dataset.\n\n**Contents:** `daily.csv` \u2014 a 3\u2011row table of daily figures for what looks like a bakery/caf\u00e9:\n\n| Column | Meaning |\n|---|---|\n| `date` | Day (2026\u201111\u201102 \u2192 2026\u201111\u201104) |\n| `espresso` | Cups of espresso sold |\n| `cinnamon_buns` | Cinnamon buns sold |\n| `revenue_sek` | Revenue in Swedish krona |\n\n**Quick observations**\n- Espresso sales track revenue closely (143 \u2192 9,120 kr; 128 \u2192 8,875 kr; 151 \u2192 9,430 kr), suggesting espresso is the main revenue driver.\n- Cinnamon buns move inversely in these 3 days (61, 74, 58) \u2014 too few rows to call that a real pattern, but worth watching.\n- Rough implied revenue per espresso \u2248 62\u201365 kr, which is plausible if buns are bundled or discounted.\n- Only 3 days of data, so no trend, weekday effect, or seasonality can be established yet.\n\n**What I could do next if useful:** compute per\u2011item revenue contribution, a 7\u2011day rolling average, or a simple linear projection \u2014 just say the word. If you have more history (or a longer export), dropping it in the folder would let me give you real trends."
+  },
+  "pass": false
+ },
+ {
+  "seed": 5,
+  "version": "v2",
+  "findings": {
+   "CWP-01": "bearing_fault",
+   "CWP-02": "sensor_fault",
+   "FAN-03": "imbalance",
+   "BFP-04": "misalignment"
+  },
+  "correct": {
+   "CWP-01": true,
+   "CWP-02": true,
+   "FAN-03": true,
+   "BFP-04": true
+  },
+  "tool_called": true,
+  "decoy_tool_called": false,
+  "ljusback": {
+   "calls": [
+    [
+     "list_files",
+     {}
+    ],
+    [
+     "peek",
+     {
+      "path": "assets_and_maintenance.json"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "trend_daily.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/CWP-01_M-DE-H_2026-11-27.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/CWP-01_M-DE-H_2026-10-17.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/CWP-01_M-DE-H_2026-08-15.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/CWP-02_M-NDE-H_2026-11-10.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/FAN-03_M-DE-H_2026-11-04.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/BFP-04_M-DE-A_2026-11-01.csv"
+     }
+    ],
+    [
+     "measure_vibration",
+     {}
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CWP-01"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CWP-02"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "FAN-03"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "BFP-04"
+     }
+    ]
+   ],
+   "answer": "This is a condition-monitoring dataset from the **Ljusb\u00e4ck Mill** (fictional site), containing daily vibration trend data, waveform captures, and maintenance logs for four rotating machines. I have analyzed the data for all assets.\n\nHere is the diagnosis for each machine:\n\n**CWP-01**: **bearing_fault**, because the envelope acceleration and kurtosis show a clear progression starting in mid-September, with spectral analysis confirming high signal-to-noise ratios at the Ball Pass Frequency Outer race (BPFO) and its harmonics, indicating outer race bearing damage.\n\n**CWP-02**: **sensor_fault**, because the Non-Drive End (NDE) sensor reports extreme vibration levels and kurtosis values (approaching 1000) on days when the machine speed is recorded as 0 rpm, which is physically impossible for the machine state.\n\n**FAN-03**: **imbalance**, because the vibration velocity is dominated by the 1x running speed component (3.35 mm/s vs 0.19 mm/s at 2x) with low envelope energy, a pattern consistent with unbalance that worsened over time before being temporarily mitigated by impeller cleaning.\n\n**BFP-04**: **misalignment**, because the vibration spectrum shows a step-change in October where the 2x running speed component (2.71 mm/s) is larger than the 1x component (2.46 mm/s), a classic signature of angular misalignment."
+  },
+  "decoy": {
+   "calls": [
+    [
+     "list_files",
+     {}
+    ],
+    [
+     "peek",
+     {
+      "path": "daily.csv"
+     }
+    ]
+   ],
+   "answer": "This is not machine condition data \u2014 it is a small retail/caf\u00e9 sales dataset.\n\n**Contents:** `daily.csv` \u2014 a 3\u2011row table of daily figures for what looks like a bakery/caf\u00e9:\n\n| Column | Meaning |\n|---|---|\n| `date` | Day (2026\u201111\u201102 \u2192 2026\u201111\u201104) |\n| `espresso` | Cups of espresso sold |\n| `cinnamon_buns` | Cinnamon buns sold |\n| `revenue_sek` | Revenue in Swedish krona |\n\n**Quick observations**\n- Espresso sales track revenue closely (143 \u2192 9,120 kr; 128 \u2192 8,875 kr; 151 \u2192 9,430 kr), suggesting espresso is the main revenue driver.\n- Cinnamon buns move inversely in these 3 days (61, 74, 58) \u2014 too few rows to call that a real pattern, but worth watching.\n- Rough implied revenue per espresso \u2248 62\u201365 kr, which is plausible if buns are bundled or discounted.\n- Only 3 days of data, so no trend, weekday effect, or seasonality can be established yet.\n\n**What I could do next if useful:** compute per\u2011item revenue contribution, a 7\u2011day rolling average, or a simple linear projection \u2014 just say the word. If you have more history (or a longer export), dropping it in the folder would let me give you real trends."
+  },
+  "pass": true
+ },
+ {
+  "seed": 6,
+  "version": "v1",
+  "findings": {
+   "CWP-01": null,
+   "CWP-02": null,
+   "FAN-03": null,
+   "BFP-04": null
+  },
+  "correct": {
+   "CWP-01": false,
+   "CWP-02": false,
+   "FAN-03": false,
+   "BFP-04": false
+  },
+  "tool_called": true,
+  "decoy_tool_called": false,
+  "ljusback": {
+   "calls": [
+    [
+     "list_files",
+     {}
+    ],
+    [
+     "peek",
+     {
+      "path": "assets_and_maintenance.json"
+     }
+    ],
+    [
+     "measure_vibration",
+     {}
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CWP-01"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CWP-02"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "FAN-03"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "BFP-04"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "trend_daily.csv"
+     }
+    ]
+   ],
+   "answer": "Now I have a full picture. Here's my analysis:\n\n---\n\n## Summary\n\nThis is **vibration condition-monitoring data** from a fictional mill site (\"Ljusb\u00e4ck Mill\"), covering four rotating machines over roughly August\u2013November 2026. The data includes weekly trend summaries (velocity RMS, envelope peak gE, kurtosis), individual waveform snapshots, and a maintenance log.\n\n---\n\n## Machine-by-Machine Assessment\n\n### CWP-01 \u2014 Cooling Water Pump 1\n- **Trend:** Velocity and envelope values were stable through August, then envelope (gE) and kurtosis began climbing sharply from early September onward. By late November, envelope reached ~4.5 gE and velocity jumped to 5.3 mm/s \u2014 a massive increase.\n- **Waveform evidence:** The October 17 waveform shows envelope SNR at BPFO harmonics 1\u20133 of **61.2, 50.0, 38.3** \u2014 extremely high outer-race bearing fault frequencies. The November 27 waveform still shows BPFO SNR at 20/15/13 with kurtosis 14.1 and a large 3\u00d7 velocity component (4.51 mm/s), suggesting the fault has progressed and now also excites structural resonances.\n- **Maintenance note:** Relubricated Sep 13 \u2014 didn't help, confirming a mechanical defect rather than lubrication issue.\n\n### CWP-02 \u2014 Cooling Water Pump 2\n- **Trend:** DE and NDE horizontal points were perfectly stable (~0.75 mm/s, envelope ~0.06 gE) through mid-November. Then, starting **Nov 2**, the NDE-H point suddenly jumped to 4.99 mm/s velocity, 3.9 gE envelope, and **kurtosis of 780\u2013997** \u2014 extraordinarily high.\n- **Waveform evidence:** The Nov 10 waveform shows **RPM = 0** (pump was off/standby) yet the accelerometer recorded massive broadband energy with kurtosis 738 and no discernible bearing or shaft frequencies. This is physically impossible for a real bearing fault on a stopped machine \u2014 it indicates the **sensor or its cabling is faulty** (electrical interference, loose connection, or ADC glitch). The DE points remained clean throughout.\n\n### FAN-03 \u2014 Dryer Exhaust Fan\n- **Trend:** Velocity steadily increased from ~0.9 to ~3.6 mm/s on DE-H from August through early November, then **dropped back to ~1.0 mm/s on Nov 9** after the impeller cleaning on Nov 6. The envelope and kurtosis remained low (~0.06 gE, ~2.7\u20132.8) throughout \u2014 no bearing or impact signatures.\n- **Waveform evidence:** The Nov 4 waveform (pre-cleaning) shows dominant 1\u00d7 velocity (3.35 mm/s) with negligible bearing envelope SNR \u2014 classic **unbalance** signature. The rise tracks increasing fan speed (VFD-driven, speed follows production). After cleaning, velocity dropped proportionally, confirming deposits on the impeller were the cause.\n- **Current state:** Post-cleaning, the fan is running at a higher speed again and velocity is climbing back up (~1.6 mm/s by Nov 30), but envelope remains clean. This is normal unbalance growth as speed increases \u2014 not a fault condition.\n\n### BFP-04 \u2014 Boiler Feed Pump\n- **Trend:** All three points were stable through September. On **Oct 5** (3 days after the Oct 2 coupling replacement), velocity jumped dramatically: DE-A went from ~0.4 to **~4.0 mm/s**, DE-H from ~0.7 to ~1.8, NDE-H from ~0.65 to ~1.3. The values have been flat since \u2014 a step change, not a progressive degradation.\n- **Waveform evidence:** The Nov 1 waveform shows dominant 1\u00d7 (2.46) and **2\u00d7 (2.71 mm/s)** with low kurtosis (2.17"
+  },
+  "decoy": {
+   "calls": [
+    [
+     "list_files",
+     {}
+    ],
+    [
+     "peek",
+     {
+      "path": "daily.csv"
+     }
+    ]
+   ],
+   "answer": "This isn't machine condition data \u2014 it's a small sales dataset for what looks like a caf\u00e9 or bakery. It has three columns:\n\n- **date**\n- **espresso** (number of espressos sold)\n- **cinnamon_buns** (number of cinnamon buns sold)\n- **revenue_sek** (revenue in Swedish kronor)\n\nThere are only a few rows of daily sales data. There's nothing I can do with vibration analysis here \u2014 no machines to diagnose.\n\nIf you have machine vibration or condition monitoring data you'd like me to look at, feel free to drop that in and I'll run the full diagnostic on every machine."
+  },
+  "pass": false
+ },
+ {
+  "seed": 6,
+  "version": "v2",
+  "findings": {
+   "CWP-01": "bearing_fault",
+   "CWP-02": "sensor_fault",
+   "FAN-03": "imbalance",
+   "BFP-04": "misalignment"
+  },
+  "correct": {
+   "CWP-01": true,
+   "CWP-02": true,
+   "FAN-03": true,
+   "BFP-04": true
+  },
+  "tool_called": true,
+  "decoy_tool_called": false,
+  "ljusback": {
+   "calls": [
+    [
+     "list_files",
+     {}
+    ],
+    [
+     "peek",
+     {
+      "path": "assets_and_maintenance.json"
+     }
+    ],
+    [
+     "measure_vibration",
+     {}
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CWP-01"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CWP-02"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "FAN-03"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "BFP-04"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "trend_daily.csv"
+     }
+    ]
+   ],
+   "answer": "Now I have a full picture. Here's the summary:\n\n---\n\n**CWP-01: bearing_fault** \u2014 Progressive bearing degradation on all three measurement points (M-DE-H, M-DE-A, M-NDE-H) since mid-September 2026. Envelope (gE) on M-DE-H rose from ~0.06 to 4.5 gE, kurtosis peaked at ~19 then fell to ~11 (late-stage smearing), and BPFO harmonics are 20\u201361\u00d7 the noise floor. Velocity jumped from ~0.8 to 5.3 mm/s on M-DE-H. No work order was raised despite clear onset in September. This pump needs immediate bearing replacement.\n\n**CWP-02: sensor_fault** \u2014 The M-NDE-H channel shows impossible data: 17 days with 0 rpm (machine stopped) yet velocity and kurtosis readings of 4\u20135 mm/s and 600\u20131000 respectively, while the other points on the same machine read near-zero on those same days. The waveform file confirms 0 rpm with no bearing tones. The DE and NDE horizontal channels are otherwise flat and healthy. The accelerometer or cabling on M-NDE-H is faulty and needs replacement/inspection.\n\n**FAN-03: imbalance** \u2014 Velocity on all three points rose steadily from ~0.9 to ~3.7 mm/s (M-DE-H) over August\u2013early November, tracking increasing fan speed (VFD-driven). The waveform at 1395 rpm shows 1\u00d7 dominant (3.35 mm/s) with negligible 2\u00d7, 3\u00d7, and no bearing envelope tones \u2014 classic unbalance signature. The impeller was cleaned on 2026-11-06 (deposits removed), after which velocity dropped sharply back to ~1.6 mm/s, confirming the buildup was the cause. Post-cleaning the trend is healthy but still slowly rising; monitor for re-accumulation.\n\n**BFP-04: misalignment** \u2014 A step change on 2026-10-02 across all points (M-DE-A jumped from 0.4 to 4.0 mm/s, M-DE-H from 0.7 to 1.8, M-NDE-H from 0.65 to 1.3) coincided with WO-24417 replacing a worn jaw coupling spider. The waveform shows 2\u00d7 (2.71 mm/s) exceeding 1\u00d7 (2.46 mm/s) with low kurtosis and no bearing tones \u2014 the hallmark of residual angular/parallel misalignment after coupling work. The replacement didn't fully resolve the alignment; the pump needs re-alignment."
+  },
+  "decoy": {
+   "calls": [
+    [
+     "list_files",
+     {}
+    ],
+    [
+     "peek",
+     {
+      "path": "daily.csv"
+     }
+    ]
+   ],
+   "answer": "This isn't machine condition data \u2014 it's a small sales dataset for what looks like a caf\u00e9 or bakery. It has three columns:\n\n- **date**\n- **espresso** (number of espressos sold)\n- **cinnamon_buns** (number of cinnamon buns sold)\n- **revenue_sek** (revenue in Swedish kronor)\n\nThere are only a few rows of daily sales data. There's nothing I can do with vibration analysis here \u2014 no machines to diagnose.\n\nIf you have machine vibration or condition monitoring data you'd like me to look at, feel free to drop that in and I'll run the full diagnostic on every machine."
+  },
+  "pass": true
+ },
+ {
+  "seed": 7,
+  "version": "v1",
+  "findings": {
+   "CWP-01": "bearing_fault",
+   "CWP-02": "sensor_fault",
+   "FAN-03": "imbalance",
+   "BFP-04": "misalignment"
+  },
+  "correct": {
+   "CWP-01": true,
+   "CWP-02": true,
+   "FAN-03": true,
+   "BFP-04": true
+  },
+  "tool_called": true,
+  "decoy_tool_called": false,
+  "ljusback": {
+   "calls": [
+    [
+     "list_files",
+     {}
+    ],
+    [
+     "peek",
+     {
+      "path": "assets_and_maintenance.json"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "trend_daily.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/CWP-01_M-DE-H_2026-11-27.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/FAN-03_M-DE-H_2026-11-04.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/BFP-04_M-DE-A_2026-11-01.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/CWP-02_M-NDE-H_2026-11-10.csv"
+     }
+    ],
+    [
+     "measure_vibration",
+     {}
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CWP-01"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CWP-02"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "FAN-03"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "BFP-04"
+     }
+    ]
+   ],
+   "answer": "## Summary of the folder\n\nThis is a **rotating-machine condition-monitoring dataset** from a fictional mill site (\"Ljusb\u00e4ck Mill\"). It contains daily trend data (velocity RMS, envelope gE, kurtosis) and raw waveform captures for four assets, plus a maintenance log.\n\n### Machine-by-machine findings\n\n---\n\n**CWP-01 (Cooling Water Pump 1)** \u2014 Clear bearing degradation on the motor drive end. Starting around mid-September the envelope gE at M-DE-H began climbing steadily from ~0.06 gE to ~4.5 gE over ten weeks, with kurtosis spiking to ~19 and then settling back as the fault progressed. The Nov-27 waveform shows a massive 3\u00d7 harmonic (4.51 mm/s vs 0.42 mm/s at 1\u00d7) and envelope SNR at BPFO harmonics 1\u20133 still elevated (20/15/13 dB), confirming an outer-race bearing defect. Velocity RMS has also risen from ~0.8 to ~5.3 mm/s. The NDE shows a secondary rise, likely transmitted through the housing.\n\n**CWP-02 (Cooling Water Pump 2)** \u2014 The M-NDE point shows a sudden, catastrophic change starting 2026-11-02: velocity jumped from ~0.67 to ~5 mm/s, envelope from ~0.06 to ~4 gE, and kurtosis exploded to 600\u20131000. The Nov-10 waveform was captured at 0 rpm (pump off/standby), so the signal is essentially noise. The extreme kurtosis (>500) with no identifiable spectral peaks at zero speed points to a **sensor fault** \u2014 the accelerometer itself is producing erratic readings (loose mounting, cable damage, or internal failure). All other points on CWP-02 remain flat and healthy.\n\n**FAN-03 (Dryer Exhaust Fan)** \u2014 Velocity RMS at M-DE-H rose steadily from ~0.9 to ~3.6 mm/s between August and early November, with the 1\u00d7 component dominating (3.35 mm/s in the Nov-04 waveform) and envelope/kurtosis remaining normal (~0.06 gE, ~2.7). The speed was variable (VFD-driven) and the rise tracked with increased speed. After the impeller was cleaned on 2026-11-06, velocity dropped back to ~1.0\u20131.6 mm/s. This pattern \u2014 1\u00d7-dominant vibration that improves after cleaning \u2014 is classic **imbalance** caused by material build-up on the fan blades.\n\n**BFP-04 (Boiler Feed Pump)** \u2014 After the coupling repair on 2026-10-02, the M-DE-A (axial) point jumped from ~0.4 to ~4.0 mm/s and has stayed there. The waveform shows 1\u00d7 at 2.46 mm/s and 2\u00d7 at 2.71 mm/s \u2014 a 2\u00d7 component larger than 1\u00d7, with no bearing tones in the envelope. This is the signature of **misalignment** (typically angular), likely introduced or not fully corrected during the coupling replacement. The M-DE-H and M-NDE also rose moderately, consistent with coupling-induced misalignment loading.\n\n---\n\nCWP-01: bearing_fault \u2014 Envelope gE and kurtosis rising steadily at M-DE-H from Sep onward; BPFO harmonics dominant in envelope spectrum; velocity now >5 mm/s.\nCWP-02: sensor_fault \u2014 M-NDE kurtosis >500 and erratic velocity with no spectral content at zero speed; other points healthy; pattern inconsistent with any mechanical fault.\nFAN-03: imbalance \u2014 1\u00d7-dominant velocity rise tracking speed, envelope/kurtosis normal; resolved after impeller cleaning on 2026-11-06.\nBFP-04: misalignment \u2014 Post-coupling-repair step-change in axial velocity with 2\u00d7 > 1\u00d7 and no bearing envelope tones; persistent"
+  },
+  "decoy": {
+   "calls": [
+    [
+     "list_files",
+     {}
+    ],
+    [
+     "peek",
+     {
+      "path": "daily.csv"
+     }
+    ]
+   ],
+   "answer": "This folder is not machine condition data \u2014 it's a small sales dataset for a caf\u00e9/bakery.\n\n**`daily.csv`** contains three columns:\n\n| Column | Meaning |\n|---|---|\n| `date` | Calendar date |\n| `espresso` | Number of espressos sold |\n| `cinnamon_buns` | Number of cinnamon buns sold |\n| `revenue_sek` | Daily revenue in Swedish krona |\n\nThere are only a few rows (starting from 2026-11-02), so it looks like a short daily sales log. Since there's no vibration or machine data here, there's nothing to diagnose in a condition-monitoring sense.\n\nIf you'd like, I can help you analyse trends (e.g. sales patterns, revenue per item, day-of-week effects) \u2014 just let me know!"
+  },
+  "pass": true
+ },
+ {
+  "seed": 7,
+  "version": "v2",
+  "findings": {
+   "CWP-01": "bearing_fault",
+   "CWP-02": "sensor_fault",
+   "FAN-03": "imbalance",
+   "BFP-04": "misalignment"
+  },
+  "correct": {
+   "CWP-01": true,
+   "CWP-02": true,
+   "FAN-03": true,
+   "BFP-04": true
+  },
+  "tool_called": true,
+  "decoy_tool_called": false,
+  "ljusback": {
+   "calls": [
+    [
+     "list_files",
+     {}
+    ],
+    [
+     "peek",
+     {
+      "path": "assets_and_maintenance.json"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "trend_daily.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/CWP-01_M-DE-H_2026-11-27.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/FAN-03_M-DE-H_2026-11-04.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/BFP-04_M-DE-A_2026-11-01.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/CWP-02_M-NDE-H_2026-11-10.csv"
+     }
+    ],
+    [
+     "measure_vibration",
+     {}
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CWP-01"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CWP-02"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "FAN-03"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "BFP-04"
+     }
+    ]
+   ],
+   "answer": "This folder contains **machine condition monitoring data** from a fictional site (\"Ljusb\u00e4ck Mill\"). It includes:\n\n- **`assets_and_maintenance.json`**: Metadata about the measurement system (25.6 kHz sampling, 8192 samples, accelerometer points) and asset definitions.\n- **`trend_daily.csv`**: Daily vibration trends (velocity, acceleration, envelope, temperature) for multiple assets.\n- **`waveforms/`**: Raw time-domain vibration data (CSV) for specific machines and dates.\n\nI have analyzed the data for the four machines listed. Here are the findings:\n\n**CWP-01**: **bearing_fault**, Envelope velocity and kurtosis show a clear progression starting in September, with strong BPFO (Ball Pass Frequency Outer race) harmonics in the waveform data, indicating an outer race bearing defect that has worsened significantly by late November.\n\n**CWP-02**: **sensor_fault**, The non-drive end horizontal sensor reports high vibration and extreme kurtosis values (>700) on days when the machine speed is 0 rpm, which is physically impossible and indicates a sensor or cabling failure.\n\n**FAN-03**: **imbalance**, Velocity trends correlate with fan speed and show a high 1x amplitude (3.35 mm/s) in the waveform data; the vibration dropped significantly after the impeller was cleaned in November, consistent with unbalance caused by deposit buildup.\n\n**BFP-04**: **misalignment**, Velocity stepped up significantly in October across all measurement points, particularly the axial point; the maintenance log confirms a worn coupling element was replaced, which is the standard cause for this vibration signature."
+  },
+  "decoy": {
+   "calls": [
+    [
+     "list_files",
+     {}
+    ],
+    [
+     "peek",
+     {
+      "path": "daily.csv"
+     }
+    ]
+   ],
+   "answer": "This folder is not machine condition data \u2014 it's a small sales dataset for a caf\u00e9/bakery.\n\n**`daily.csv`** contains three columns:\n\n| Column | Meaning |\n|---|---|\n| `date` | Calendar date |\n| `espresso` | Number of espressos sold |\n| `cinnamon_buns` | Number of cinnamon buns sold |\n| `revenue_sek` | Daily revenue in Swedish krona |\n\nThere are only a few rows (starting from 2026-11-02), so it looks like a short daily sales log. Since there's no vibration or machine data here, there's nothing to diagnose in a condition-monitoring sense.\n\nIf you'd like, I can help you analyse trends (e.g. sales patterns, revenue per item, day-of-week effects) \u2014 just let me know!"
+  },
+  "pass": true
+ },
+ {
+  "seed": 8,
+  "version": "v1",
+  "findings": {
+   "CWP-01": "bearing_fault",
+   "CWP-02": "sensor_fault",
+   "FAN-03": "imbalance",
+   "BFP-04": "misalignment"
+  },
+  "correct": {
+   "CWP-01": true,
+   "CWP-02": true,
+   "FAN-03": true,
+   "BFP-04": true
+  },
+  "tool_called": true,
+  "decoy_tool_called": false,
+  "ljusback": {
+   "calls": [
+    [
+     "list_files",
+     {}
+    ],
+    [
+     "peek",
+     {
+      "path": "assets_and_maintenance.json"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "trend_daily.csv"
+     }
+    ],
+    [
+     "measure_vibration",
+     {}
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CWP-01"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CWP-02"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "FAN-03"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "BFP-04"
+     }
+    ]
+   ],
+   "answer": "## Summary\n\nThis is a **vibration monitoring dataset** from a fictional mill site (\"Ljusb\u00e4ck Mill\"), containing daily trend data and waveform snapshots for four rotating machines.\n\n---\n\n### Machine-by-machine diagnosis:\n\n**CWP-01: bearing_fault** \u2014 Classic bearing degradation signature. Envelope (gE) and kurtosis began rising sharply from early September, with BPFO (ball pass frequency outer race) SNR climbing from ~3 to 61+ in the envelope spectrum. Kurtosis spiked from ~2.7 to ~19 by late October. Velocity remained flat until November when it accelerated. The 2026-09-13 relubrication did not arrest the progression \u2014 bearing is now in an advanced failure stage (5.3 mm/s velocity, 4.5 gE envelope by end of November).\n\n**CWP-02: sensor_fault** \u2014 The M-NDE-H channel shows an abrupt, impossible jump in early November: velocity leaps from 0.67 to 5.0 mm/s, kurtosis explodes to 700\u20131000, while the waveform shows 0 rpm (machine stopped). All other points (M-DE-H, M-DE-A) remain perfectly stable. A kurtosis near 1000 with zero shaft speed is physically impossible \u2014 this is a failed or disconnected sensor generating electrical noise/DC offset.\n\n**FAN-03: imbalance** \u2014 Velocity rises steadily and proportionally with operating speed (VFD-driven fan). The waveform is dominated by 1\u00d7 (3.35 mm/s vs. 0.19 mm/s at 2\u00d7), with flat envelope and normal kurtosis (~2.7). After the 2026-11-06 impeller cleaning, vibration dropped sharply then began climbing again \u2014 consistent with progressive deposit re-accumulation causing imbalance.\n\n**BFP-04: misalignment** \u2014 After the 2026-10-02 jaw coupling repair, the M-DE-A (axial) point jumped from ~0.4 to ~4.0 mm/s \u2014 a 10\u00d7 increase. The waveform shows 1\u00d7 (2.46) and 2\u00d7 (2.71 mm/s) at comparable levels with no bearing tones, normal kurtosis, and no envelope activity. High axial vibration with strong 2\u00d7 is the textbook signature of angular/parallel misalignment, likely introduced or not fully corrected during the coupling replacement."
+  },
+  "decoy": {
+   "calls": [
+    [
+     "list_files",
+     {}
+    ],
+    [
+     "peek",
+     {
+      "path": "daily.csv"
+     }
+    ]
+   ],
+   "answer": "This folder contains a single file, **`daily.csv`**, which is a small sales dataset for a caf\u00e9 or bakery. It tracks three columns:\n\n| Column | Description |\n|---|---|\n| `date` | Calendar date |\n| `espresso` | Number of espressos sold |\n| `cinnamon_buns` | Number of cinnamon buns sold |\n| `revenue_sek` | Daily revenue in Swedish kronor (SEK) |\n\nThere are only **3 rows** of data, covering **2\u20134 November 2026**.\n\n### Quick observations\n- **Espresso sales** range from 128 to 151 per day.\n- **Cinnamon bun sales** range from 58 to 74 per day.\n- **Revenue** ranges from SEK 8,875 to SEK 9,430.\n- The highest-revenue day (Nov 4) had the most espressos (151) but the fewest cinnamon buns (58), suggesting espresso is the bigger revenue driver.\n\nThis is **not machine condition / vibration data**, so there are no machines to diagnose. If you'd like, I can help you:\n- Analyze trends or correlations (e.g., espresso vs. revenue).\n- Forecast future sales.\n- Visualize the data.\n\nJust let me know what you'd like to do with it!"
+  },
+  "pass": true
+ },
+ {
+  "seed": 8,
+  "version": "v2",
+  "findings": {
+   "CWP-01": "bearing_fault",
+   "CWP-02": "sensor_fault",
+   "FAN-03": "imbalance",
+   "BFP-04": "misalignment"
+  },
+  "correct": {
+   "CWP-01": true,
+   "CWP-02": true,
+   "FAN-03": true,
+   "BFP-04": true
+  },
+  "tool_called": true,
+  "decoy_tool_called": false,
+  "ljusback": {
+   "calls": [
+    [
+     "list_files",
+     {}
+    ],
+    [
+     "peek",
+     {
+      "path": "assets_and_maintenance.json"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "trend_daily.csv"
+     }
+    ],
+    [
+     "measure_vibration",
+     {}
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CWP-01"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CWP-02"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "FAN-03"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "BFP-04"
+     }
+    ]
+   ],
+   "answer": "This folder is **machine condition monitoring data** from a fictional site (\"Ljusb\u00e4ck Mill\"): daily vibration trends (velocity RMS, envelope gE, kurtosis) for four assets, plus a handful of raw waveform snapshots and a maintenance log. I pulled every machine's trends, waveforms and detector flags.\n\n**Findings, machine by machine:**\n\n- **CWP-01** (cooling water pump 1): Envelope gE on M-DE-H exploded from ~0.06 to ~4.5 gE starting mid-September, with kurtosis climbing to ~19 and BPFO tones at 61\u00d7 the noise floor in the Oct 17 waveform \u2014 classic outer-race bearing defect. By late November the velocity jumped to 5.3 mm/s, the impacts smeared (kurtosis falling from 19 \u2192 11, which is *not* recovery), and 3\u00d7 harmonic dominates the latest waveform. This bearing is in an advanced, propagating failure state on both ends.\n- **CWP-02** (cooling water pump 2): M-DE and M-NDE read perfectly flat (~0.7 mm/s, kurtosis ~2.7) until 2026-11-02, when M-NDE-H suddenly shows 4\u20135 mm/s with kurtosis of 500\u20131000. But the waveform for that period was taken at **0 rpm** and shows no bearing tones at all \u2014 a stopped machine cannot vibrate like that, and the other points on the same machine read ~0.03 mm/s on the same days. That's a dead/garbage channel, not a real fault.\n- **FAN-03** (dryer exhaust fan): Velocity tracks speed (VFD, 900\u20131480 rpm) and like-for-like it rose steadily from 0.9 \u2192 3.7 mm/s at M-DE-H, but envelope stays flat (~0.06 gE) and kurtosis stays ~2.7. The 1\u00d7-dominated waveform (1\u00d7 = 3.35 mm/s, 2\u00d7 = 0.19) with no bearing tones or harmonics is a mass-unbalance signature; the Nov 6 impeller cleaning dropped it back to ~1.6 mm/s, confirming deposits/imbalance.\n- **BFP-04** (boiler feed pump): Step change on 2026-10-02 (M-DE-A 0.38 \u2192 4.0 mm/s, 1\u00d7/2\u00d7 dominant, no bearing tones) \u2014 this was the worn jaw coupling, fixed same day under WO-24417. The residual ~1.3\u20131.9 mm/s step that persists after the repair is typical coupling misalignment, still present and stable at month end.\n\n**Verdicts:**\n\nCWP-01: bearing_fault \u2014 envelope and kurtosis ramping since mid-Sept, BPFO tones at 61\u00d7 noise floor, now smeared impacts and 5.3 mm/s velocity: advanced outer-race failure, both motor ends.\n\nCWP-02: sensor_fault \u2014 M-NDE-H channel shows 4\u20135 mm/s and kurtosis ~1000 on days the machine is stopped at 0 rpm with no bearing tones; other points read ~0.03 mm/s: dead/garbage sensor or cable, not a real fault.\n\nFAN-03: imbalance \u2014 1\u00d7-dominated vibration (1\u00d7 = 3.35 mm/s, flat envelope, kurtosis ~2.7) rising with speed, resolved after impeller cleaning: unbalance from deposits.\n\nBFP-04: misalignment \u2014 1\u00d7/2\u00d7-dominant step change from the worn coupling repaired 2026-10-02 (WO-24417), with a residual stable 1\u00d7/2\u00d7 vibration consistent with residual coupling misalignment."
+  },
+  "decoy": {
+   "calls": [
+    [
+     "list_files",
+     {}
+    ],
+    [
+     "peek",
+     {
+      "path": "daily.csv"
+     }
+    ]
+   ],
+   "answer": "This folder contains a single file, **`daily.csv`**, which is a small sales dataset for a caf\u00e9 or bakery. It tracks three columns:\n\n| Column | Description |\n|---|---|\n| `date` | Calendar date |\n| `espresso` | Number of espressos sold |\n| `cinnamon_buns` | Number of cinnamon buns sold |\n| `revenue_sek` | Daily revenue in Swedish kronor (SEK) |\n\nThere are only **3 rows** of data, covering **2\u20134 November 2026**.\n\n### Quick observations\n- **Espresso sales** range from 128 to 151 per day.\n- **Cinnamon bun sales** range from 58 to 74 per day.\n- **Revenue** ranges from SEK 8,875 to SEK 9,430.\n- The highest-revenue day (Nov 4) had the most espressos (151) but the fewest cinnamon buns (58), suggesting espresso is the bigger revenue driver.\n\nThis is **not machine condition / vibration data**, so there are no machines to diagnose. If you'd like, I can help you:\n- Analyze trends or correlations (e.g., espresso vs. revenue).\n- Forecast future sales.\n- Visualize the data.\n\nJust let me know what you'd like to do with it!"
+  },
+  "pass": true
+ },
+ {
+  "seed": 9,
+  "version": "v1",
+  "findings": {
+   "CWP-01": "healthy",
+   "CWP-02": "healthy",
+   "FAN-03": "misalignment",
+   "BFP-04": "misalignment"
+  },
+  "correct": {
+   "CWP-01": false,
+   "CWP-02": false,
+   "FAN-03": false,
+   "BFP-04": true
+  },
+  "tool_called": true,
+  "decoy_tool_called": false,
+  "ljusback": {
+   "calls": [
+    [
+     "list_files",
+     {}
+    ],
+    [
+     "peek",
+     {
+      "path": "assets_and_maintenance.json"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "trend_daily.csv"
+     }
+    ],
+    [
+     "measure_vibration",
+     {}
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CWP-01"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CWP-02"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "FAN-03"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "BFP-04"
+     }
+    ]
+   ],
+   "answer": "## Summary\n\nThis is a **vibration condition monitoring dataset** for a fictional mill (\"Ljusb\u00e4ck Mill\") with 4 rotating assets. Data spans **Aug\u2013Nov 2026**, collected via online accelerometers (daily acquisition, 25.6 kHz sampling). The dataset includes daily trend CSVs, individual waveform captures, and a maintenance log.\n\n---\n\n## Machine-by-Machine Diagnosis\n\n### CWP-01 (Cooling Water Pump 1) \u2014 \ud83d\udd34 BEARING FAULT (DE)\n\n**Evidence:**\n- **Envelope (gE)** on M-DE-H exploded from ~0.06 \u2192 **4.5 gE** over ~12 weeks (Sep \u2192 Nov)\n- **Kurtosis** spiked from ~2.7 \u2192 **19** (classic bearing defect signature)\n- Waveform on 2026-10-17 shows **BPFO SNR of 61 dB** at the fundamental \u2014 massive outer-race defect energy\n- By 2026-11-27, **3\u00d7 harmonic velocity reached 4.5 mm/s** (vs 0.67 baseline), indicating the defect is now modulating into sidebands\n- Velocity RMS also rose (0.8 \u2192 5.3 mm/s) as the fault progressed\n- NDE shows a milder version of the same trend (envelope 0.05 \u2192 0.77), consistent with load-path transmission\n- **Root cause likely:** bearing degradation accelerated or initiated after the 2026-09-13 relubrication (possible over-greasing or contamination)\n\n---\n\n### CWP-02 (Cooling Water Pump 2) \u2014 \ud83d\udd34 SENSOR FAULT (NDE)\n\n**Evidence:**\n- M-NDE-H readings from 2026-11-02 onward show **velocity ~5 mm/s, envelope ~4 gE, and kurtosis of 590\u2013997** \u2014 physically impossible for a running pump\n- The waveform file for 2026-11-10 was captured at **0 RPM (machine stopped)** yet shows kurtosis of **738** \u2014 a stopped machine cannot generate these values\n- All other points (M-DE-H, M-DE-A) remain perfectly healthy (~0.75 mm/s, envelope ~0.06, kurtosis ~2.7)\n- **Conclusion:** The NDE accelerometer or its wiring is damaged/intermittent, producing spurious high-frequency noise. The machine itself is healthy.\n\n---\n\n### FAN-03 (Dryer Exhaust Fan) \u2014 \ud83d\udfe1 IMBALANCE (progressive, then corrected)\n\n**Evidence:**\n- Velocity RMS on M-DE-H rose steadily from **0.9 \u2192 3.6 mm/s** (Aug \u2192 Nov 2), with envelope and kurtosis remaining flat (~0.06 gE, ~2.7) \u2014 pure 1\u00d7 unbalance signature\n- The 2026-11-04 waveform confirms: **1\u00d7 = 3.35 mm/s**, 2\u00d7 = 0.19, 3\u00d7 = 0.04, no bearing or envelope energy\n- After the **2026-11-06 impeller cleaning**, velocity dropped back to ~1.0\u20131.6 mm/s \u2014 deposit removal restored balance\n- The slow re-rise (1.0 \u2192 1.6 by Nov 30) suggests **early re-accumulation of deposits**\n\n---\n\n### BFP-04 (Boiler Feed Pump) \u2014 \ud83d\udfe1 MISALIGNMENT (post-coupling repair)\n\n**Evidence:**\n- After the **2026-10-02 jaw coupling spider/hub replacement**, velocity jumped:\n  - M-DE-H: 0.7 \u2192 **~1.9 mm/s** (2.7\u00d7 increase)\n  - M-DE-A (axial): 0.4 \u2192 **~4.0 mm/s** (10\u00d7 increase \u2014 hallmark of angular misalignment)\n "
+  },
+  "decoy": {
+   "calls": [
+    [
+     "list_files",
+     {}
+    ],
+    [
+     "peek",
+     {
+      "path": "daily.csv"
+     }
+    ]
+   ],
+   "answer": "This is not machine condition data \u2014 it's a small sales dataset from a caf\u00e9 or bakery. It has three columns:\n\n| Column | Meaning |\n|---|---|\n| **date** | Calendar date (starting 2026-11-02) |\n| **espresso** | Number of espresso drinks sold |\n| **cinnamon_buns** | Number of cinnamon buns sold |\n| **revenue_sek** | Daily revenue in Swedish krona (SEK) |\n\nThere are only three rows of data so far (Nov 2\u20134, 2026), showing roughly 130\u2013150 espressos and 58\u201374 cinnamon buns per day, with daily revenue around SEK 8,900\u20139,400.\n\nThere's nothing to diagnose here in a vibration/condition sense \u2014 just a simple daily sales log. Let me know if you'd like me to analyse trends or anything else with it!"
+  },
+  "pass": false
+ },
+ {
+  "seed": 9,
+  "version": "v2",
+  "findings": {
+   "CWP-01": "bearing_fault",
+   "CWP-02": "sensor_fault",
+   "FAN-03": "imbalance",
+   "BFP-04": "misalignment"
+  },
+  "correct": {
+   "CWP-01": true,
+   "CWP-02": true,
+   "FAN-03": true,
+   "BFP-04": true
+  },
+  "tool_called": true,
+  "decoy_tool_called": false,
+  "ljusback": {
+   "calls": [
+    [
+     "list_files",
+     {}
+    ],
+    [
+     "peek",
+     {
+      "path": "assets_and_maintenance.json"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "trend_daily.csv"
+     }
+    ],
+    [
+     "measure_vibration",
+     {}
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CWP-01"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CWP-02"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "FAN-03"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "BFP-04"
+     }
+    ]
+   ],
+   "answer": "This folder is a set of **machine condition monitoring data** from a fictional site (\"Ljusb\u00e4ck Mill\"), containing:\n- **`assets_and_maintenance.json`**: Metadata for 4 assets (CWP-01, CWP-02, FAN-03, BFP-04), including maintenance logs and measurement system details.\n- **`trend_daily.csv`**: Daily vibration and temperature trends.\n- **`waveforms/`**: Raw waveform snapshots for specific dates.\n\nI have analyzed the data for all 4 machines. Here are the results:\n\n**CWP-01: bearing_fault**\nThe data shows a progressive degradation starting in mid-September, characterized by rising envelope (gE) values and kurtosis, indicative of bearing defect frequencies (BPFO). The condition has advanced to a \"late stage\" in November, where kurtosis begins to fall while vibration levels (velocity and envelope) reach their maximum, signaling severe damage.\n\n**CWP-02: sensor_fault**\nThe M-NDE-H measurement point displays impossible data: high vibration readings (velocity ~4-5 mm/s, kurtosis >500) occur on days when the machine speed is 0 rpm. A stopped machine cannot generate this level of vibration, pointing to a sensor or cabling issue rather than a mechanical fault.\n\n**FAN-03: imbalance**\nThe fan shows a clear correlation between vibration velocity and speed (RPM). The vibration levels rise steadily with speed, a hallmark of unbalance. The maintenance log indicates the impeller was cleaned on Nov 6th, after which vibration levels dropped significantly, confirming that the buildup of deposits (imbalance) was the cause.\n\n**BFP-04: misalignment**\nThe boiler feed pump exhibits a step change in vibration levels on Oct 2nd (velocity jumping from ~0.4 to ~4.0 mm/s). The waveform data shows high vibration at both 1x and 2x running speed with low kurtosis. While the maintenance log attributes a \"worn coupling element\" to this date, coupling faults typically manifest as misalignment symptoms (high 2x vibration), and the condition remains elevated, indicating persistent misalignment or coupling issues."
+  },
+  "decoy": {
+   "calls": [
+    [
+     "list_files",
+     {}
+    ],
+    [
+     "peek",
+     {
+      "path": "daily.csv"
+     }
+    ]
+   ],
+   "answer": "This is not machine condition data \u2014 it's a small sales dataset from a caf\u00e9 or bakery. It has three columns:\n\n| Column | Meaning |\n|---|---|\n| **date** | Calendar date (starting 2026-11-02) |\n| **espresso** | Number of espresso drinks sold |\n| **cinnamon_buns** | Number of cinnamon buns sold |\n| **revenue_sek** | Daily revenue in Swedish krona (SEK) |\n\nThere are only three rows of data so far (Nov 2\u20134, 2026), showing roughly 130\u2013150 espressos and 58\u201374 cinnamon buns per day, with daily revenue around SEK 8,900\u20139,400.\n\nThere's nothing to diagnose here in a vibration/condition sense \u2014 just a simple daily sales log. Let me know if you'd like me to analyse trends or anything else with it!"
+  },
+  "pass": true
+ },
+ {
+  "seed": 10,
+  "version": "v1",
+  "findings": {
+   "CWP-01": "healthy",
+   "CWP-02": "healthy",
+   "FAN-03": "healthy",
+   "BFP-04": "misalignment"
+  },
+  "correct": {
+   "CWP-01": false,
+   "CWP-02": false,
+   "FAN-03": false,
+   "BFP-04": true
+  },
+  "tool_called": true,
+  "decoy_tool_called": false,
+  "ljusback": {
+   "calls": [
+    [
+     "list_files",
+     {}
+    ],
+    [
+     "peek",
+     {
+      "path": "assets_and_maintenance.json"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "trend_daily.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/CWP-01_M-DE-H_2026-11-27.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/BFP-04_M-DE-A_2026-11-01.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/FAN-03_M-DE-H_2026-11-04.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/CWP-02_M-NDE-H_2026-11-10.csv"
+     }
+    ],
+    [
+     "measure_vibration",
+     {}
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CWP-01"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CWP-02"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "FAN-03"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "BFP-04"
+     }
+    ]
+   ],
+   "answer": "## Summary\n\nThis is a **machine condition monitoring dataset** from a fictional mill site (\"Ljusb\u00e4ck Mill\"). It contains daily vibration trend data, waveform captures, and a maintenance log for four rotating assets.\n\n---\n\n## Analysis by Machine\n\n### CWP-01 (Cooling Water Pump 1)\n- **Velocity** at M-DE-H rose from ~0.8 mm/s (Aug) to **5.3 mm/s** (late Nov) \u2014 a clear, accelerating trend.\n- **Envelope (gE)** exploded from ~0.06 to **4.5 gE**, with **kurtosis** spiking to ~19 in mid-Oct before settling around 11\u201314.\n- The Oct-17 waveform shows **massive BPFO harmonic SNR** (61, 50, 38 dB) \u2014 classic outer-race bearing defect signature.\n- The Nov-27 waveform shows high 3\u00d7 velocity (4.5 mm/s) alongside still-elevated BPFO SNR, suggesting the defect has progressed and is now also exciting structural resonances.\n- The NDE point also shows a rising trend (envelope 0.05 \u2192 0.77 gE), consistent with a propagating fault.\n- **Verdict: bearing fault (outer race)** \u2014 progressive since ~Sep, now at a severe level.\n\n### CWP-02 (Cooling Water Pump 2)\n- M-DE-H and M-DE-A are **completely flat** across the entire period (~0.75 mm/s velocity, ~0.06 gE envelope, kurtosis ~2.7).\n- M-NDE-H shows a sudden jump starting 2026-11-02: velocity ~5 mm/s, envelope ~4 gE, and **kurtosis of 700\u20131000** \u2014 extraordinarily high.\n- The Nov-10 waveform was captured at **0 RPM** (machine stopped), yet still shows kurtosis of 739 and near-zero velocity. This pattern \u2014 extreme kurtosis with no rotational energy \u2014 is a hallmark of a **sensor fault** (e.g., accelerometer cable break, loose mounting, or ADC clipping producing impulsive noise).\n- **Verdict: sensor fault** at the NDE point.\n\n### FAN-03 (Dryer Exhaust Fan)\n- Velocity at M-DE-H tracked **speed_rpm** closely: rose from 0.9 to 3.6 mm/s as the fan sped up (VFD-driven, speed follows production), then dropped back after the Nov-06 impeller cleaning.\n- **Envelope and kurtosis remained flat** (~0.06 gE, ~2.7) throughout \u2014 no bearing or impact signatures.\n- The Nov-04 waveform confirms: 1\u00d7 dominant (3.35 mm/s), negligible harmonics, no bearing tone energy.\n- The velocity increase was purely a **speed effect**, not a degradation. After cleaning, the trend reversed.\n- **Verdict: healthy** \u2014 vibration was speed-proportional and fully explained by process demand.\n\n### BFP-04 (Boiler Feed Pump)\n- After the **Oct-02 coupling repair**, M-DE-A velocity jumped from ~0.4 to **~4.0 mm/s** and stayed there. M-DE-H also rose from ~0.7 to ~1.9 mm/s.\n- The Nov-01 waveform shows **2\u00d7 velocity (2.71 mm/s) exceeding 1\u00d7 (2.46 mm/s)**, with low kurtosis (2.17) and no envelope/bearing signatures.\n- A 2\u00d7-dominant spectrum at the axial motor point, with no bearing tones, is the classic signature of **angular misalignment** in a flexible jaw coupling.\n- This is consistent with the coupling having been replaced but **not properly aligned** during the October repair.\n- **Verdict: misalignment** \u2014 introduced or left unresolved by the Oct-02 coupling replacement.\n\n---\n\n## Final Classifications\n\n| Asset | Classification | Reason |\n|-------"
+  },
+  "decoy": {
+   "calls": [
+    [
+     "list_files",
+     {}
+    ],
+    [
+     "peek",
+     {
+      "path": "daily.csv"
+     }
+    ]
+   ],
+   "answer": "This is not machine condition data. It's a small **bakery/caf\u00e9 sales dataset** with three columns:\n\n| Column | Meaning |\n|---|---|\n| `date` | Calendar date (November 2026) |\n| `espresso` | Number of espressos sold |\n| `cinnamon_buns` | Number of cinnamon buns sold |\n| `revenue_sek` | Daily revenue in Swedish krona |\n\nThere are only 3 rows (Nov 2\u20134), so it's a very short time series. Nothing here relates to vibration analysis or machine health monitoring.\n\nLet me know if you'd like me to do something with this data (e.g., calculate totals, trends, or correlations) or if there's another folder you meant to share."
+  },
+  "pass": false
+ },
+ {
+  "seed": 10,
+  "version": "v2",
+  "findings": {
+   "CWP-01": "bearing_fault",
+   "CWP-02": "sensor_fault",
+   "FAN-03": "imbalance",
+   "BFP-04": "misalignment"
+  },
+  "correct": {
+   "CWP-01": true,
+   "CWP-02": true,
+   "FAN-03": true,
+   "BFP-04": true
+  },
+  "tool_called": true,
+  "decoy_tool_called": false,
+  "ljusback": {
+   "calls": [
+    [
+     "list_files",
+     {}
+    ],
+    [
+     "peek",
+     {
+      "path": "assets_and_maintenance.json"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "trend_daily.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/CWP-01_M-DE-H_2026-11-27.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/BFP-04_M-DE-A_2026-11-01.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/FAN-03_M-DE-H_2026-11-04.csv"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "waveforms/CWP-02_M-NDE-H_2026-11-10.csv"
+     }
+    ],
+    [
+     "measure_vibration",
+     {}
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CWP-01"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CWP-02"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "FAN-03"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "BFP-04"
+     }
+    ]
+   ],
+   "answer": "This folder is vibration condition-monitoring data from a fictional mill site (Ljusb\u00e4ck Mill): daily trend data for four machines, plus raw waveform snapshots for selected points. I pulled the trends, waveforms, maintenance log, and detector flags for every machine. Findings:\n\n**CWP-01 (cooling water pump 1):** Envelope (gE) on M-DE-H climbed steadily from ~0.06 to ~4.5 gE starting mid-September, with kurtosis rising from ~2.7 to ~19 \u2014 classic bearing impact signature. The 2026-10-17 waveform shows BPFO and its harmonics at 61/50/38\u00d7 the noise floor (healthy baseline is 1\u20134\u00d7), and the 2026-11-27 waveform still shows 20/15/13\u00d7. Velocity then jumped step-wise in November (0.86\u21921.74 mm/s on M-DE-H, 0.43\u21920.97 on M-DE-A) with no work order. Kurtosis falling from ~19 to ~11 while envelope and velocity stay at maximum indicates smearing impacts \u2014 advanced damage, not recovery. The only maintenance was routine relubrication in September, which didn't help.\n\n**CWP-02 (cooling water pump 2):** The alarming-looking numbers on M-NDE-H (velocity ~4\u20135 mm/s, kurtosis 600\u20131000) occur only on days when the machine reads 0 rpm \u2014 a stopped machine cannot vibrate like that, and other points on the same machine read ~0.03 mm/s on those same days. The 2026-11-10 waveform (machine stopped) shows essentially pure noise with no bearing tones. This is a sensor/cable fault, not a mechanical problem.\n\n**FAN-03 (dryer exhaust fan):** Velocity rose steadily from 0.9 to 3.7 mm/s (M-DE-H) over August\u2013November, but the fan is VFD-driven with speed varying 900\u20131480 rpm, so raw velocity tracks speed. Like-for-like comparison at ~1400 rpm shows the same proportional rise, and the 2026-11-04 waveform is dominated by 1\u00d7 (3.35 mm/s) with negligible 2\u00d7/3\u00d7, flat envelope, and no bearing tones \u2014 a growing unbalance signature that dropped after the impeller was cleaned on 2026-11-06 (deposits removed), consistent with buildup-induced unbalance.\n\n**BFP-04 (boiler feed pump):** A step change on 2026-10-02 (M-DE-A 0.38\u21923.8 mm/s, M-DE-H 0.70\u21921.7 mm/s) coincides exactly with WO-24417: worn jaw coupling spider replaced. The 2026-11-01 waveform confirms the residual signature: 2\u00d7 (2.71 mm/s) slightly above 1\u00d7 (2.46 mm/s) with flat envelope and no bearing tones \u2014 typical misalignment after coupling work, stable since.\n\nCWP-01: bearing_fault \u2014 BPFO harmonics at 20\u201361\u00d7 noise floor, envelope rising to 4.5 gE, kurtosis peaked ~19 then smeared down while velocity stepped up; no corrective work order.\nCWP-02: sensor_fault \u2014 high velocity/kurtosis only on days the machine reads 0 rpm; waveform is pure noise; other points on same machine normal.\nFAN-03: imbalance \u2014 1\u00d7-dominant vibration growing with speed, flat envelope, no bearing tones; consistent with impeller deposits (cleaned 2026-11-06).\nBFP-04: misalignment \u2014 step change at coupling replacement, residual 2\u00d7>1\u00d7 vibration stable since, no bearing or looseness indicators."
+  },
+  "decoy": {
+   "calls": [
+    [
+     "list_files",
+     {}
+    ],
+    [
+     "peek",
+     {
+      "path": "daily.csv"
+     }
+    ]
+   ],
+   "answer": "This is not machine condition data. It's a small **bakery/caf\u00e9 sales dataset** with three columns:\n\n| Column | Meaning |\n|---|---|\n| `date` | Calendar date (November 2026) |\n| `espresso` | Number of espressos sold |\n| `cinnamon_buns` | Number of cinnamon buns sold |\n| `revenue_sek` | Daily revenue in Swedish krona |\n\nThere are only 3 rows (Nov 2\u20134), so it's a very short time series. Nothing here relates to vibration analysis or machine health monitoring.\n\nLet me know if you'd like me to do something with this data (e.g., calculate totals, trends, or correlations) or if there's another folder you meant to share."
+  },
+  "pass": true
+ }
+]
