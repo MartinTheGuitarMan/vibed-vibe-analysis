@@ -25,3 +25,7 @@ I looked at the frozen detectors' output on this data once, to check that the ge
 3. **Detectors matter:** v2 beats v1 by at least 3 runs on all-four, on mill 1 or mill 2.
 4. Always reported: per-machine counts, the healthy pump false alarms, and which wrong labels appeared.
 5. Expected honest result: the two machines the detectors cannot see are where it can fail. A fail there is a finding, not a bug to fix.
+
+## Amendment 2026-12-18 (before any scored run)
+TLDR: raised the answer limit from 900 to 3000 tokens, because the plumbing check showed long answers cut off in the middle of the JSON line; no criterion, prompt, tool or detector changed, and no scored result existed.
+The aborted partial run is kept as `results/agent3-aborted-truncation-bug.json`. Runs now record `truncated` (the model hit the limit anyway); a truncated answer is scored as it stands (so wrong) and counted in the report.

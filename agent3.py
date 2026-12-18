@@ -25,10 +25,10 @@ def parse(answer, assets):
 def run(folder, version, seed):
     msgs = [{"role": "system", "content": SYSTEM3}, {"role": "user", "content": "Have a look at this folder."}]; calls = []
     for _ in range(20):
-        body = {"messages": msgs, "tools": T.TOOLS, "temperature": 0.5, "seed": seed, "max_tokens": 900, "chat_template_kwargs": {"enable_thinking": False}}
+        body = {"messages": msgs, "tools": T.TOOLS, "temperature": 0.5, "seed": seed, "max_tokens": 3000, "chat_template_kwargs": {"enable_thinking": False}}
         req = urllib.request.Request(URL + "/v1/chat/completions", json.dumps(body).encode(), {"Content-Type": "application/json"})
-        m = json.load(urllib.request.urlopen(req, timeout=400))["choices"][0]["message"]; msgs.append(m)
-        if not m.get("tool_calls"): return {"calls": calls, "answer": m.get("content")}
+        ch = json.load(urllib.request.urlopen(req, timeout=400))["choices"][0]; m = ch["message"]; msgs.append(m); trunc = ch.get("finish_reason") == "length"
+        if not m.get("tool_calls"): return {"calls": calls, "answer": m.get("content"), "truncated": trunc}
         for c in m["tool_calls"]:
             a = json.loads(c["function"]["arguments"] or "{}"); calls.append([c["function"]["name"], a])
             msgs.append({"role": "tool", "tool_call_id": c["id"], "content": T.call(folder, c["function"]["name"], a, version)})
