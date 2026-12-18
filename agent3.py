@@ -1,5 +1,5 @@
 """Agent test v3: both mills, v1 and v2 tools, JSON final answer. usage: python agent3.py N [plumbing]"""
-import json, re, subprocess, sys, time, urllib.request
+import json, re, subprocess, urllib.error, sys, time, urllib.request
 from pathlib import Path
 import agent_tools as T
 from qwen import MODEL, URL
@@ -27,7 +27,13 @@ def run(folder, version, seed):
     for _ in range(20):
         body = {"messages": msgs, "tools": T.TOOLS, "temperature": 0.5, "seed": seed, "max_tokens": 3000, "chat_template_kwargs": {"enable_thinking": False}}
         req = urllib.request.Request(URL + "/v1/chat/completions", json.dumps(body).encode(), {"Content-Type": "application/json"})
-        ch = json.load(urllib.request.urlopen(req, timeout=400))["choices"][0]; m = ch["message"]; msgs.append(m); trunc = ch.get("finish_reason") == "length"
+        for attempt in range(3):
+            try: ch = json.load(urllib.request.urlopen(req, timeout=400))["choices"][0]; break
+            except (urllib.error.HTTPError, urllib.error.URLError, ConnectionError) as e:
+                global srv
+                print("server error, restarting:", repr(e)[:80], flush=True); srv.terminate(); srv.wait(); time.sleep(15); srv = serve()
+        else: sys.exit("server failed 3 times")
+        m = ch["message"]; msgs.append(m); trunc = ch.get("finish_reason") == "length"
         if not m.get("tool_calls"): return {"calls": calls, "answer": m.get("content"), "truncated": trunc}
         for c in m["tool_calls"]:
             a = json.loads(c["function"]["arguments"] or "{}"); calls.append([c["function"]["name"], a])
@@ -36,13 +42,16 @@ def run(folder, version, seed):
 
 Path("results/raw").mkdir(exist_ok=True, parents=True)
 decoy = Path("data/decoy")
-srv = subprocess.Popen(["llama-server", "-m", str(MODEL), "--port", "18931", "--host", "127.0.0.1", "-c", "32768", "-np", "1", "--jinja"],
-                       stdout=open("results/raw/server-agent2.log", "w"), stderr=subprocess.STDOUT)
-try:
-    for _ in range(120):
-        if srv.poll() is not None: sys.exit("llama-server died")
-        try: urllib.request.urlopen(URL + "/health"); break
+def serve():
+    p = subprocess.Popen(["llama-server", "-m", str(MODEL), "--port", "18931", "--host", "127.0.0.1", "-c", "20480", "-b", "512", "-ub", "256", "-np", "1", "--jinja"],
+                         stdout=open("results/raw/server-agent3.log", "a"), stderr=subprocess.STDOUT)
+    for _ in range(180):
+        if p.poll() is not None: sys.exit("llama-server died")
+        try: urllib.request.urlopen(URL + "/health"); return p
         except OSError: time.sleep(2)
+    sys.exit("llama-server did not come up")
+srv = serve()
+try:
     res = []
     for seed in range(1, N + 1):
         for mill in ("ljusback", "mill2"):

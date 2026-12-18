@@ -29,3 +29,7 @@ I looked at the frozen detectors' output on this data once, to check that the ge
 ## Amendment 2026-12-18 (before any scored run)
 TLDR: raised the answer limit from 900 to 3000 tokens, because the plumbing check showed long answers cut off in the middle of the JSON line; no criterion, prompt, tool or detector changed, and no scored result existed.
 The aborted partial run is kept as `results/agent3-aborted-truncation-bug.json`. Runs now record `truncated` (the model hit the limit anyway); a truncated answer is scored as it stands (so wrong) and counted in the report.
+
+## Amendment 2 2026-12-18 (still before any scored run)
+TLDR: moved the run to the 22:00 night window and made the harness survive a crashed model server, because the plumbing check hit a GPU out-of-memory error on the Air (swap 16 of 17 GB) and the evening is for keeping margin; no criterion, prompt, tool or detector changed.
+Server now starts with context 20480 and batch 512/256 (was 32768 and default), and on a server error the same seeded step is retried after a restart (up to 3 times). Sampling, seeds, prompts and scoring are untouched. A retried step is counted in the log line "server error, restarting".
