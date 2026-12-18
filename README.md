@@ -12,7 +12,7 @@ Pass criteria were committed **before** each run (`CRITERIA*.md`), and failures 
 | CWRU bearing windows | Does Qwen4-35B (2-bit, local) beat ten lines of if-statements at naming the fault? | No: tie at 75/100 (both missed every ball fault) |
 | Mill 1 ("Ljusbäck"), model reads digests | Does it find four hidden faults, including a misalignment caused by maintenance and a sensor fault? | 8/12 with the maintenance log, 1/4 without it |
 | Agent test, unnamed folder with tools | Does it notice it has vibration data and run the right tools itself? | Yes; 10/10 with deterministic detectors in the tool output, 5/10 without by script (about 6-8 by reading; see `RESULTS.md`) |
-| Mill 2 ("Granvik"), unseen | Do the detectors generalise to faults they were not written for? | See `RESULTS.md`; the final run is added there |
+| Mill 2 ("Granvik"), unseen | Do the detectors generalise to faults they were not written for? | v1 9/10, v2 5/10 all-four-right (pre-set rule was 7/10: fail). Detector flags did not help; see `RESULTS.md` |
 | ChatGPT Free cross-check | An outside model with a code tool, raw files, no detectors | 3 of 4 (model shown only as "6"; one run) |
 
 The headline: the model is good at **noticing, running tools and writing up**; a rule layer should **own the finding**. Details, limits and every caveat are in [`RESULTS.md`](RESULTS.md). No human analysts were tested, so nothing here says "as good as a human".
