@@ -61,7 +61,7 @@ All four-machine-correct counts, 10 seeds, temperature 0.5, JSON last line score
 - Against ChatGPT free (one plain run, 3/4, missed looseness): Qwen v1 got looseness 9/10 on mill 2. Different setups, one run against ten; not a ranking.
 - Still true: invented data, one 2-bit quant, no human baseline (not run, on hold by choice).
 
-### Post-hoc reading (not pre-registered, added 2026-12-19 after Martin's remark)
+### Post-hoc reading (not pre-registered, added 2026-12-19 after a reader's remark)
 TLDR: by how a maintenance planner would grade it, the model never said "all fine" about a mill 2 machine that was faulty, so the misses are rarer than the strict score suggests; the strict score above stands.
 
 Three tiers, counted from the saved answers, per faulty machine call (a fault named at the right machine counts as "flagged"):

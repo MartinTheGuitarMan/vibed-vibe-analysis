@@ -1,4 +1,4 @@
-# vibe-check
+# vibed-vibe-analysis
 
 A just-for-fun experiment: can a small local language model triage machine vibration data, and what does it need to do it well?
 
