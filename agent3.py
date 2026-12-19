@@ -3,6 +3,8 @@ import json, re, subprocess, urllib.error, sys, time, urllib.request
 from pathlib import Path
 import agent_tools as T
 from qwen import MODEL, URL
+import os
+MODEL = Path(os.environ.get("VIBE_MODEL", MODEL)); TAG = os.environ.get("VIBE_TAG", ""); EXTRA = os.environ.get("VIBE_EXTRA", "").split()
 
 SYSTEM3 = """You are an assistant with tools. The user dropped a folder. Work out what it is and do what is useful. If it is machine condition data, check every machine, then give a short summary and, as the very last line, one JSON object mapping each machine id to a finding, using only these labels: bearing_fault, imbalance, misalignment, looseness, sensor_fault, healthy, unknown. Shape of the last line (invented ids): {"ABC-01": "healthy", "XYZ-02": "unknown"}. If the folder is not machine condition data, just say what it is."""
 N = int(sys.argv[1]); PLUMBING = len(sys.argv) > 2
@@ -43,8 +45,8 @@ def run(folder, version, seed):
 Path("results/raw").mkdir(exist_ok=True, parents=True)
 decoy = Path("data/decoy")
 def serve():
-    p = subprocess.Popen(["llama-server", "-m", str(MODEL), "--port", "18931", "--host", "127.0.0.1", "-c", "20480", "-b", "512", "-ub", "256", "-np", "1", "--jinja"],
-                         stdout=open("results/raw/server-agent3.log", "a"), stderr=subprocess.STDOUT)
+    p = subprocess.Popen(["llama-server", "-m", str(MODEL), "--port", "18931", "--host", "127.0.0.1", "-c", "20480", "-b", "512", "-ub", "256", "-np", "1", "--jinja"] + EXTRA,
+                         stdout=open(f"results/raw/server-agent3{TAG}.log", "a"), stderr=subprocess.STDOUT)
     for _ in range(180):
         if p.poll() is not None: sys.exit("llama-server died")
         try: urllib.request.urlopen(URL + "/health"); return p
@@ -61,6 +63,6 @@ try:
                        "tool_called": any(c[0] == "measure_vibration" for c in r["calls"]), "run": r}
                 row["pass"] = all(row["correct"].values()) and row["tool_called"]; res.append(row)
                 print(seed, mill, v, list(f.values()), "pass" if row["pass"] else "FAIL", flush=True)
-                json.dump(res, open("results/agent3-plumbing.json" if PLUMBING else "results/agent3.json", "w"), indent=1)
+                json.dump(res, open(f"results/agent3{TAG}-plumbing.json" if PLUMBING else f"results/agent3{TAG}.json", "w"), indent=1)
 finally:
     srv.terminate(); srv.wait()
