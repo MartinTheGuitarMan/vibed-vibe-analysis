@@ -60,3 +60,19 @@ All four-machine-correct counts, 10 seeds, temperature 0.5, JSON last line score
 - Consequence: the earlier 10/10 vs 5/10 came from prose scoring problems and mill-1 tailoring. With a JSON answer, plain tools were as good as detector tools. What the detectors give is mostly relayed flags; the model already found the dead sensor and the healthy pump unaided.
 - Against ChatGPT free (one plain run, 3/4, missed looseness): Qwen v1 got looseness 9/10 on mill 2. Different setups, one run against ten; not a ranking.
 - Still true: invented data, one 2-bit quant, no human baseline (not run, on hold by choice).
+
+### Post-hoc reading (not pre-registered, added 2026-12-19 after Martin's remark)
+TLDR: by how a maintenance planner would grade it, the model never said "all fine" about a mill 2 machine that was faulty, so the misses are rarer than the strict score suggests; the strict score above stands.
+
+Three tiers, counted from the saved answers, per faulty machine call (a fault named at the right machine counts as "flagged"):
+- Exact label right.
+- Flagged with a wrong fault label (a mechanic still goes to the machine; misalignment vs looseness is the example).
+- Missed: the machine called `healthy`.
+
+| Mill | Faulty-machine calls | Exact | Flagged, wrong label | **Missed (healthy)** | Healthy pump called faulty |
+|---|---|---|---|---|---|
+| Mill 1 (v1+v2) | 80 | 78 | 0 | 2 (FAN-03, once in v1, once in v2) | n/a (no healthy machine) |
+| Mill 2 (v1+v2) | 60 | 54 | 6 (CNV-02 as misalignment) | **0** | 0 of 20 |
+
+- Wrong labels are not equal. Only 2 of the 6 wrong CNV-02 answers named loosening, mounting or the feet in the text (keyword check, crude); the rest pointed at the coupling or the 0.5x line. Whether that finds the fault depends on the mechanic.
+- Strict scoring on mill 2 v2 (5/10) and the tiered view (0 missed faults) answer different questions. A better test would pre-register the tiers and score whether the stated action names the right part.
