@@ -24,14 +24,14 @@ for extra in "" "--cpu-moe"; do
   start=$SECONDS; .venv/bin/python agent3.py 1 plumbing 2>&1 | stamp; rc=${pipestatus[1]}
   echo "plumbing took $((SECONDS-start)) s, exit $rc"
   [[ $rc -eq 0 ]] && gate 2>&1 && { ok=1; break; }
-  pkill -f "llama-server.*UD-IQ4_XS" 2>/dev/null; sleep 20
+  sleep 20
 done
 [[ $ok -eq 1 ]] || { echo "ABORT: Q4 plumbing failed with both flag sets (did not run on this Mac)"; exit 4; }
 echo "$(date +%T) full run with flags: '${VIBE_EXTRA:-full GPU offload}'"
-.venv/bin/python agent3.py 10 2>&1 | stamp &
+.venv/bin/python agent3.py 10 > >(stamp) 2>&1 &
 runner=$!
 while kill -0 $runner 2>/dev/null; do
-  [[ $(date +%H) -ge 7 && $(date +%H) -lt 22 ]] && { echo "$(date +%T) 07:00 deadline, stopping the run (partial result saved)"; pkill -f "agent3.py 10"; pkill -f "llama-server.*UD-IQ4_XS"; break; }
+  [[ $(date +%H) -ge 7 && $(date +%H) -lt 22 ]] && { echo "$(date +%T) 07:00 deadline, stopping the run (partial result saved)"; kill -INT $runner; break; }
   sleep 30
 done
 wait $runner 2>/dev/null; echo "$(date +%T) DONE"
