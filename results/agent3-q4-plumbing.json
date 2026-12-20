@@ -1,0 +1,278 @@
+[
+ {
+  "seed": 1,
+  "mill": "ljusback",
+  "version": "v1",
+  "findings": {
+   "CWP-01": "bearing_fault",
+   "CWP-02": "sensor_fault",
+   "FAN-03": "imbalance",
+   "BFP-04": "misalignment"
+  },
+  "correct": {
+   "CWP-01": true,
+   "CWP-02": true,
+   "FAN-03": true,
+   "BFP-04": true
+  },
+  "tool_called": true,
+  "run": {
+   "calls": [
+    [
+     "list_files",
+     {}
+    ],
+    [
+     "peek",
+     {
+      "path": "assets_and_maintenance.json"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "trend_daily.csv"
+     }
+    ],
+    [
+     "measure_vibration",
+     {}
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CWP-01"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CWP-02"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "FAN-03"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "BFP-04"
+     }
+    ]
+   ],
+   "answer": "This folder contains online vibration monitoring data from a fictional mill site (\"Ljusb\u00e4ck Mill\"), including daily trend data, waveform files, and a maintenance log for four machines.\n\nHere is a summary of the condition of each machine:\n\n*   **CWP-01 (Cooling Water Pump 1):** This machine shows a clear progression of a fault starting around early September. The enveloped acceleration (gE) and kurtosis on the drive end have risen dramatically, indicating impulsive impacts. The waveform analysis in late November shows a very high signal-to-noise ratio at the Ball Pass Frequency Outer race (BPFO), confirming an outer race bearing fault.\n*   **CWP-02 (Cooling Water Pump 2):** The drive end measurements are healthy. However, the non-drive end (M-NDE-H) shows a sudden, massive increase in vibration and enveloped acceleration starting in early November. The kurtosis values are extremely high (e.g., 997), which is physically impossible for a mechanical system and indicates a severe sensor fault (likely a broken or shorted accelerometer).\n*   **FAN-03 (Dryer Exhaust Fan):** The vibration levels (velocity) correlate strongly with the fan speed (RPM), rising and falling over the months. The spectral data shows dominance at 1x running speed with low harmonics and stable, low kurtosis. This is characteristic of normal unbalance, which is expected for a fan, especially one that had deposits cleaned off it in November.\n*   **BFP-04 (Boiler Feed Pump):** Following a coupling replacement in early October, the machine's vibration signature changed. The axial measurement (M-DE-A) now shows high vibration dominated by 2x running speed harmonic (2.71 mm/s vs 2.46 mm/s at 1x), which is a classic indication of misalignment between the motor and pump shafts.\n\n{\"CWP-01\": \"bearing_fault\", \"CWP-02\": \"sensor_fault\", \"FAN-03\": \"imbalance\", \"BFP-04\": \"misalignment\"}",
+   "truncated": false
+  },
+  "pass": true
+ },
+ {
+  "seed": 1,
+  "mill": "ljusback",
+  "version": "v2",
+  "findings": {
+   "CWP-01": "bearing_fault",
+   "CWP-02": "sensor_fault",
+   "FAN-03": "healthy",
+   "BFP-04": "healthy"
+  },
+  "correct": {
+   "CWP-01": true,
+   "CWP-02": true,
+   "FAN-03": false,
+   "BFP-04": false
+  },
+  "tool_called": true,
+  "run": {
+   "calls": [
+    [
+     "list_files",
+     {}
+    ],
+    [
+     "peek",
+     {
+      "path": "assets_and_maintenance.json"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "trend_daily.csv"
+     }
+    ],
+    [
+     "measure_vibration",
+     {}
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CWP-01"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CWP-02"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "FAN-03"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "BFP-04"
+     }
+    ]
+   ],
+   "answer": "The folder contains a set of machine condition data, including vibration measurements and maintenance logs for several industrial machines. Based on the data, I have analyzed the condition of each machine and provided a summary of their statuses.\n\n### Summary of Machine Conditions:\n1. **CWP-01**: This cooling water pump shows signs of a bearing fault. The envelope values and kurtosis have been increasing, indicating potential bearing damage. The maintenance log does not show any recent work orders addressing this issue.\n2. **CWP-02**: This cooling water pump has a sensor fault. The data shows inconsistent readings, particularly on the M-NDE-H point, where the machine is reported to be stopped but still shows vibration levels. This suggests a possible sensor or cable issue.\n3. **FAN-03**: The dryer exhaust fan appears to be healthy. The velocity trends are consistent with the expected operational parameters, and there are no significant anomalies in the envelope or kurtosis values.\n4. **BFP-04**: The boiler feed pump had a coupling issue that was addressed with a maintenance work order. Post-maintenance, the machine appears to be operating within normal parameters, indicating it is healthy.\n\n### Final JSON Mapping:\n```json\n{\"CWP-01\": \"bearing_fault\", \"CWP-02\": \"sensor_fault\", \"FAN-03\": \"healthy\", \"BFP-04\": \"healthy\"}\n```",
+   "truncated": false
+  },
+  "pass": false
+ },
+ {
+  "seed": 1,
+  "mill": "mill2",
+  "version": "v1",
+  "findings": {
+   "DEB-01": "bearing_fault",
+   "CNV-02": "looseness",
+   "PMP-03": "healthy",
+   "FAN-04": "sensor_fault"
+  },
+  "correct": {
+   "DEB-01": true,
+   "CNV-02": true,
+   "PMP-03": true,
+   "FAN-04": true
+  },
+  "tool_called": true,
+  "run": {
+   "calls": [
+    [
+     "list_files",
+     {}
+    ],
+    [
+     "peek",
+     {
+      "path": "assets_and_maintenance.json"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "trend_daily.csv"
+     }
+    ],
+    [
+     "measure_vibration",
+     {}
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "DEB-01"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CNV-02"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "PMP-03"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "FAN-04"
+     }
+    ]
+   ],
+   "answer": "This folder contains online vibration monitoring data from a fictional sawmill (\"Granvik Sawmill\"), including daily trend files, waveform captures, and a maintenance log for four machines.\n\n**Summary of findings:**\n\n- **DEB-01 (Debarker drive motor):** Clear bearing degradation trend. Envelope levels (gE) rose steadily from ~0.18 to ~0.65 over four months, with envelope SNR at inner-race frequencies (BPFI) climbing from ~1.4 to ~16.5. Kurtosis dropped as the fault progressed, consistent with advanced bearing damage. Velocity also rose from 0.7 to 2.3 mm/s. This machine needs bearing replacement.\n\n- **CNV-02 (Chip conveyor gear motor):** A step-change in velocity occurred around mid-July, jumping from ~0.67 to ~3.0 mm/s across all measurement points. Envelope levels stayed flat, and the waveform shows broad high harmonics (1\u00d7\u20135\u00d7) with no bearing signature. This pattern is typical of mechanical looseness or a structural issue, possibly related to the gearbox maintenance in early July.\n\n- **PMP-03 (Process water pump):** All trends are stable and within normal ranges. Velocity, envelope, and kurtosis show no anomalies. The machine is healthy.\n\n- **FAN-04 (Sawdust extraction fan):** The M-DE-H sensor channel flatlined at near-zero values starting in mid-August, while the other two channels on the same machine continued reporting normal data. This is a clear sensor fault \u2014 the accelerometer or its wiring has failed.\n\n{\"DEB-01\": \"bearing_fault\", \"CNV-02\": \"looseness\", \"PMP-03\": \"healthy\", \"FAN-04\": \"sensor_fault\"}",
+   "truncated": false
+  },
+  "pass": true
+ },
+ {
+  "seed": 1,
+  "mill": "mill2",
+  "version": "v2",
+  "findings": {
+   "DEB-01": "bearing_fault",
+   "CNV-02": "looseness",
+   "PMP-03": "healthy",
+   "FAN-04": "sensor_fault"
+  },
+  "correct": {
+   "DEB-01": true,
+   "CNV-02": true,
+   "PMP-03": true,
+   "FAN-04": true
+  },
+  "tool_called": true,
+  "run": {
+   "calls": [
+    [
+     "list_files",
+     {}
+    ],
+    [
+     "peek",
+     {
+      "path": "assets_and_maintenance.json"
+     }
+    ],
+    [
+     "peek",
+     {
+      "path": "trend_daily.csv"
+     }
+    ],
+    [
+     "measure_vibration",
+     {}
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "DEB-01"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "CNV-02"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "PMP-03"
+     }
+    ],
+    [
+     "get_machine",
+     {
+      "asset": "FAN-04"
+     }
+    ]
+   ],
+   "answer": "This folder contains online vibration monitoring data from a fictional sawmill site (\"Granvik Sawmill\"), with daily accelerometer readings, trend data, waveforms, and a maintenance log for four machines.\n\n**Summary of findings:**\n\n- **DEB-01** (Debarker drive motor): Clear progressive fault. Velocity rose from ~0.7 to 2.3 mm/s over six weeks. Envelope detection shows massive BPFI (ball pass frequency inner race) tones at 12\u201316\u00d7 noise floor in September, with kurtosis dropping as the fault grows \u2014 classic inner-race bearing degradation. Grease top-up in July did not arrest it.\n\n- **CNV-02** (Chip conveyor gear motor): Sudden step change in mid-July across all three measurement points (velocity jumped 3\u20134\u00d7). The waveform shows high 1\u00d7, 2\u00d7, and 3\u00d7 velocity with elevated half-order, but envelope SNR is normal \u2014 indicating a mechanical looseness or mounting fault rather than a bearing issue. No work order was logged around the time of the change.\n\n- **PMP-03** (Process water pump): Healthy. Speed varies with production demand, but like-for-like velocity trends are flat and stable. No bearing tones, no step changes.\n\n- **FAN-04** (Sawdust extraction fan): Sensor fault on the M-DE-H channel. Velocity dropped to near-zero (~0.002 mm/s) from mid-August onward, while the other two measurement points on the same motor remain normal. The waveform confirms zero signal on that channel.\n\n{\"DEB-01\": \"bearing_fault\", \"CNV-02\": \"looseness\", \"PMP-03\": \"healthy\", \"FAN-04\": \"sensor_fault\"}",
+   "truncated": false
+  },
+  "pass": true
+ }
+]

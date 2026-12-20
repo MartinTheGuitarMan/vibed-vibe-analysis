@@ -76,3 +76,23 @@ Three tiers, counted from the saved answers, per faulty machine call (a fault na
 
 - Wrong labels are not equal. Only 2 of the 6 wrong CNV-02 answers named loosening, mounting or the feet in the text (keyword check, crude); the rest pointed at the coupling or the 0.5x line. Whether that finds the fault depends on the mechanic.
 - Strict scoring on mill 2 v2 (5/10) and the tiered view (0 missed faults) answer different questions. A better test would pre-register the tiers and score whether the stated action names the right part.
+
+## Addendum 2026-12-20: Q4 rerun, same 40-run test with a 4-bit quant (criteria: `CRITERIA-q4.md`, set before the run)
+TLDR: the 4-bit quant (`UD-IQ4_XS`) fixed mill 2 with detector flags (5/10 to 8/10) and got mill 2 plain tools to 10/10, but did worse on mill 1 (7/10 and 6/10, down from 9/10), so the pre-set "holds the level" rule fails; a bigger quant is not simply better.
+
+Only the model file changed (`UD-IQ2_M` to `UD-IQ4_XS`, same Qwen4-35B-A3B). Prompts, tools, detectors, seeds 1-10, temperature 0.5 and JSON scoring are unchanged. Full GPU offload worked on the first try (no `--cpu-moe` fallback). 40 of 40 runs finished, 0 truncated, tools called 40/40; about 64 minutes in all. Server restarts were not counted.
+
+| Mill | v1 (no flags), Q2 then Q4 | v2 (detector flags), Q2 then Q4 |
+|---|---|---|
+| Mill 1 (Ljusbäck) | 9/10, **7/10** | 9/10, **6/10** |
+| Mill 2 (Granvik), unseen | 9/10, **10/10** | 5/10, **8/10** |
+
+- Rule 1 (v1 at least 9/10 on both mills): **FAIL**, mill 1 got 7/10 (mill 2 got 10/10).
+- Rule 2 (v2 on mill 2 at least 7/10): pass, 8/10.
+- Rule 3 (one Q4 arm beats its Q2 arm by 3 or more): pass, mill 2 v2 went from 5 to 8.
+- Rule 5 says 1 or 2 runs out of 10 are noise. The mill 1 v1 drop is 2 runs, so the rule 1 failure is borderline; the mill 1 v2 drop is 3 runs.
+- Mill 1 misses are all the same kind: a faulty machine called `healthy`. FAN-03 (imbalance) 3 times in v1 and 4 times in v2; BFP-04 (misalignment) twice in v2. CWP-01 and CWP-02 were right in all 20 runs.
+- Mill 2 misses: CNV-02 (looseness) called `misalignment` twice in v2 (5 of 10 on Q2). No faulty machine called `healthy`; the healthy pump PMP-03 and the dead-sensor fan FAN-04 were right in all 20 runs; DEB-01 right in all 20.
+- No explanation is claimed for the mill 1 drop (one quant pair, 10 seeds, answers not read for cause). It could be the quant, sampling at temperature 0.5, or chance.
+- Still true: invented data, no human baseline (on hold by choice), one model family. The model is now tested at two quants (2-bit and 4-bit), not more.
+- Raw per-run results: `results/agent3-q4.json` (40 runs) and `results/agent3-q4-plumbing.json` (4-run gate before the full run).
