@@ -96,3 +96,26 @@ Only the model file changed (`UD-IQ2_M` to `UD-IQ4_XS`, same Qwen4-35B-A3B). Pro
 - No explanation is claimed for the mill 1 drop (one quant pair, 10 seeds, answers not read for cause). It could be the quant, sampling at temperature 0.5, or chance.
 - Still true: invented data, no human baseline (on hold by choice), one model family. The model is now tested at two quants (2-bit and 4-bit), not more.
 - Raw per-run results: `results/agent3-q4.json` (40 runs) and `results/agent3-q4-plumbing.json` (4-run gate before the full run).
+
+## Addendum 2026-12-20: MaFaulDa, public data neither quant nor the prompt was tuned on (criteria: `CRITERIA-mafaulda.md`, approved before the test windows were read)
+TLDR: on real public vibration data (MaFaulDa, 99 test windows), none of the three models beat ten lines of rules by the pre-set 5 points, so the rule is "rules diagnose, LLM writes up" for all three; the models almost always repeat the rules' finding when asked to write it up, but as diagnosers they are about as good as the rules (52, 49 and 56 right against 54), and the gaps between them are under 10 points, so no model or quant is claimed better.
+
+Four classes (`normal`, `imbalance`, `misalignment`, `bearing_fault`), features measured by Python and the only thing the model sees. Prompt v3 frozen on dev windows before the first test run. Arms: Qwen4-35B at 2-bit (Q2) and 4-bit (Q4), and Meta's Muse Glimmer 1.5 30B (INT4, added at your approval with no tuning of its own). All three: local, temperature 0, JSON answers, 0 invalid replies.
+
+| Arm | Right of 99 | Rules (same windows) | False diagnoses on 20 no-signal controls | Write-up keeps the rules' finding | Verdict by the pre-set rule |
+|---|---|---|---|---|---|
+| Qwen Q2 | 52 (53 %) | 54 (55 %) | 2 | 99 / 99 | Rules diagnose, LLM writes up |
+| Qwen Q4 | 49 (49 %) | 54 | 0 | 99 / 99 | Rules diagnose, LLM writes up |
+| Muse Glimmer 1.5 | 56 (57 %) | 54 | 5 | 98 / 99 | Rules diagnose, LLM writes up |
+
+- **Nobody reached "LLM diagnoses"** (needed rules plus 5 points and at most 2 false diagnoses). Muse was closest on accuracy (+2 over rules) and worst on controls (5 of 20).
+- **Between arms:** Q4 minus Q2 is -3 points, Muse minus Q2 +4, Muse minus Q4 +7. All under the pre-set 10 points, so none is claimed as a difference (n = 99, one dataset).
+- **Where they fail:** misalignment is the weak class for everyone (right 2 of 25 for Q2, 3 for Q4, 5 for Muse); they call it `normal` (11, 10, 13 times) or `bearing_fault` (10, 12, 7). Imbalance is best (Q2 16 of 25, Q4 12, Muse 18). `normal` is right 12 of 24 for Q2, 14 for Q4 and Muse. Full confusion tables: `python score_mafaulda.py q2 q4 muse`.
+- **Controls:** all three said `normal` for the 10 white-noise windows. The 10 phase-randomised ones, which keep the spectrum of a healthy machine, gave Q2 two false faults (misalignment and imbalance), Q4 none, Muse five (all `misalignment`). That is the same "the amplitudes look like faults" error as the misalignment misses.
+- **Write-up arm:** asked to restate the rules' finding, Q2 and Q4 kept it every time and Muse 98 of 99 times. The models are fine at writing up what a rule found.
+- **Speed (from the night log; not a pre-set measure):** per test window about 8.5 s for Q2, 13 s for Q4 and 74 s for Muse (Muse has no thinking-off switch: `reasoning_effort: low`, 1500-token limit, against Qwen's 400). The whole run took about 4.5 hours in the night window.
+- **Server flags:** `-c 4096 -np 1 --jinja`, full GPU offload first. The Q4 server log shows CPU expert overrides (`--cpu-moe`) in some start-ups; the logs hold several sessions (dev, smoke and test), so which flags the test run itself used is not recorded for Q4. Q2 and Muse logs show none.
+- **Prompt choice (dev only):** v1 62/66 would not have been the pick; v3 (healthy ranges plus "always pick the most likely class") scored 62 (Q2) and 66 (Q4) of 115 dev windows against 75 for the rules, and was frozen. Muse saw the prompt chosen on Qwen's dev readings.
+- **Known leak, stated in the criteria:** `normal` and the bearing faults have one condition each, so the same machine and damage sit in both dev and test (split only by rotation speed). That helps the rules and the models on those classes, not on imbalance and misalignment, where severities are split.
+- **Limits:** one dataset from one machine simulator, 99 windows, one run per arm, features chosen by me (this tests reading features, not raw signals), no human baseline, Muse compared with Qwen on a prompt written for Qwen. Not a benchmark; nothing here says anything about Muse's coding or agent ability.
+- Raw per-window results: `results/mafaulda-{q2,q4,muse}-{test,controls,writeup}.json`. The tracked files hold derived feature numbers and model answers, no raw MaFaulDa signal.
