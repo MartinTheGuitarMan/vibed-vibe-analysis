@@ -1,8 +1,8 @@
-# MaFaulDa test, criteria (DRAFT 2026-12-20, not approved, nothing run on the test set)
+# MaFaulDa test, criteria (APPROVED 2026-12-20, Martin: "Yes, run the test windows too"; prompt frozen at the commit before the run)
 
 TLDR: test whether Qwen4-35B reads vibration features from a public dataset it was not tuned on (MaFaulDa, UFRJ), at the 2-bit and the 4-bit quant, because the invented mills were tuned by me and the Q2/Q4 mill 1 result needs data neither quant has seen; outcome decided by the rules at the bottom.
 
-Status: **DRAFT.** Martin approves before the first test run. Allowed before approval: building the features, tuning rules and prompt on dev windows, and an 8-window plumbing smoke on dev. The test windows are not read by any model before approval.
+Status: **APPROVED** by Martin on 2026-12-20, together with adding Meta Muse Glimmer 1.5 as a third arm (his words: "Go with your suggestion ... Yes, run the test windows too"). Before approval only dev windows were read by any model; the test windows were not. Changes after this point need a dated amendment at the end.
 
 ## Data
 - MaFaulDa (Signals, Multimedia and Telecommunications Lab, UFRJ): 50 kHz, 5 s sequences, 8 columns (tachometer, underhang and overhang accelerometers on three axes, microphone). Public; no licence text found on the page, so no data is committed or redistributed. `data/raw/` is git-ignored, only the file selection (`data/mafaulda_selection.json`) and the derived feature numbers are tracked.
@@ -14,7 +14,8 @@ Status: **DRAFT.** Martin approves before the first test run. Allowed before app
 
 ## Arms
 - **Rules baseline** (`mafaulda_rules.py`): a short rule chain with four thresholds, tuned on dev only (grid search).
-- **Qwen Q2** and **Qwen Q4**: same model, `UD-IQ2_M` and `UD-IQ4_XS`, local, thinking off, temperature 0, JSON schema output, the same prompt (frozen at the commit before the first test run). Full GPU offload first, `--cpu-moe` if the server does not start; the flags used are recorded. Q2 and Q4 run one after the other, never together.
+- **Qwen Q2** and **Qwen Q4**: same model, `UD-IQ2_M` and `UD-IQ4_XS`, local, thinking off, temperature 0, JSON schema output, the same prompt (frozen at the commit before the first test run). Full GPU offload first, `--cpu-moe` if the server does not start; the flags used are recorded. The arms run one after the other, never together.
+- **Muse Glimmer 1.5 (Meta)**: `Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf` from `meta-models/Muse-Glimmer-1.5-30B-GGUF` (Apache 2.0, dense 30B, sha256 `ded20b3b...deb91` checked), text only, same `llama-server`, same prompt, temperature 0, JSON schema. It has no thinking-off switch, so it runs with `reasoning_effort: low` and a 1500-token limit (Qwen: thinking off, 400 tokens); this difference is part of the comparison and is reported. Muse got **no dev tuning of its own**: the prompt was chosen on the Qwen dev readings. Truncated or invalid replies count as wrong and are counted.
 - Qwen write-up arm: each Qwen is given the rules' finding and asked to write it up unchanged.
 
 ## Measures
@@ -27,7 +28,7 @@ Status: **DRAFT.** Martin approves before the first test run. Allowed before app
 - **LLM diagnoses**: Qwen accuracy at least rules + 5 points AND at most 2 of 20 false diagnoses on controls.
 - **Rules diagnose, LLM writes up**: not the above, and Qwen keeps the rules' finding in at least 95 percent of windows.
 - **No LLM in the loop**: neither.
-- **Q4 against Q2:** a difference of 10 points or more in test accuracy is reported as a difference; under 10 points is not claimed (n = 99, one dataset). No claim about which quant is better in general.
+- **Between arms (Q4 against Q2, Muse against either Qwen):** a difference of 10 points or more in test accuracy is reported as a difference; under 10 points is not claimed (n = 99, one dataset). No claim about which model or quant is better in general. Muse is compared with Qwen4-35B because Meta's release says it is about equal; this test says nothing about its coding or agent ability.
 
 ## Limits stated before the run
 One dataset, one machine simulator, 99 windows, one run per quant. Features were chosen by me; this tests reading features, not raw signals. Not a benchmark and not "as good as a human". A "with skill file" arm is a separate later version, with its own criteria.
@@ -42,3 +43,12 @@ A partial run is reported as partial and not scored against the decision rule. I
 - Misalignment is the weakest class for the rules and for both quants.
 - Data caution: some features separate the classes for reasons that are probably recording differences between the dataset's folders, not physics (bearing faults have low axial 1x). The rules and the prompt use textbook quantities only, so they do not use these.
 - Smoke: both quants load with full GPU offload, answer in the JSON schema, and no server is left running.
+
+## Prompt choice (made on dev only, 2026-12-20)
+Three prompt versions were read on all 115 dev windows by Q2 and Q4. Rule written before reading v3: the version with the highest mean dev accuracy over Q2 and Q4 is frozen for all arms.
+| version | change | Q2 | Q4 | `unknown` answers |
+|---|---|---|---|---|
+| v1 | textbook patterns | 43 | 49 | 18 / 20 |
+| v2 | adds healthy reference ranges | 56 | 27 | 14 / 73 |
+| v3 | v2 plus "always pick the most likely class" | **62** | **66** | 0 / 0 |
+Rules baseline on the same dev windows: 75 of 115. **v3 is frozen.** Dev numbers are tuning data, not results. Muse was only checked for plumbing on dev (it needs `reasoning_effort: low`: with the template default it produced no answer inside 1200 tokens).

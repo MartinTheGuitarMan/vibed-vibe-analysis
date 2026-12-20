@@ -3,7 +3,7 @@
 cd "$(dirname "$0")" || exit 1
 free=$(memory_pressure | awk '/free percentage/ {gsub("%","",$5); print $5}')
 [[ ${free:-0} -ge 40 ]] || { echo "ABORT: free memory ${free}%"; exit 2; }
-for q in q2 q4; do
+for q in q2 q4 muse; do
   echo "$(date +%T) $q start"; .venv/bin/python mafaulda_qwen.py $q prove || { echo "ABORT: $q failed"; exit 4; }
 done
-.venv/bin/python score_mafaulda.py q2 q4; echo "$(date +%T) DONE"
+.venv/bin/python score_mafaulda.py q2 q4 muse; echo "$(date +%T) DONE"

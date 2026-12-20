@@ -38,6 +38,8 @@ if __name__ == "__main__":
         if o is None: print("no results"); continue
         print(o["quant"], "n", o["n_test"], "qwen %d/%d" % o["qwen"], "rules %d/%d" % o["rules"], "invalid", o["invalid"], "controls", o.get("control_false_diagnoses"), "writeup kept", o.get("writeup_kept"), "->", o["verdict"])
         for c in CLASSES: print("  ", c.ljust(14), {p: n for (t, p), n in sorted(o["confusion"].items()) if t == c})
-    if len(res) == 2 and all(res):
-        d = (res[1]["qwen"][0] - res[0]["qwen"][0]) / res[0]["n_test"] * 100
-        print("q4 minus q2 accuracy: %+.0f points (%s)" % (d, "reported as a difference" if abs(d) >= 10 else "under 10 points: not claimed"))
+    ok = [o for o in res if o]
+    for i, a in enumerate(ok):
+        for b in ok[i + 1:]:
+            d = (b["qwen"][0] - a["qwen"][0]) / a["n_test"] * 100
+            print("%s minus %s accuracy: %+.0f points (%s)" % (b["quant"], a["quant"], d, "reported as a difference" if abs(d) >= 10 else "under 10 points: not claimed"))
