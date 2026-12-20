@@ -1,0 +1,14 @@
+{
+ "T": {
+  "bearing": 5.1519835,
+  "axial_ratio": 1.126825,
+  "axial_g": 0.5139,
+  "perp_1x_per_hz2": 0.0007985,
+  "order": [
+   "imbalance",
+   "bearing_fault",
+   "misalignment"
+  ]
+ },
+ "dev_accuracy": 0.6521739130434783
+}
